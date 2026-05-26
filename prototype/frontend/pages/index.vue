@@ -138,7 +138,9 @@ async function requestAccess() {
             <div class="step-num" aria-hidden="true">4</div>
             <div class="step-body">
               <strong>Prova tutti e tre i task</strong>
-              <p><strong>T1</strong> - conversa con voce o testo senza camera. <strong>T2</strong> - scansiona il QR di una locandina e fai domande vocali. <strong>T3</strong> - inquadra una targa: il sistema riconosce il luogo e racconta la sua storia.</p>
+              <p><strong>T1</strong> - conversa con voce o testo senza camera.<br>
+              <strong>T2</strong> - scansiona il QR di una locandina e fai domande vocali.<br>
+              <strong>T3</strong> - inquadra una targa: il sistema riconosce il luogo e racconta la sua storia.</p>
             </div>
           </li>
           <li class="step-item step-optional">
