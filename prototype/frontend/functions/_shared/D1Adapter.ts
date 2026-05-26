@@ -163,6 +163,11 @@ export class D1Adapter implements RetrievalAdapter {
     return this.spaces
   }
 
+  async listEpisodeTitles(): Promise<{ id: string; title: string }[]> {
+    const result = await this.db.prepare('SELECT id, title FROM episodes ORDER BY id').all<{ id: string; title: string }>()
+    return result.results
+  }
+
   async listEpisodeSpaces(): Promise<EpisodeSpace[]> {
     const result = await this.db.prepare(`
       SELECT DISTINCT e.space_id,

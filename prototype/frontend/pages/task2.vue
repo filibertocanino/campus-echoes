@@ -9,6 +9,7 @@ const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:
 
 let qrTimeoutId: ReturnType<typeof setTimeout> | null = null
 
+const episodeTitles = useEpisodeTitles()
 const { speech, tracker, episodeSpaces, messages, sending, errorMsg, draft, chatEl, scrollToBottom, sendMessage, startHold, endHold, onTextSubmit } = useChatSession(apiBaseUrl, {
   onBeforeSend: () => { if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null } },
 })
@@ -196,6 +197,7 @@ const tickScan = () => {
             showFallback.value = false
             showNotDetectedPrompt.value = false
             messages.value = []
+            scannedEpisodeTitle.value = episodeTitles.titleFor(qr.episodeId)
             tracker.setSpatial(qr.spaceId, episodeSpaces.labelFor(qr.spaceId), episodeSpaces.campusFor(qr.spaceId))
             tracker.setEpisode(qr.episodeId)
             if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
@@ -224,7 +226,6 @@ const sendQrScan = async (episodeId: string, spaceId: string) => {
       },
     })
     if (res.answer) {
-      scannedEpisodeTitle.value = res.citations?.[0]?.title ?? null
       messages.value.push({ role: 'assistant', content: res.answer, citations: res.citations, suggestions: res.suggestions })
       scrollToBottom()
       if (res.tts_text) speech.speak(res.tts_text)
@@ -260,7 +261,7 @@ watch(() => spatialLabel.value, (label) => {
 
 onMounted(async () => {
   tracker.clear()
-  await episodeSpaces.load()
+  await Promise.all([episodeSpaces.load(), episodeTitles.load()])
   // Camera e timer QR partono solo dopo onboarding (vedi onOnboardingDone)
 })
 

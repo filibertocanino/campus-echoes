@@ -87,4 +87,5 @@ export interface RetrievalAdapter {
   getEpisodeById(id: string): Promise<CampusMemoryEpisode | null>
   listSpaces(): Promise<SpaceFeature[]>
   listEpisodeSpaces(): Promise<EpisodeSpace[]>
+  listEpisodeTitles(): Promise<{ id: string; title: string }[]>
 }

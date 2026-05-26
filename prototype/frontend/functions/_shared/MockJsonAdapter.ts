@@ -80,6 +80,10 @@ export class MockJsonAdapter implements RetrievalAdapter {
     return this.spaces
   }
 
+  async listEpisodeTitles(): Promise<{ id: string; title: string }[]> {
+    return this.corpus.map(ep => ({ id: ep.id, title: ep.title }))
+  }
+
   async listEpisodeSpaces(): Promise<EpisodeSpace[]> {
     const seen = new Set<string>()
     const out: EpisodeSpace[] = []
