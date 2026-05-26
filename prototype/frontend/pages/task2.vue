@@ -25,6 +25,9 @@ const scanning = ref(false)
 const spatialLabel = computed(() => tracker.fresh.value.spatial?.human_label ?? null)
 
 let rafId: number | null = null
+const detectedQrLabel = ref<string | null>(null)
+let lastScannedQrData: string | null = null
+let detectedLabelTimer: ReturnType<typeof setTimeout> | null = null
 const showFallback = ref(false)
 const showNotDetectedPrompt = ref(false)
 const userPosition = ref<{ lat: number; lon: number } | null>(null)
@@ -88,6 +91,7 @@ const clearContext = () => {
   showFallback.value = false
   showNotDetectedPrompt.value = false
   userPosition.value = null
+  lastScannedQrData = null
   if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
   if (scanning.value) startQrRepairTimer()
 }
@@ -177,14 +181,25 @@ const tickScan = () => {
       const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' })
       if (code?.data) {
         const qr = parseQrPayload(code.data)
-        if (qr && qr.episodeId !== tracker.fresh.value.episode?.episode_id) {
-          showFallback.value = false
-          showNotDetectedPrompt.value = false
-          messages.value = []
-          tracker.setSpatial(qr.spaceId, episodeSpaces.labelFor(qr.spaceId), episodeSpaces.campusFor(qr.spaceId))
-          tracker.setEpisode(qr.episodeId)
-          if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
-          sendQrScan(qr.episodeId, qr.spaceId)
+        if (qr) {
+          // Mostra label transitoria nel top-status, auto-clear dopo 600ms senza QR
+          const label = episodeSpaces.labelFor(qr.spaceId)
+          if (label) detectedQrLabel.value = label
+          if (detectedLabelTimer) clearTimeout(detectedLabelTimer)
+          detectedLabelTimer = setTimeout(() => { detectedQrLabel.value = null }, 600)
+          // Skippa se stesso QR gia' processato (telefono fermo) o stesso episodio attivo
+          const isDuplicate = code.data === lastScannedQrData
+          const isAlreadyActive = qr.episodeId != null && qr.episodeId === tracker.fresh.value.episode?.episode_id
+          if (!isDuplicate && !isAlreadyActive) {
+            lastScannedQrData = code.data
+            showFallback.value = false
+            showNotDetectedPrompt.value = false
+            messages.value = []
+            tracker.setSpatial(qr.spaceId, episodeSpaces.labelFor(qr.spaceId), episodeSpaces.campusFor(qr.spaceId))
+            tracker.setEpisode(qr.episodeId)
+            if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
+            sendQrScan(qr.episodeId, qr.spaceId)
+          }
         }
       }
     }
@@ -261,18 +276,17 @@ onUnmounted(() => {
       <canvas ref="canvasEl" class="canvas-hidden" />
     </div>
 
-    <!-- ── Overlay superiore: status QR / spazio riconosciuto ── -->
+    <!-- ── Overlay superiore: stato scanning continuo ── -->
     <div class="top-status">
-      <template v-if="spatialLabel">
-        <span class="status-dot" aria-hidden="true">📍</span>
-        <span class="status-label">{{ spatialLabel }}</span>
-        <button type="button" class="status-clear" aria-label="Cancella spazio selezionato" @click="clearContext">✕</button>
+      <template v-if="detectedQrLabel">
+        <span class="status-dot" aria-hidden="true">●</span>
+        <span class="status-label">{{ detectedQrLabel }}</span>
       </template>
       <template v-else>
         <span class="status-scanning" aria-hidden="true">⬜</span>
         <span class="status-label">Cerco un QR code…</span>
-        <button type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
       </template>
+      <button type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
     </div>
 
     <!-- ── Overlay inferiore: referent chips + fallback + chat + input ── -->
@@ -435,15 +449,12 @@ onUnmounted(() => {
   color: #fff;
   font-size: 0.875rem;
   white-space: nowrap;
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - 5rem);
 }
-.status-dot { font-size: 1rem; }
+.status-dot { color: #6fcf97; font-size: 0.65rem; }
 .status-scanning { font-size: 0.7rem; opacity: 0.7; }
 .status-label { font-weight: 500; }
-.status-meta { opacity: 0.7; font-size: 0.8rem; }
-.status-clear { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 0.65rem; cursor: pointer; padding: 0 0.1rem; line-height: 1; transition: color 0.15s; }
-.status-clear:hover { color: #fff; }
-.status-list-btn { background: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; color: rgba(255,255,255,0.7); font-size: 0.8rem; cursor: pointer; padding: 0.1rem 0.35rem; line-height: 1.4; transition: background 0.15s, color 0.15s; margin-left: 0.25rem; }
+.status-list-btn { background: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; color: rgba(255,255,255,0.7); font-size: 0.8rem; cursor: pointer; padding: 0.1rem 0.35rem; line-height: 1.4; transition: background 0.15s, color 0.15s; margin-left: 0.35rem; flex-shrink: 0; }
 .status-list-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
 /* ── Pannello basso ── */
