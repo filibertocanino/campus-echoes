@@ -63,6 +63,27 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     })
   }
 
+  // NFT scan: risposta immediata senza retrieval/LLM con saluto spaziale e suggestions fisse.
+  if (queryType === 'nft_scan') {
+    const spaceLabel = filters.space_id === 'leo_de_donato'
+      ? 'Aula De Donato'
+      : filters.campus_area === 'Bovisa'
+      ? 'Campus Bovisa'
+      : 'Campus Leonardo'
+    const answer = `Benvenuto in ${spaceLabel}! Che eventi vuoi esplorare oggi?`
+    return Response.json({
+      answer,
+      citations: [],
+      tts_text: answer,
+      suggestions: [
+        'Cosa è successo qui di recente?',
+        'Ci sono eventi in questo spazio prima del 2016?',
+        'Raccontami il tuo evento preferito',
+      ],
+      took_ms: Date.now() - start,
+    })
+  }
+
   const adapter = getAdapter(env)
   let topK
   try {
