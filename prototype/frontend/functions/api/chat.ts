@@ -151,7 +151,9 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return Response.json({ error: 'llm_config_missing', hint: `Provider: ${provider}` }, { status: 503 })
   }
 
-  const aiClient = new OpenAI({ baseURL: baseUrl.replace(/\/$/, '') + '/', apiKey })
+  const constructedBaseUrl = baseUrl.replace(/\/$/, '') + '/'
+  console.log('[chat] llm init', { provider, model, baseUrl: constructedBaseUrl })
+  const aiClient = new OpenAI({ baseURL: constructedBaseUrl, apiKey })
 
   const contextBlock = topK.map((r, i) => {
     const e = r.episode
