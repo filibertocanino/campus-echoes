@@ -29,7 +29,6 @@ let rafId: number | null = null
 const detectedQrLabel = ref<string | null>(null)
 let lastScannedQrData: string | null = null
 let detectedLabelTimer: ReturnType<typeof setTimeout> | null = null
-const scannedEpisodeTitle = ref<string | null>(null)
 const showFallback = ref(false)
 const showNotDetectedPrompt = ref(false)
 const userPosition = ref<{ lat: number; lon: number } | null>(null)
@@ -184,20 +183,20 @@ const tickScan = () => {
       if (code?.data) {
         const qr = parseQrPayload(code.data)
         if (qr) {
-          // Mostra label transitoria nel top-status, auto-clear dopo 600ms senza QR
-          const label = episodeSpaces.labelFor(qr.spaceId)
-          if (label) detectedQrLabel.value = label
-          if (detectedLabelTimer) clearTimeout(detectedLabelTimer)
-          detectedLabelTimer = setTimeout(() => { detectedQrLabel.value = null }, 600)
-          // Skippa se stesso QR gia' processato (telefono fermo) o stesso episodio attivo
           const isDuplicate = code.data === lastScannedQrData
           const isAlreadyActive = qr.episodeId != null && qr.episodeId === tracker.fresh.value.episode?.episode_id
           if (!isDuplicate && !isAlreadyActive) {
+            // Flash titolo episodio per 600ms poi torna a idle
+            const title = episodeTitles.titleFor(qr.episodeId)
+            if (title) {
+              detectedQrLabel.value = title
+              if (detectedLabelTimer) clearTimeout(detectedLabelTimer)
+              detectedLabelTimer = setTimeout(() => { detectedQrLabel.value = null }, 600)
+            }
             lastScannedQrData = code.data
             showFallback.value = false
             showNotDetectedPrompt.value = false
             messages.value = []
-            scannedEpisodeTitle.value = episodeTitles.titleFor(qr.episodeId)
             tracker.setSpatial(qr.spaceId, episodeSpaces.labelFor(qr.spaceId), episodeSpaces.campusFor(qr.spaceId))
             tracker.setEpisode(qr.episodeId)
             if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
@@ -254,8 +253,6 @@ watch(() => spatialLabel.value, (label) => {
     if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
     showNotDetectedPrompt.value = false
     showFallback.value = false
-  } else {
-    scannedEpisodeTitle.value = null
   }
 })
 
@@ -285,11 +282,7 @@ onUnmounted(() => {
     <div class="top-status">
       <template v-if="detectedQrLabel">
         <span class="status-dot" aria-hidden="true">●</span>
-        <span class="status-label">{{ detectedQrLabel }}</span>
-      </template>
-      <template v-else-if="scannedEpisodeTitle">
-        <span class="status-dot" aria-hidden="true">●</span>
-        <span class="status-label">{{ scannedEpisodeTitle.length > 15 ? scannedEpisodeTitle.slice(0, 15) + '…' : scannedEpisodeTitle }}</span>
+        <span class="status-label">{{ detectedQrLabel.length > 15 ? detectedQrLabel.slice(0, 15) + '…' : detectedQrLabel }}</span>
       </template>
       <template v-else>
         <span class="status-idle">Cerco un QR code…</span>
