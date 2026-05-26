@@ -30,6 +30,39 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     year_to: body.referent?.temporal?.year_to,
   }
 
+  // Welcome: risposta fissa + suggestions casuali da pool curati (no retrieval, no LLM).
+  if (queryType === 'welcome') {
+    const LUOGHI = [
+      'Cosa è successo nell\'Aula De Donato?',
+      'Cosa c\'è stato in Piazza Leonardo?',
+      'Raccontami di qualcosa al Campus Bovisa',
+      'Dimmi qualcosa del Trifoglio',
+      'Cosa è successo al Campus Leonardo?',
+    ]
+    const EVENTI = [
+      'Ci sono stati concerti?',
+      'C\'è stato qualche evento sulla sostenibilità?',
+      'Dimmi di qualche festival o rassegna',
+      'C\'è stata qualche conferenza su tecnologia o scienza?',
+      'C\'è stato qualche evento internazionale?',
+    ]
+    const PERIODI = [
+      'Cosa è successo negli anni 2010?',
+      'Dimmi di qualcosa del 2009',
+      'Cosa c\'è stato dopo il 2020?',
+      'Raccontami di qualcosa prima del 2015',
+    ]
+    const pick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)]
+    const answer = 'Benvenuto! Quale spazio o evento del Politecnico di Milano vuoi esplorare oggi?'
+    return Response.json({
+      answer,
+      citations: [],
+      tts_text: answer,
+      suggestions: [pick(LUOGHI), pick(EVENTI), pick(PERIODI)],
+      took_ms: Date.now() - start,
+    })
+  }
+
   const adapter = getAdapter(env)
   let topK
   try {
