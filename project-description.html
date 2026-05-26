@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Campus Echoes - Project Description</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 22mm 18mm;
+  }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+  }
+
+  h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #3a3a8c;
+    border-bottom: 2px solid #3a3a8c;
+    padding-bottom: 6px;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #3a3a8c;
+    margin: 20px 0 6px;
+    page-break-before: always;
+    break-before: page;
+  }
+  h2.first { page-break-before: avoid; break-before: avoid; }
+  h3 { font-size: 11pt; color: #444; margin: 14px 0 4px; }
+  h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  p { margin: 6px 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 9.5pt;
+    margin: 8px 0;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 5px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f0f0f8;
+    color: #3a3a8c;
+    font-weight: 600;
+  }
+  table, tr, td, th { page-break-inside: avoid; break-inside: avoid; }
+
+  blockquote {
+    background: #fff8e1;
+    border-left: 3px solid #f9a825;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  blockquote p { margin: 4px 0; }
+  blockquote, pre { page-break-inside: avoid; break-inside: avoid; }
+
+  ol, ul { margin: 6px 0 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+
+  code {
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 9pt;
+    background: #f4f4f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  pre {
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 8.5pt;
+    background: #f4f4f8;
+    border: 1px solid #e0e0ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    line-height: 1.45;
+    overflow-x: auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e0ddd5;
+    margin: 16px 0;
+  }
+
+  .subtitle {
+    font-size: 10pt;
+    color: #555;
+    margin: 0 0 14px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #3a3a8c;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+  }
+  .tag-t2 { background: #1a7a3c; }
+  .tag-t3 { background: #6a1a9a; }
+  .tag-arch { background: #8a4a00; }
+  .tag-note { background: #5a5a5a; }
+
+  .callout {
+    background: #eef2ff;
+    border-left: 3px solid #3a3a8c;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .callout p { margin: 4px 0; }
+
+  .tip {
+    background: #e8f5e9;
+    border-left: 3px solid #2e7d32;
+    padding: 7px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .warn {
+    background: #fff3e0;
+    border-left: 3px solid #e65100;
+    padding: 7px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .arch-box {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 6px 0;
+    font-size: 9.5pt;
+    background: #f8f8fc;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .arch-box strong { color: #3a3a8c; }
+
+  .doc-footer {
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 1px solid #e0ddd5;
+    font-size: 9pt;
+    font-style: italic;
+    color: #888;
+    text-align: center;
+  }
+
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+
+  .diagram {
+    text-align: center;
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    background: #f4f4f8;
+    border: 1px solid #e0e0ec;
+    border-radius: 4px;
+    padding: 10px;
+    margin: 8px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-help {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 280px;
+    background: #3a3a8c;
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    z-index: 9999;
+  }
+  .print-help strong { display: block; margin-bottom: 4px; font-size: 12.5px; }
+  .print-help kbd {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 11px;
+  }
+  .print-help button {
+    margin-top: 8px;
+    background: #fff;
+    color: #3a3a8c;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 11.5px;
+  }
+  .print-help .close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    color: rgba(255,255,255,0.7);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: normal;
+    cursor: pointer;
+    border: none;
+  }
+
+  @media print {
+    .print-help { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="print-help" id="printHelp">
+  <button class="close" onclick="document.getElementById('printHelp').remove()" aria-label="chiudi">x</button>
+  <strong>Salva come PDF</strong>
+  1. <kbd>Cmd</kbd>+<kbd>P</kbd> (o <kbd>Ctrl</kbd>+<kbd>P</kbd>)<br>
+  2. Destinazione: <em>Salva come PDF</em><br>
+  3. Altre impostazioni &rarr; <em>deseleziona</em> "Intestazioni e pie' di pagina"<br>
+  4. Salva
+  <br>
+  <button onclick="window.print()">Apri stampa</button>
+</aside>
+
+<!-- ============================================================ -->
+<h1>Campus Echoes</h1>
+<p class="subtitle">Politecnico di Milano &middot; MITA a.y. 2025-26 &middot; Filiberto Canino &middot; individuale, non frequentante</p>
+<hr>
+
+<!-- ============================================================ -->
+<h2 class="first">1. Concept</h2>
+
+<p>Campus Echoes e' una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali - concerti, inaugurazioni, proteste, incontri culturali - avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
+
+<p>La caratteristica distintiva del progetto e' la <strong>fusione tra spazio fisico e conversazione AI</strong>: l'utente non naviga un database, ma dialoga con i luoghi. Un QR code su una locandina o il riconoscimento visivo di una targa del campus diventano il punto di innesco per una conversazione contestualizzata che il sistema grounding con citazioni verificabili.</p>
+
+<h3>Caratteristiche fondamentali</h3>
+<table>
+  <tr><th>Caratteristica</th><th>Implementazione</th></tr>
+  <tr>
+    <td><strong>Multimodalita' integrata</strong></td>
+    <td>Voce (ASR/TTS via Web Speech API), visione (QR scan e AR marker recognition via AR.js/A-Frame), testo - tutti operativi all'interno dello stesso flusso conversazionale</td>
+  </tr>
+  <tr>
+    <td><strong>Citation-grounded</strong></td>
+    <td>Ogni risposta del sistema cita almeno un episodio con link Wayback Machine verificabile. Il backend si rifiuta di generare testo se nessun episodio supera la soglia di similarita' (score &ge;0.20)</td>
+  </tr>
+  <tr>
+    <td><strong>True integration</strong></td>
+    <td>In T2 e T3 il riconoscimento visivo (QR/NFT marker) inicia automaticamente una presentazione vocale senza richiedere ulteriore input utente: visione e voce sono fused in un unico evento</td>
+  </tr>
+  <tr>
+    <td><strong>Contesto conversazionale persistente</strong></td>
+    <td>Il ReferentTracker mantiene il contesto multidimensionale della sessione (spazio, periodo, tema, episodio specifico) con TTL separati, permettendo follow-up naturali</td>
+  </tr>
+</table>
+
+<p>Il corpus e' intenzionalmente ristretto (14 episodi curati a mano) per garantire qualita' della citazione e verificabilita' delle fonti, in linea con un approccio di prototipazione responsabile dell'AI.</p>
+
+<!-- ============================================================ -->
+<h2>2. Task principali</h2>
+
+<p>Il prototipo implementa tre task distinti, progettati per essere testati indipendentemente. I task T2 e T3 sono classificati come <em>truly integrated</em>: la modalita' visiva non e' solo un trigger, ma determina il contesto semantico completo della risposta.</p>
+
+<!-- T1 -->
+<h3><span class="tag">T1</span> Conversational Exploration</h3>
+
+<p><strong>Obiettivo:</strong> l'utente esplora liberamente la memoria storica del Politecnico tramite voce o testo, senza necessita' di camera o artefatti fisici.</p>
+
+<p><strong>Flusso d'uso:</strong></p>
+<ol>
+  <li>L'utente tiene premuto il pulsante microfono e formula una domanda libera (oppure digita nel campo testo)</li>
+  <li>L'ASR trascrive l'audio; il sistema estrae slot semantici (spazio, periodo, tema) tramite <code>parseVoiceSlots</code> e aggiorna il ReferentTracker</li>
+  <li>Il backend esegue retrieval BM25 su D1, filtra per soglia e genera la risposta LLM con citation brackets <code>[cm_id]</code></li>
+  <li>Il sistema legge la risposta ad alta voce (TTS browser) e mostra i citation chip cliccabili con link Wayback</li>
+  <li>L'utente puo' continuare la conversazione: il contesto spaziale/temporale/tematico persiste nella sessione</li>
+</ol>
+
+<p><strong>Domande di prova rappresentative:</strong></p>
+<table>
+  <tr><th>Tipo di query</th><th>Esempio</th><th>Slot estratti</th></tr>
+  <tr><td>Per spazio</td><td>"Cosa e' successo all'Aula De Donato?"</td><td><code>space_id: leo_de_donato</code></td></tr>
+  <tr><td>Per periodo</td><td>"Ci sono stati eventi musicali prima del 2015?"</td><td><code>year_to: 2015, themes: [music]</code></td></tr>
+  <tr><td>Per tema</td><td>"Parlami di eventi sulla sostenibilita'"</td><td><code>themes: [celebration, inauguration]</code></td></tr>
+  <tr><td>Per campus</td><td>"Cosa e' successo a Bovisa negli anni 2010?"</td><td><code>campus_area: Bovisa, year_from: 2010</code></td></tr>
+  <tr><td>Libera</td><td>"Raccontami qualcosa di insolito"</td><td>nessun filtro (full-text BM25)</td></tr>
+</table>
+
+<p><strong>Aspetti critici per la valutazione euristica:</strong></p>
+<ul>
+  <li>Feedback visivo durante l'ascolto (stato ASR: idle / recording / processing)</li>
+  <li>Gestione del refuse: quando nessun episodio e' pertinente, il sistema risponde con un reindirizzo gentile invece di inventare</li>
+  <li>Leggibilita' dei citation chip e percorso verso la fonte Wayback</li>
+  <li>Naturalezza del flusso conversazionale multi-turno</li>
+</ul>
+
+<!-- T2 -->
+<h3><span class="tag tag-t2">T2</span> Point-and-Ask: QR Code Scan</h3>
+
+<p><strong>Obiettivo:</strong> l'utente punta la camera su un QR code stampato su una locandina fisica (o mostrato su schermo) e riceve immediatamente una presentazione vocale dell'episodio specifico, seguita da conversazione aperta.</p>
+
+<p><strong>Flusso d'uso:</strong></p>
+<ol>
+  <li>L'utente apre T2; la modal di onboarding guida l'acquisizione dei permessi microfono e camera in sequenza (AD-24)</li>
+  <li>Il viewfinder mostra il feed camera in tempo reale; lo scanner QR opera in background a 10 fps tramite <code>jsQR</code></li>
+  <li>Al riconoscimento del payload <code>mita://episode/&lt;episode_id&gt;/&lt;space_id&gt;</code>, il sistema imposta automaticamente il ReferentTracker (episode + spatial) e invia una richiesta <code>query_type: "qr_scan"</code></li>
+  <li>Il sistema inizia a parlare automaticamente: presenta l'episodio in una frase e chiede se l'utente vuole esplorare lo stesso spazio o lo stesso periodo</li>
+  <li>L'utente puo' rispondere con voce o testo; il contesto dell'episodio guida le risposte successive</li>
+</ol>
+
+<div class="warn">
+  <strong>Punto di integrazione critico:</strong> lo scan QR e l'avvio del TTS avvengono senza ulteriore input utente. Il sistema non chiede conferma - inizia a parlare appena il QR e' letto con sufficiente confidenza. Questo e' il comportamento <em>truly integrated</em> che distingue T2 da un semplice "scan + open link".
+</div>
+
+<p><strong>Fallback:</strong> se dopo alcuni secondi nessun QR viene letto (scarsa illuminazione, distanza eccessiva, tremolii), compare un pulsante per selezionare lo spazio manualmente dalla lista degli spazi noti. In questo caso <code>query_type</code> passa a <code>"user"</code> e il contesto e' spaziale (non episodico).</p>
+
+<p><strong>Aspetti critici per la valutazione euristica:</strong></p>
+<ul>
+  <li>Affidabilita' del riconoscimento QR in condizioni variabili (illuminazione, angolo, distanza)</li>
+  <li>Chiarezza del feedback durante la scansione (frame di riconoscimento, stato di lettura)</li>
+  <li>Naturalezza del passaggio automatico voce &rarr; turno utente (quanto e' chiaro che e' il momento di parlare)</li>
+  <li>Facilita' di utilizzo del fallback manuale</li>
+</ul>
+
+<!-- T3 -->
+<h3><span class="tag tag-t3">T3</span> Point Artifact: NFT Marker Recognition</h3>
+
+<p><strong>Obiettivo:</strong> l'utente punta la camera su una targa fotografica del campus (o un'immagine di training stampata/mostrata su schermo); il sistema la riconosce tramite AR naturale e racconta la memoria del luogo.</p>
+
+<p><strong>Flusso d'uso:</strong></p>
+<ol>
+  <li>L'utente apre T3 (stessa modal di onboarding di T2 per i permessi)</li>
+  <li>AR.js/A-Frame (caricato in un iframe isolato per compatibilita' con Vue, AD-18) processa il feed camera e tenta il match del marker NFT contro i descrittori pre-calcolati</li>
+  <li>Quando il marker viene riconosciuto con confidenza sufficiente, il frame invia <code>markerFound</code> via <code>postMessage</code> al parent Vue, che mostra un overlay di conferma e inizia automaticamente la presentazione vocale (<code>query_type: "nft_scan"</code>)</li>
+  <li>Il sistema invia come filtro <code>space_id</code> (per targhe specifiche) o <code>campus_area</code> (per il marker Bovisa, che copre l'intero campus)</li>
+  <li>Dopo la presentazione iniziale, l'utente puo' approfondire con voce o testo</li>
+</ol>
+
+<p><strong>Marker NFT disponibili (3):</strong></p>
+<table>
+  <tr><th>Marker</th><th>Spazio associato</th><th>Filtro retrieval</th></tr>
+  <tr><td><code>nft_de_donato</code></td><td>Aula De Donato</td><td><code>space_id: leo_de_donato</code> (5 episodi)</td></tr>
+  <tr><td><code>nft_cripta_trifoglio</code></td><td>Trifoglio</td><td><code>space_id: leo_trifoglio</code> (1 episodio)</td></tr>
+  <tr><td><code>nft_bovisa</code></td><td>Campus Bovisa (intero)</td><td><code>campus_area: Bovisa</code> (3 episodi)</td></tr>
+</table>
+
+<div class="callout">
+  <p><strong>Nota su iOS/Safari:</strong> AR.js/A-Frame richiede WebXR o getUserMedia nel contesto del frame; iOS Safari presenta limitazioni note. Il demo finale e' ottimizzato per Android Chrome. Questo e' documentato come vincolo noto, non come regressione.</p>
+</div>
+
+<p><strong>Aspetti critici per la valutazione euristica:</strong></p>
+<ul>
+  <li>Affidabilita' del riconoscimento NFT (stabilita' del frame, distanza ottimale, angolo)</li>
+  <li>Tempo di riconoscimento percepito e feedback durante l'attesa</li>
+  <li>Gestione della perdita del marker (<code>markerLost</code>) durante la conversazione</li>
+  <li>Chiarezza della distinzione tra "marker riconosciuto" e "presentazione avviata"</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>3. Architettura del prototipo</h2>
+
+<h3>3.1 Stack tecnologico</h3>
+
+<p>Lo stack e' vincolato dal corso (AD-01) e orientato all'esecuzione edge/serverless senza infrastruttura dedicata:</p>
+
+<table>
+  <tr><th>Layer</th><th>Tecnologia</th><th>Motivazione del vincolo</th></tr>
+  <tr><td>Frontend SPA</td><td>Nuxt 3 + Vue 3 (<code>ssr: false</code>)</td><td>Course-mandated; genera bundle statico distribuibile su CDN</td></tr>
+  <tr><td>Backend/API</td><td>Cloudflare Pages Functions (V8 isolates)</td><td>Same-origin con frontend, no CORS, deploy in &lt;30s, gratuito per prototipi</td></tr>
+  <tr><td>Database</td><td>Cloudflare D1 (SQLite) con FTS5</td><td>Compatible con V8 Workers; FTS5 BM25 sufficiente per 14 episodi</td></tr>
+  <tr><td>AR / visione</td><td>AR.js + A-Frame (via CDN, in iframe)</td><td>Course-mandated (no WebXR puro); iframe per isolamento da Vue (AD-18)</td></tr>
+  <tr><td>ASR / TTS</td><td>Web Speech API (browser-native)</td><td>Course-mandated (no speech library esterne); zero costo API</td></tr>
+  <tr><td>LLM proxy</td><td>Azure AI Foundry o Azure OpenAI</td><td>API key mai client-side (AD-08); supporto dual-provider via <code>LLM_PROVIDER</code></td></tr>
+  <tr><td>Auth</td><td>Magic link + Cloudflare KV</td><td>Accesso controllato per beta test; nessuna password da gestire</td></tr>
+  <tr><td>Deploy</td><td>Cloudflare Pages (auto-deploy da main)</td><td>HTTPS obbligatorio per camera/mic; CDN globale; SHA commit come versione</td></tr>
+</table>
+
+<h3>3.2 Architettura a layer</h3>
+
+<div class="diagram">
+  Browser (Android Chrome)
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  Nuxt 3 SPA  (campus-echoes.filibertocanino.it)                 │
+  │                                                                  │
+  │  pages/task1.vue    pages/task2.vue    pages/task3.vue           │
+  │       |                  |                  |                    │
+  │  useChat.ts         useFusion.ts       useFusion.ts             │
+  │  useReferentTracker.ts (contesto multidimensionale)             │
+  │  useSpeech.ts (ASR + TTS via Web Speech API)                   │
+  │                          |                                      │
+  │                    &lt;iframe allow="camera"&gt;                        │
+  │                    /ar-nft.html (AR.js + A-Frame)               │
+  │                    postMessage bridge (markerFound, etc.)        │
+  └────────────────────────────┬────────────────────────────────────┘
+                               | HTTPS same-origin /api/*
+  ┌────────────────────────────┴────────────────────────────────────┐
+  │  Cloudflare Pages Functions (V8 isolates, edge)                 │
+  │                                                                  │
+  │  /api/chat.ts     /api/retrieve.ts    /api/spaces.ts            │
+  │  /api/auth/*.ts   /api/healthz.ts     /api/dbcheck.ts           │
+  │                                                                  │
+  │  _shared/adapter.ts                                             │
+  │    |-- D1Adapter (produzione: CF D1 FTS5 BM25)                  │
+  │    `-- MockJsonAdapter (dev locale senza binding D1)            │
+  └──────────┬────────────────────────────────────────┬────────────┘
+             |                                        |
+  ┌──────────┴──────────┐              ┌──────────────┴─────────────┐
+  │  Cloudflare D1      │              │  Azure AI Foundry           │
+  │  (SQLite + FTS5)    │              │  (o Azure OpenAI)           │
+  │  14 episodi reali   │              │  LLM per generation         │
+  │  7 spazi            │              │  citation-grounded          │
+  └─────────────────────┘              └────────────────────────────┘
+</div>
+
+<h3>3.3 Flusso dati per una query chat (T1)</h3>
+
+<p>Il percorso completo dalla voce utente alla risposta audio:</p>
+
+<ol>
+  <li><strong>ASR:</strong> <code>useSpeech.ts</code> avvia <code>SpeechRecognition</code> al press del pulsante; la trascrizione arriva come evento <code>result</code> in tempo reale</li>
+  <li><strong>Slot filling:</strong> <code>parseVoiceSlots(transcript)</code> estrae spazio, anno, tema dalla frase e aggiorna il <code>ReferentTracker</code> con TTL differenziati (spatial 5min, temporal 2min, thematic 90s, episode 30s)</li>
+  <li><strong>POST /api/chat:</strong> il client invia <code>{ user_query, query_type, referent, history }</code>; <code>referent</code> e' lo snapshot corrente del tracker</li>
+  <li><strong>Retrieval (D1Adapter):</strong> il backend esegue FTS5 BM25 su <code>episodes_fts</code>, poi applica filtri JS (space_id, campus_area, year, themes); assegna score = bm25 + filtersMatchBonus (0.15)</li>
+  <li><strong>Grounding check:</strong> <code>topK.filter(r =&gt; r.score &gt;= 0.20)</code>; se vuoto &rarr; <code>{ refuse: true }</code>; il client mostra un messaggio di reindirizzo senza chiamare il LLM</li>
+  <li><strong>LLM generation:</strong> il proxy costruisce il system prompt con istruzioni citation-grounded (max 2 frasi, cita con <code>[cm_id]</code>), inietta i narrative degli episodi come contesto e chiama Azure AI</li>
+  <li><strong>Response:</strong> <code>{ answer, citations[], tts_text, took_ms }</code>; <code>tts_text</code> e' <code>answer</code> ripulito da markdown e citation brackets</li>
+  <li><strong>TTS:</strong> <code>useSpeech.ts</code> legge <code>tts_text</code> via <code>window.speechSynthesis</code>; i citation chip vengono renderizzati in parallelo con link Wayback cliccabili</li>
+</ol>
+
+<h3>3.4 Modulo AR e bridge iframe (T3)</h3>
+
+<p>AR.js/A-Frame non e' compatibile con il ciclo reattivo Vue (manipola il DOM globale, richiede canvas e video fullscreen). La soluzione adottata (AD-18) isola AR.js in un iframe:</p>
+
+<div class="arch-box">
+  <strong>Flusso iframe &harr; Vue (T3):</strong><br>
+  <code>/ar-nft.html</code> caricato con <code>&lt;iframe src="/ar-nft.html" allow="camera"&gt;</code> &rarr; A-Frame inizializza e acquisisce la camera autonomamente (no user gesture richiesto nel parent) &rarr; quando il marker viene riconosciuto con confidenza sufficiente, il frame invia <code>postMessage({ type: 'markerFound', markerId, confidence })</code> &rarr; il parent Vue riceve il messaggio, identifica lo spazio associato in <code>NFT_SPACES[]</code>, aggiorna il ReferentTracker e invia la richiesta chat con <code>query_type: "nft_scan"</code>.
+</div>
+
+<p>Il marker Bovisa usa <code>campus_area: 'Bovisa'</code> invece di <code>space_id</code> (AD-23): il D1Adapter esegue un filtro <code>campus_area = 'Bovisa'</code> che restituisce tutti gli episodi dei tre spazi Bovisa (<code>bov_design</code>, <code>bov_bl27</code>, <code>bov_b2</code>).</p>
+
+<h3>3.5 ReferentTracker: contesto multidimensionale</h3>
+
+<p>Il <code>useReferentTracker.ts</code> composable mantiene 4 assi di contesto indipendenti con TTL separati. Questa struttura permette ai task di coesistere e al contesto di scadere in modo naturale senza dover resettare esplicitamente la sessione:</p>
+
+<table>
+  <tr><th>Asse</th><th>Impostato da</th><th>TTL</th><th>Esempio</th></tr>
+  <tr><td><code>spatial</code></td><td>QR scan, NFT marker, slot voce</td><td>5 min</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
+  <tr><td><code>temporal</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>2 min</td><td><code>{ year_from: 2010, year_to: 2019 }</code></td></tr>
+  <tr><td><code>thematic</code></td><td>Slot voce</td><td>90 s</td><td><code>{ themes: ["music"] }</code></td></tr>
+  <tr><td><code>episode</code></td><td>QR scan (episodio specifico)</td><td>30 s</td><td><code>{ episode_id: "cm_a22117e333e8" }</code></td></tr>
+</table>
+
+<h3>3.6 Corpus e retrieval</h3>
+
+<p>Il corpus e' composto da 14 episodi reali curati a mano, caricati su CF D1 tramite migration SQL (<code>0002_seed.sql</code>). In sviluppo locale senza binding D1, <code>getAdapter()</code> cade automaticamente su <code>MockJsonAdapter</code> che legge <code>campus_memory.mock.json</code>.</p>
+
+<div class="cols-2">
+  <div class="arch-box">
+    <strong>Distribuzione per campus:</strong><br>
+    Campus Leonardo: 11 episodi (leo_de_donato &times;5, leo_campus &times;4, leo_trifoglio &times;1, leo_piazza &times;1)<br>
+    Campus Bovisa: 3 episodi (bov_design &times;1, bov_bl27 &times;1, bov_b2 &times;1)
+  </div>
+  <div class="arch-box">
+    <strong>Distribuzione temporale:</strong><br>
+    2009-2013: 6 episodi<br>
+    2014-2019: 4 episodi<br>
+    2020-2024: 4 episodi<br>
+    Temi: music, talk, inauguration, sustainability, film, protest, memorial
+  </div>
+</div>
+
+<p>Il retrieval in produzione usa esclusivamente FTS5 BM25 (AD-21): con 14 episodi il retrieval denso (embeddings) non aggiunge valore significativo. Lo schema D1 include la virtual table <code>episodes_fts</code> sincronizzata automaticamente con 3 trigger INSERT/UPDATE/DELETE.</p>
+
+<h3>3.7 Sicurezza e deployment</h3>
+
+<div class="tip">
+  <strong>API key mai client-side (AD-08):</strong> tutte le chiamate al LLM passano da CF Pages Functions. Le chiavi vivono esclusivamente nelle CF Pages Environment Variables (dashboard Cloudflare). Il bundle frontend non contiene credenziali.
+</div>
+
+<p>Il deploy e' automatico ad ogni push su <code>main</code>: CF Pages esegue <code>nuxt generate</code>, distribuisce il bundle statico su CDN globale e aggiorna le Functions. La versione di build (SHA commit) e' visibile nel footer dell'app (<code>fe v&lt;sha&gt;</code> dal bundle, <code>be v&lt;sha&gt;</code> da <code>/healthz</code>).</p>
+
+<p>L'accesso e' protetto da magic link one-time (24h) con sessione 7 giorni persistita in Cloudflare KV. Questo permette di distribuire link personalizzati ai beta tester senza account o password.</p>
+
+<p class="doc-footer">
+  Campus Echoes &middot; Politecnico di Milano &middot; MITA a.y. 2025-26 &middot; Filiberto Canino
+</p>
+
+</body>
+</html>
