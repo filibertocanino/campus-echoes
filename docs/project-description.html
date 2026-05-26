@@ -292,7 +292,7 @@
   </tr>
   <tr>
     <td><strong>Contesto conversazionale persistente</strong></td>
-    <td>Il sistema mantiene il contesto multidimensionale della sessione (spazio, periodo, tema, episodio specifico) permettendo follow-up naturali.</td>
+    <td>Il sistema mantiene il contesto multidimensionale della sessione (spazio, periodo, episodio specifico) permettendo follow-up naturali.</td>
   </tr>
 </table>
 
@@ -311,18 +311,18 @@
 <p><strong>Flusso d'uso:</strong></p>
 <ol>
   <li>L'utente tiene premuto il pulsante microfono e formula una domanda libera (oppure digita nel campo testo)</li>
-  <li>L'ASR trascrive l'audio; il sistema estrae slot semantici (spazio, periodo, tema) tramite <code>parseVoiceSlots</code> e aggiorna il ReferentTracker</li>
+  <li>L'ASR trascrive l'audio; il sistema estrae slot semantici (spazio e periodo) tramite <code>parseVoiceSlots</code> e aggiorna il ReferentTracker</li>
   <li>Il backend esegue retrieval BM25 su D1, filtra per soglia e genera la risposta LLM con citation brackets <code>[cm_id]</code></li>
   <li>Il sistema legge la risposta ad alta voce (TTS browser) e mostra i citation chip cliccabili con link Wayback</li>
-  <li>L'utente puo' continuare la conversazione: il contesto spaziale/temporale/tematico persiste nella sessione</li>
+  <li>L'utente puo' continuare la conversazione: il contesto spaziale e temporale persiste nella sessione</li>
 </ol>
 
 <p><strong>Domande di prova rappresentative:</strong></p>
 <table>
   <tr><th>Tipo di query</th><th>Esempio</th><th>Slot estratti</th></tr>
   <tr><td>Per spazio</td><td>"Cosa e' successo nell'Aula De Donato?"</td><td><code>space_id: leo_de_donato</code></td></tr>
-  <tr><td>Per periodo</td><td>"Ci sono stati eventi musicali prima del 2015?"</td><td><code>year_to: 2015, themes: [music]</code></td></tr>
-  <tr><td>Per campus</td><td>"Cosa e' successo a Bovisa negli anni 2010?"</td><td><code>campus_area: Bovisa, year_from: 2010</code></td></tr>
+  <tr><td>Per periodo</td><td>"Ci sono stati eventi musicali prima del 2015?"</td><td><code>year_to: 2015</code></td></tr>
+  <tr><td>Per campus</td><td>"Cosa e' successo a Bovisa negli anni 2010?"</td><td><code>campus_area: Bovisa, year_from: 2010, year_to: 2019</code></td></tr>
   <tr><td>Libera</td><td>"Raccontami qualcosa di insolito"</td><td>nessun filtro (full-text BM25)</td></tr>
 </table>
 
@@ -352,7 +352,7 @@
   <strong>Punto di integrazione critico:</strong> lo scan QR e l'avvio del TTS avvengono senza ulteriore input utente. Il sistema non chiede conferma, inizia a parlare appena il QR e' letto con sufficiente confidenza. Questo e' il comportamento <em>truly integrated</em> che distingue T2 da un semplice "scan + open link".
 </div>
 
-<p><strong>Fallback:</strong> se dopo alcuni secondi nessun QR viene letto (scarsa illuminazione, distanza eccessiva, tremolii), compare un pulsante per selezionare lo spazio manualmente dalla lista degli spazi noti. In questo caso <code>query_type</code> passa a <code>"user"</code> e il contesto e' spaziale (non episodico).</p>
+<p><strong>Fallback:</strong> se dopo alcuni secondi nessun QR viene letto (scarsa illuminazione, distanza eccessiva, tremolii), compare un pulsante per selezionare lo spazio manualmente dalla lista degli spazi noti. In questo caso <code>query_type</code> passa a <code>"space_select"</code> e il contesto e' spaziale (non episodico).</p>
 
 <p><strong>Aspetti importanti:</strong></p>
 <ul>
@@ -455,12 +455,12 @@
 
 <ol>
   <li><strong>ASR:</strong> <code>useSpeech.ts</code> avvia <code>SpeechRecognition</code> al press del pulsante; la trascrizione arriva come evento <code>result</code> in tempo reale</li>
-  <li><strong>Slot filling:</strong> <code>parseVoiceSlots(transcript)</code> estrae spazio, anno, tema dalla frase e aggiorna il <code>ReferentTracker</code> con TTL differenziati (spatial 5min, temporal 2min, thematic 90s, episode 30s)</li>
+  <li><strong>Slot filling:</strong> <code>parseVoiceSlots(transcript)</code> estrae spazio e periodo dalla frase (periodo espresso come range decennale) e aggiorna il <code>ReferentTracker</code>; spatial ed episode sono persistenti per l'intera sessione, temporal scade dopo 2 min</li>
   <li><strong>POST /api/chat:</strong> il client invia <code>{ user_query, query_type, referent, history }</code>; <code>referent</code> e' lo snapshot corrente del tracker</li>
-  <li><strong>Retrieval (D1Adapter):</strong> il backend esegue FTS5 BM25 su <code>episodes_fts</code>, poi applica filtri JS (space_id, campus_area, year, themes); assegna score = bm25 + filtersMatchBonus (0.15)</li>
-  <li><strong>Grounding check:</strong> <code>topK.filter(r =&gt; r.score &gt;= 0.20)</code>; se vuoto &rarr; <code>{ refuse: true }</code>; il client mostra un messaggio di reindirizzo senza chiamare il LLM</li>
-  <li><strong>LLM generation:</strong> il proxy costruisce il system prompt con istruzioni citation-grounded (max 2 frasi, cita con <code>[cm_id]</code>), inietta i narrative degli episodi come contesto e chiama Azure AI</li>
-  <li><strong>Response:</strong> <code>{ answer, citations[], tts_text, took_ms }</code>; <code>tts_text</code> e' <code>answer</code> ripulito da markdown e citation brackets</li>
+  <li><strong>Retrieval (D1Adapter):</strong> il backend esegue FTS5 BM25 su <code>episodes_fts</code>, poi applica filtri JS (space_id, campus_area, year_from, year_to); assegna score = bm25 + filtersMatchBonus (0.15)</li>
+  <li><strong>Grounding check:</strong> <code>topK.filter(r =&gt; r.score &gt;= 0.20)</code>; se vuoto, prima ritenta con query vuota e stessi filtri, poi senza filtri; se ancora vuoto il LLM riceve istruzione di reindirizzo gentile (<code>isRedirect</code>) senza inventare fatti</li>
+  <li><strong>LLM generation:</strong> il proxy costruisce il system prompt con istruzioni citation-grounded (max 2 frasi, cita con <code>[cm_id]</code>), inietta i narrative degli episodi come contesto e chiama Azure AI; risposta attesa in formato JSON</li>
+  <li><strong>Response:</strong> <code>{ answer, citations[], tts_text, suggestions[], took_ms }</code>; <code>tts_text</code> e' <code>answer</code> ripulito da markdown e citation brackets; <code>suggestions</code> sono 2-3 domande contestuali generate dal LLM</li>
   <li><strong>TTS:</strong> <code>useSpeech.ts</code> legge <code>tts_text</code> via <code>window.speechSynthesis</code>; i citation chip vengono renderizzati in parallelo con link Wayback cliccabili</li>
 </ol>
 
@@ -470,7 +470,7 @@
 
 <div class="arch-box">
   <strong>Flusso iframe &harr; Vue (T3):</strong><br>
-  <code>/ar-nft.html</code> caricato con <code>&lt;iframe src="/ar-nft.html" allow="camera"&gt;</code> &rarr; A-Frame inizializza e acquisisce la camera autonomamente (no user gesture richiesto nel parent) &rarr; quando il marker viene riconosciuto con confidenza sufficiente, il frame invia <code>postMessage({ type: 'markerFound', markerId, confidence })</code> &rarr; il parent Vue riceve il messaggio, identifica lo spazio associato in <code>NFT_SPACES[]</code>, aggiorna il ReferentTracker e invia la richiesta chat con <code>query_type: "nft_scan"</code>.
+  <code>/ar-nft.html</code> caricato con <code>&lt;iframe src="/ar-nft.html" allow="camera"&gt;</code> &rarr; A-Frame inizializza e acquisisce la camera autonomamente (no user gesture richiesto nel parent) &rarr; il frame invia due tipi di messaggi distinti: <code>postMessage({ type: 'markerConfidence', markerId, confidence })</code> in continuo per aggiornare la UI, e <code>postMessage({ type: 'markerFound', markerId })</code> quando la confidenza supera la soglia &rarr; il parent Vue riceve <code>markerFound</code>, identifica lo spazio associato in <code>NFT_SPACES[]</code>, aggiorna il ReferentTracker e invia la richiesta chat con <code>query_type: "nft_scan"</code>.
 </div>
 
 <p>Il marker Bovisa usa <code>campus_area: 'Bovisa'</code> invece di <code>space_id</code>: il D1Adapter esegue un filtro <code>campus_area = 'Bovisa'</code> che restituisce tutti gli episodi dei tre spazi Bovisa (<code>bov_design</code>, <code>bov_bl27</code>, <code>bov_b2</code>).</p>
