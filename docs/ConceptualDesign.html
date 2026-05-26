@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Campus Echoes - Conceptual Design</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 22mm 18mm;
+  }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+  }
+
+  h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #3a3a8c;
+    border-bottom: 2px solid #3a3a8c;
+    padding-bottom: 6px;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #3a3a8c;
+    margin: 20px 0 6px;
+    page-break-before: always;
+    break-before: page;
+  }
+  h2.first { page-break-before: avoid; break-before: avoid; }
+
+  h3 { font-size: 11pt; color: #444; margin: 14px 0 4px; }
+
+  h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+
+  p { margin: 6px 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 9.5pt;
+    margin: 8px 0;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 5px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f0f0f8;
+    color: #3a3a8c;
+    font-weight: 600;
+  }
+  table, tr, td, th { page-break-inside: avoid; break-inside: avoid; }
+
+  blockquote {
+    background: #fff8e1;
+    border-left: 3px solid #f9a825;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  blockquote p { margin: 4px 0; }
+  blockquote, pre { page-break-inside: avoid; break-inside: avoid; }
+
+  code {
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 9pt;
+    background: #f4f4f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #f4f4f8;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 9pt;
+    white-space: pre-wrap;
+    margin: 8px 0;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  figure {
+    margin: 8px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e0ddd5;
+    margin: 16px 0;
+  }
+
+  .subtitle {
+    font-size: 10pt;
+    color: #555;
+    margin: 0 0 14px;
+  }
+
+  .nota {
+    color: #6a5800;
+    font-style: italic;
+    font-size: 0.9em;
+  }
+
+  .doc-footer {
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 1px solid #e0ddd5;
+    font-size: 9pt;
+    font-style: italic;
+    color: #888;
+    text-align: center;
+  }
+
+  .print-help {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 280px;
+    background: #3a3a8c;
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    z-index: 9999;
+  }
+  .print-help strong { display: block; margin-bottom: 4px; font-size: 12.5px; }
+  .print-help kbd {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 11px;
+  }
+  .print-help button {
+    margin-top: 8px;
+    background: #fff;
+    color: #3a3a8c;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 11.5px;
+  }
+  .print-help .close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    color: rgba(255,255,255,0.7);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: normal;
+  }
+
+  @media print {
+    .print-help { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="print-help" id="printHelp">
+  <button class="close" onclick="document.getElementById('printHelp').remove()" aria-label="chiudi">×</button>
+  <strong>Salva come PDF</strong>
+  1. <kbd>⌘</kbd>+<kbd>P</kbd> (o <kbd>Ctrl</kbd>+<kbd>P</kbd>)<br>
+  2. Destinazione: <em>Salva come PDF</em><br>
+  3. Altre impostazioni → <em>deseleziona</em> "Intestazioni e piè di pagina"<br>
+  4. Salva
+  <br>
+  <button onclick="window.print()">Apri stampa</button>
+</aside>
+
+<h1>Campus Echoes - Conceptual Design</h1>
+<p class="subtitle">
+  <strong>Filiberto Canino</strong> · Matricola 308027 · Codice Persona 10755375<br>
+  Multimodal Interactive Technologies and Applications · Politecnico di Milano · A.A. 2025–26
+</p>
+<hr>
+
+<!-- ============================================================ -->
+<h2 class="first">1. Scenario complessivo</h2>
+
+<p>Il Politecnico di Milano nasconde nei suoi spazi strati di memoria che nessuno ha mai reso interrogabile: concerti nel Giardino del Rettorato, eventi di associazioni studentesche, mostre e talk nelle aule… Questi eventi sono documentati in centinaia di articoli sul <em>Politam-tam</em> (2009–2024) - dispersi in archivi non strutturati.</p>
+
+<p><strong>Campus Echoes li rende accessibili attraverso voce e fotocamera.</strong> Ogni risposta cita la fonte d'archivio originale: l'utente può verificare con un tap.</p>
+
+<blockquote>
+  <p><strong>Nota sul prototipo dimostrativo:</strong> il prototipo attuale utilizza un dataset di esempio (9 episodi costruiti ad-hoc, conformi allo schema reale) che simula i tre task in modo realistico. La pipeline Python di indicizzazione del corpus Wayback Machine è pianificata come fase successiva; il codice del prototipo è strutturato per ricevere il dataset reale con una sostituzione dell'adapter di retrieval.</p>
+</blockquote>
+
+<table>
+  <tr><th>Campo</th><th>Valore</th></tr>
+  <tr><td><strong>Corpus</strong></td><td>Snapshot Wayback Machine di <code>politamtam.polimi.it</code>, 2009–2024, ≥100 episodi indicizzati</td></tr>
+  <tr><td><strong>Tipi di memoria</strong></td><td>Sociale (rituali collettivi), episodica (eventi datati), istituzionale (atti ufficiali), architettonica (trasformazioni degli spazi)</td></tr>
+  <tr><td><strong>True integration</strong></td><td>T2 e T3 richiedono entrambe le modalità: rimuoverne una degrada il task in modo non recuperabile</td></tr>
+  <tr><td><strong>Citation-grounded</strong></td><td>Il sistema risponde <code>refuse: true</code> se nessun episodio supera la soglia di similarità (score ≥ 0.20) nel retrieval; la risposta include il motivo (<code>low_similarity</code> o <code>domanda fuori contesto</code>).</td></tr>
+  <tr><td><strong>Media type</strong></td><td>≥3 media type incorporati nell'esperienza: audio TTS sintetizzato a runtime; video stream camera (elaborato da jsQR in T2 e AR.js in T3); thumbnail di screenshot storico embedded nelle CitationChip (<code>source.image_url</code>). Nel corpus reale ogni episodio avrà uno screenshot Wayback; nel mock attuale 3 episodi su 9 lo includono.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>2. Task 1 - Conversational Exploration</h2>
+
+<p><strong>Persona:</strong> Giulia, 34 anni, architetta, ex-studentessa - torna per un convegno e vuole ritrovare un ricordo dal campus.</p>
+
+<table>
+  <tr><th>Campo</th><th>Descrizione</th></tr>
+  <tr><td><strong>User goal</strong></td><td>Recuperare la memoria di un evento specifico senza essere fisicamente nel campus</td></tr>
+  <tr><td><strong>Modalità</strong></td><td>Voce (principale) + testo (fallback) - non richiede camera</td></tr>
+  <tr><td><strong>Vincoli ambientali</strong></td><td>Rumore di fondo moderato; vuole risposta rapida senza aprire app complesse</td></tr>
+  <tr><td><strong>Contributo voce</strong></td><td>Query in linguaggio naturale, filtri tema e periodo temporale</td></tr>
+</table>
+
+<h3>Storyboard</h3>
+<figure>
+  <img src="storyboard_1.png" alt="Storyboard T1 - Conversational Exploration">
+</figure>
+
+<h3>Analisi di grounding</h3>
+<table>
+  <tr><th>Fase</th><th>T1 - Conversational</th></tr>
+  <tr><td><strong>Sense</strong></td><td>Web Speech API cattura query vocale in italiano (ASR)</td></tr>
+  <tr><td><strong>Interpret</strong></td><td>Slot filling automatico via <code>parseVoiceSlots()</code>: <code>theme</code> (keyword match su vocabolario tematico), <code>time_window</code> (pattern regex su decenni/anni). Il referent aggiornato viene passato al proxy insieme alla query.</td></tr>
+  <tr><td><strong>Ground</strong></td><td>UI mostra la query in chat mentre il proxy risponde</td></tr>
+  <tr><td><strong>Act</strong></td><td>Retrieval top-3 episodi → proxy LLM → risposta TTS + CitationChip con <code>wayback_url</code> e thumbnail storico embedded</td></tr>
+  <tr><td><strong>Repair (P7)</strong></td><td>ASR confidence &lt; 0.6 → dialog: "Hai detto: '…'? Conferma o riformula" prima di procedere</td></tr>
+</table>
+
+<h3>Fallback</h3>
+<p>Microfono non disponibile o non supportato (iOS/Safari) → input testuale visibile con le stesse funzionalità.</p>
+
+<!-- ============================================================ -->
+<h2>3. Task 2 - Point-and-Ask</h2>
+
+<p><strong>Persona:</strong> Marco, 22 anni, studente magistrale - fa ricerca sulla storia politica del campus, cinque minuti davanti a una targa.</p>
+
+<table>
+  <tr><th>Campo</th><th>Descrizione</th></tr>
+  <tr><td><strong>User goal</strong></td><td>Interrogare la storia di uno spazio fisico specifico senza digitare</td></tr>
+  <tr><td><strong>Modalità</strong></td><td>Camera (QR → <code>space_id</code>) + Voce (filtri tema/periodo) - <strong>truly integrated</strong></td></tr>
+  <tr><td><strong>Vincoli ambientali</strong></td><td>Una mano occupata (zaino in spalla); rumore ambientale; luce variabile</td></tr>
+  <tr><td><strong>Contributo visione</strong></td><td>QR su targa fisica → <code>space_id</code> preciso e non ambiguo (decode via <strong>jsQR</strong>, canvas frame loop)</td></tr>
+  <tr><td><strong>Contributo voce</strong></td><td>Tema, periodo temporale, intent della query</td></tr>
+</table>
+
+<h3>Storyboard</h3>
+<figure>
+  <img src="storyboard_2.png" alt="Storyboard T2 - Point-and-Ask">
+</figure>
+
+<h3>Analisi di grounding</h3>
+<table>
+  <tr><th>Fase</th><th>T2 - Point-and-Ask</th></tr>
+  <tr><td><strong>Sense</strong></td><td>Camera legge QR marker via <strong>jsQR</strong> (canvas frame loop) → <code>space_id</code>; ASR riceve query vocale</td></tr>
+  <tr><td><strong>Interpret</strong></td><td><strong>P4 Slot Filling</strong>: <code>space_id</code> da visione + <code>theme</code>/<code>time_window</code> da voce si fondono in un'unica query filtrata</td></tr>
+  <tr><td><strong>Ground</strong></td><td>Badge SpaceOverlay: "Aula De Donato · 3 memorie trovate" - conferma visiva che lo spazio è stato riconosciuto</td></tr>
+  <tr><td><strong>Act</strong></td><td>Retrieval filtrato per spazio + periodo → risposta TTS + CitationChip contestualizzato</td></tr>
+  <tr><td><strong>Repair (F3)</strong></td><td>QR non leggibile → dopo 12s senza riconoscimento TTS avvisa l'utente; fallback GPS (<code>navigator.geolocation</code> + distanza haversine) seleziona lo spazio più vicino, lo annuncia via TTS e avvia automaticamente il prompt di presentazione. Fallback manuale (P2) disponibile se GPS negato.</td></tr>
+</table>
+
+<blockquote>
+  <p><strong>True integration:</strong> senza QR il <code>space_id</code> è ignoto → la query non ha referente spaziale → risultati irrilevanti. Senza voce lo spazio è identificato ma non esiste alcuna domanda. I due canali sono due metà della stessa query.</p>
+  <p><strong>Nota sul fallback P2:</strong> il fallback GPS/manuale soddisfa il requisito di graceful degradation (P2) per ambienti senza targa fisica o camera non disponibile. Non costituisce una via alternativa equivalente al flusso nominale: in mobilità con una mano occupata, il QR rimane l'unica modalità fluida per ancorare il referente spaziale.</p>
+</blockquote>
+
+<!-- ============================================================ -->
+<h2>4. Task 3 - Point Artifact + Voice Deep-Dive</h2>
+
+<p><strong>Persona:</strong> Léa, 21 anni, studentessa Erasmus (Francia) - al Bovisa, vede una locandina sconosciuta.</p>
+
+<table>
+  <tr><th>Campo</th><th>Descrizione</th></tr>
+  <tr><td><strong>User goal</strong></td><td>Scoprire la storia di un artefatto fisico (locandina, logo, lapide) e approfondire con domande successive</td></tr>
+  <tr><td><strong>Modalità</strong></td><td>Camera (NFT image tracking via AR.js → <code>artifact_id</code>) + Voce (deep-dive, follow-up) - <strong>truly integrated</strong></td></tr>
+  <tr><td><strong>Vincoli ambientali</strong></td><td>Italiano limitato; luce artificiale variabile; nessuna conoscenza pregressa del corpus</td></tr>
+  <tr><td><strong>Contributo visione</strong></td><td>NFT tracking riconosce l'artefatto → <code>artifact_id</code> + confidence score (ramp simulata 0.55 → 0.70 → 0.88 con stabilità temporale)</td></tr>
+  <tr><td><strong>Contributo voce</strong></td><td>Intent, conferma disambiguazione, domande di approfondimento</td></tr>
+</table>
+
+<h3>Storyboard</h3>
+<figure>
+  <img src="storyboard_3.png" alt="Storyboard T3 - Point Artifact + Voice Deep-Dive">
+</figure>
+
+<h3>Analisi di grounding</h3>
+<table>
+  <tr><th>Fase</th><th>T3 - Point Artifact</th></tr>
+  <tr><td><strong>Sense</strong></td><td>NFT image tracking via AR.js (iframe isolato + postMessage) → <code>artifact_id</code> + confidence crescente; ASR → intent <span class="nota">(limitazione accettata: ASR fisso a it-IT - il corpus è in italiano; il fallback testuale è disponibile per utenti non italofoni)</span></td></tr>
+  <tr><td><strong>Interpret</strong></td><td><strong>P6 Vision Proposes</strong>: confidence ≥ 0.8 → auto-confirm diretto; &lt; 0.6 → attesa senza azione. Variante <code>/task3v1-1</code>: confidence 0.6–0.8 → dialog con badge "Match: XX%" → conferma vocale o tap tra i candidati.</td></tr>
+  <tr><td><strong>Ground</strong></td><td>Badge "Match: XX%" nel detected-bar sotto la camera, aggiornato in tempo reale con la confidence del marker. <span class="nota">(limitazione accettata: bounding box sovrapposto all'immagine non implementabile via CSS - l'iframe A-Frame è isolato per design; il badge nel detected-bar assolve la stessa funzione di trasparenza)</span></td></tr>
+  <tr><td><strong>Act (P6)</strong></td><td>Confidence ≥ 0.8 → deep-dive automatico via TTS. Variante <code>/task3v1-1</code>: confidence 0.6–0.8 → dialog con lista candidati e conferma vocale → deep-dive.</td></tr>
+  <tr><td><strong>Repair (F4)</strong></td><td>NFT confidence &lt; 0.6 → dopo 3s avvisa: "Non vedo nessun artefatto. Seleziona dalla lista." → lista artefatti per edificio (fallback manuale)</td></tr>
+</table>
+
+<blockquote>
+  <p><strong>True integration:</strong> senza NFT l'<code>artifact_id</code> è ignoto → impossibile fare deep-dive su quell'artefatto specifico. Senza voce l'artefatto è identificato ma non c'è domanda. Il <strong>ReferentTracker</strong> (P3) mantiene <code>artifact_id</code> attivo tra i turn: Léa può fare follow-up senza re-inquadrare.</p>
+</blockquote>
+
+<!-- ============================================================ -->
+<h2>5. Architettura e stack</h2>
+
+<pre><code>Browser (orchestratore multimodale)
+  ├── Vision T2: jsQR          (canvas frame loop, decode QR → space_id)
+  ├── Vision T3: AR.js + A-Frame  (NFT image tracking via iframe isolato + postMessage)
+  ├── Voice:  Web Speech API   (ASR it-IT + TTS speechSynthesis browser)
+  └── ReferentTracker          (spatial · temporal · thematic · episode - TTL separati)
+            ↓
+  Serverless proxy - CF Pages Functions (API keys server-side, mai esposte al browser)
+  ├── Retrieval: MockJsonAdapter (dataset esempio) → SQLite FTS5 + sqlite-vec (corpus reale)
+  ├── Prompt assembly: RAG citation-grounded
+  └── LLM API → risposta + citazioni (wayback_url + image_url thumbnail embedded)</code></pre>
+
+<table>
+  <tr><th>Layer</th><th>Tecnologia</th></tr>
+  <tr><td>Frontend framework</td><td>Nuxt 3 + Vue 3, deploy su Cloudflare Pages</td></tr>
+  <tr><td>AR / Vision T2</td><td>jsQR (canvas frame loop, native Web APIs - nessuna dipendenza esterna)</td></tr>
+  <tr><td>AR / Vision T3</td><td>AR.js + A-Frame (NFT image tracking via iframe isolato + postMessage)</td></tr>
+  <tr><td>Voice I/O</td><td>Web Speech API nativa (ASR it-IT + TTS via speechSynthesis browser); audio unlock esplicito via gesture per compatibilità mobile</td></tr>
+  <tr><td>Backend proxy</td><td>Cloudflare Pages Functions - API keys server-side, zero esposizione client</td></tr>
+  <tr><td>Auth</td><td>Magic link via CF KV (TTL 24h token, TTL 7gg sessione); invio email tramite worker Cloudflare + Brevo API</td></tr>
+  <tr><td>Retrieval (prototipo)</td><td>Dataset mock JSON (9 episodi di esempio) - interfaccia pronta per SQLite reale</td></tr>
+  <tr><td>Retrieval (corpus reale)</td><td>SQLite FTS5 (lessicale BM25) + sqlite-vec (embeddings densi)</td></tr>
+  <tr><td>Corpus pipeline</td><td>Python offline: Wayback CDX → fetch → parse → normalizzazione → SQLite</td></tr>
+</table>
+
+<h3>Pattern multimodali applicati</h3>
+<table>
+  <tr><th>Pattern</th><th>Task</th><th>Applicazione</th></tr>
+  <tr><td>P1 Deictic Frame + Speak</td><td>T2, T3</td><td>Camera ancora il referente (QR/NFT), voce specifica la richiesta</td></tr>
+  <tr><td>P2 Graceful Degradation</td><td>T2, T3</td><td>T2: GPS + lista manuale se QR non leggibile; T3: lista artefatti se NFT non riconosciuto</td></tr>
+  <tr><td>P3 Persistent Referent</td><td>T3</td><td>ReferentTracker mantiene <code>artifact_id</code> attivo tra i turn di dialogo</td></tr>
+  <tr><td>P4 Slot Filling</td><td>T1, T2, T3</td><td>Vision riempie slot spaziale/artefatto; voce riempie slot temporale/tematico via <code>parseVoiceSlots()</code></td></tr>
+  <tr><td>P6 Vision Proposes</td><td>T3</td><td>confidence ≥ 0.8 → auto-confirm; 0.6–0.8 → dialog con score → conferma vocale (variante <code>/task3v1-1</code>)</td></tr>
+  <tr><td>P7 Repair-first</td><td>T1, T2, T3</td><td>ASR confidence &lt; 0.6 → chiarimento prima di agire; timeout senza input visivo → TTS repair prompt</td></tr>
+</table>
+
+<p class="doc-footer">
+  Campus Echoes · Politecnico di Milano · MITA a.y. 2025–26 · Filiberto Canino · Matr. 308027
+</p>
+
+</body>
+</html>

@@ -264,22 +264,23 @@
 
 <!-- ============================================================ -->
 <h1>Campus Echoes</h1>
-<p class="subtitle">Politecnico di Milano &middot; MITA a.y. 2025-26 &middot; Filiberto Canino &middot; individuale, non frequentante</p>
+<p class="subtitle"><strong>Filiberto Canino</strong> · Matricola 308027 · Codice Persona 10755375<br>
+  Multimodal Interactive Technologies and Applications · Politecnico di Milano · A.A. 2025–26</p>
 <hr>
 
 <!-- ============================================================ -->
 <h2 class="first">1. Concept</h2>
 
-<p>Campus Echoes e' una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali - concerti, inaugurazioni, proteste, incontri culturali - avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
+<p>Campus Echoes e' una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali (concerti, inaugurazioni, proteste, incontri culturali) avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
 
-<p>La caratteristica distintiva del progetto e' la <strong>fusione tra spazio fisico e conversazione AI</strong>: l'utente non naviga un database, ma dialoga con i luoghi. Un QR code su una locandina o il riconoscimento visivo di una targa del campus diventano il punto di innesco per una conversazione contestualizzata che il sistema grounding con citazioni verificabili.</p>
+<p>La caratteristica distintiva del progetto e' la <strong>fusione tra spazio fisico e conversazione AI</strong>: l'utente non naviga un database, ma dialoga con i luoghi. Un QR code su una locandina o il riconoscimento visivo di una targa del campus diventano il punto di innesco per una conversazione contestualizzata con citazioni verificabili.</p>
 
 <h3>Caratteristiche fondamentali</h3>
 <table>
   <tr><th>Caratteristica</th><th>Implementazione</th></tr>
   <tr>
     <td><strong>Multimodalita' integrata</strong></td>
-    <td>Voce (ASR/TTS via Web Speech API), visione (QR scan e AR marker recognition via AR.js/A-Frame), testo - tutti operativi all'interno dello stesso flusso conversazionale</td>
+    <td>Voce (ASR/TTS via Web Speech API), visione (QR scan e AR marker recognition via AR.js/A-Frame), testo. Tutti operativi all'interno dello stesso flusso conversazionale</td>
   </tr>
   <tr>
     <td><strong>Citation-grounded</strong></td>
@@ -287,15 +288,15 @@
   </tr>
   <tr>
     <td><strong>True integration</strong></td>
-    <td>In T2 e T3 il riconoscimento visivo (QR/NFT marker) inicia automaticamente una presentazione vocale senza richiedere ulteriore input utente: visione e voce sono fused in un unico evento</td>
+    <td>In T2 e T3 il riconoscimento visivo (QR/NFT marker) inizia automaticamente una presentazione vocale senza richiedere ulteriore input utente. Le successive domande dell'utente vengono incapsulate insieme al contesto scansionato in una richiesta al LLM: visione e voce sono uniti in un unico evento</td>
   </tr>
   <tr>
     <td><strong>Contesto conversazionale persistente</strong></td>
-    <td>Il ReferentTracker mantiene il contesto multidimensionale della sessione (spazio, periodo, tema, episodio specifico) con TTL separati, permettendo follow-up naturali</td>
+    <td>Il sistema mantiene il contesto multidimensionale della sessione (spazio, periodo, tema, episodio specifico) permettendo follow-up naturali.</td>
   </tr>
 </table>
 
-<p>Il corpus e' intenzionalmente ristretto (14 episodi curati a mano) per garantire qualita' della citazione e verificabilita' delle fonti, in linea con un approccio di prototipazione responsabile dell'AI.</p>
+<p>Il corpus e' ristretto (14 episodi importati a mano) per poter controllare qualita' della citazione e verificabilita' delle fonti, in linea con un approccio di prototipazione responsabile dell'AI.</p>
 
 <!-- ============================================================ -->
 <h2>2. Task principali</h2>
@@ -319,14 +320,13 @@
 <p><strong>Domande di prova rappresentative:</strong></p>
 <table>
   <tr><th>Tipo di query</th><th>Esempio</th><th>Slot estratti</th></tr>
-  <tr><td>Per spazio</td><td>"Cosa e' successo all'Aula De Donato?"</td><td><code>space_id: leo_de_donato</code></td></tr>
+  <tr><td>Per spazio</td><td>"Cosa e' successo nell'Aula De Donato?"</td><td><code>space_id: leo_de_donato</code></td></tr>
   <tr><td>Per periodo</td><td>"Ci sono stati eventi musicali prima del 2015?"</td><td><code>year_to: 2015, themes: [music]</code></td></tr>
-  <tr><td>Per tema</td><td>"Parlami di eventi sulla sostenibilita'"</td><td><code>themes: [celebration, inauguration]</code></td></tr>
   <tr><td>Per campus</td><td>"Cosa e' successo a Bovisa negli anni 2010?"</td><td><code>campus_area: Bovisa, year_from: 2010</code></td></tr>
   <tr><td>Libera</td><td>"Raccontami qualcosa di insolito"</td><td>nessun filtro (full-text BM25)</td></tr>
 </table>
 
-<p><strong>Aspetti critici per la valutazione euristica:</strong></p>
+<p><strong>Aspetti importanti:</strong></p>
 <ul>
   <li>Feedback visivo durante l'ascolto (stato ASR: idle / recording / processing)</li>
   <li>Gestione del refuse: quando nessun episodio e' pertinente, il sistema risponde con un reindirizzo gentile invece di inventare</li>
@@ -341,24 +341,23 @@
 
 <p><strong>Flusso d'uso:</strong></p>
 <ol>
-  <li>L'utente apre T2; la modal di onboarding guida l'acquisizione dei permessi microfono e camera in sequenza (AD-24)</li>
-  <li>Il viewfinder mostra il feed camera in tempo reale; lo scanner QR opera in background a 10 fps tramite <code>jsQR</code></li>
-  <li>Al riconoscimento del payload <code>mita://episode/&lt;episode_id&gt;/&lt;space_id&gt;</code>, il sistema imposta automaticamente il ReferentTracker (episode + spatial) e invia una richiesta <code>query_type: "qr_scan"</code></li>
-  <li>Il sistema inizia a parlare automaticamente: presenta l'episodio in una frase e chiede se l'utente vuole esplorare lo stesso spazio o lo stesso periodo</li>
+  <li>L'utente apre T2; la modal di onboarding guida l'acquisizione dei permessi microfono e camera in sequenza</li>
+  <li>Il viewfinder mostra il feed camera in tempo reale; lo scanner QR opera in background tramite <code>jsQR</code></li>
+  <li>Al riconoscimento del payload <code>&lt;episode_id&gt;/&lt;space_id&gt;</code>, il sistema imposta automaticamente il ReferentTracker (episode + spatial) e invia una richiesta <code>query_type: "qr_scan"</code></li>
+  <li>Il sistema inizia a parlare automaticamente: presenta l'episodio in una frase e chiede se l'utente vuole dettagli o esplorare lo stesso spazio o lo stesso periodo</li>
   <li>L'utente puo' rispondere con voce o testo; il contesto dell'episodio guida le risposte successive</li>
 </ol>
 
 <div class="warn">
-  <strong>Punto di integrazione critico:</strong> lo scan QR e l'avvio del TTS avvengono senza ulteriore input utente. Il sistema non chiede conferma - inizia a parlare appena il QR e' letto con sufficiente confidenza. Questo e' il comportamento <em>truly integrated</em> che distingue T2 da un semplice "scan + open link".
+  <strong>Punto di integrazione critico:</strong> lo scan QR e l'avvio del TTS avvengono senza ulteriore input utente. Il sistema non chiede conferma, inizia a parlare appena il QR e' letto con sufficiente confidenza. Questo e' il comportamento <em>truly integrated</em> che distingue T2 da un semplice "scan + open link".
 </div>
 
 <p><strong>Fallback:</strong> se dopo alcuni secondi nessun QR viene letto (scarsa illuminazione, distanza eccessiva, tremolii), compare un pulsante per selezionare lo spazio manualmente dalla lista degli spazi noti. In questo caso <code>query_type</code> passa a <code>"user"</code> e il contesto e' spaziale (non episodico).</p>
 
-<p><strong>Aspetti critici per la valutazione euristica:</strong></p>
+<p><strong>Aspetti importanti:</strong></p>
 <ul>
   <li>Affidabilita' del riconoscimento QR in condizioni variabili (illuminazione, angolo, distanza)</li>
   <li>Chiarezza del feedback durante la scansione (frame di riconoscimento, stato di lettura)</li>
-  <li>Naturalezza del passaggio automatico voce &rarr; turno utente (quanto e' chiaro che e' il momento di parlare)</li>
   <li>Facilita' di utilizzo del fallback manuale</li>
 </ul>
 
@@ -370,7 +369,7 @@
 <p><strong>Flusso d'uso:</strong></p>
 <ol>
   <li>L'utente apre T3 (stessa modal di onboarding di T2 per i permessi)</li>
-  <li>AR.js/A-Frame (caricato in un iframe isolato per compatibilita' con Vue, AD-18) processa il feed camera e tenta il match del marker NFT contro i descrittori pre-calcolati</li>
+  <li>AR.js/A-Frame (caricato in un iframe isolato per compatibilita' con Vue) processa il feed camera e tenta il match del marker NFT contro i descrittori pre-calcolati</li>
   <li>Quando il marker viene riconosciuto con confidenza sufficiente, il frame invia <code>markerFound</code> via <code>postMessage</code> al parent Vue, che mostra un overlay di conferma e inizia automaticamente la presentazione vocale (<code>query_type: "nft_scan"</code>)</li>
   <li>Il sistema invia come filtro <code>space_id</code> (per targhe specifiche) o <code>campus_area</code> (per il marker Bovisa, che copre l'intero campus)</li>
   <li>Dopo la presentazione iniziale, l'utente puo' approfondire con voce o testo</li>
@@ -384,9 +383,6 @@
   <tr><td><code>nft_bovisa</code></td><td>Campus Bovisa (intero)</td><td><code>campus_area: Bovisa</code> (3 episodi)</td></tr>
 </table>
 
-<div class="callout">
-  <p><strong>Nota su iOS/Safari:</strong> AR.js/A-Frame richiede WebXR o getUserMedia nel contesto del frame; iOS Safari presenta limitazioni note. Il demo finale e' ottimizzato per Android Chrome. Questo e' documentato come vincolo noto, non come regressione.</p>
-</div>
 
 <p><strong>Aspetti critici per la valutazione euristica:</strong></p>
 <ul>
@@ -401,16 +397,16 @@
 
 <h3>3.1 Stack tecnologico</h3>
 
-<p>Lo stack e' vincolato dal corso (AD-01) e orientato all'esecuzione edge/serverless senza infrastruttura dedicata:</p>
+<p>Lo stack e' orientato all'esecuzione edge/serverless senza infrastruttura dedicata:</p>
 
 <table>
   <tr><th>Layer</th><th>Tecnologia</th><th>Motivazione del vincolo</th></tr>
   <tr><td>Frontend SPA</td><td>Nuxt 3 + Vue 3 (<code>ssr: false</code>)</td><td>Course-mandated; genera bundle statico distribuibile su CDN</td></tr>
   <tr><td>Backend/API</td><td>Cloudflare Pages Functions (V8 isolates)</td><td>Same-origin con frontend, no CORS, deploy in &lt;30s, gratuito per prototipi</td></tr>
   <tr><td>Database</td><td>Cloudflare D1 (SQLite) con FTS5</td><td>Compatible con V8 Workers; FTS5 BM25 sufficiente per 14 episodi</td></tr>
-  <tr><td>AR / visione</td><td>AR.js + A-Frame (via CDN, in iframe)</td><td>Course-mandated (no WebXR puro); iframe per isolamento da Vue (AD-18)</td></tr>
+  <tr><td>AR / visione</td><td>AR.js + A-Frame (via CDN, in iframe)</td><td>Course-mandated (no WebXR puro); iframe per isolamento da Vue</td></tr>
   <tr><td>ASR / TTS</td><td>Web Speech API (browser-native)</td><td>Course-mandated (no speech library esterne); zero costo API</td></tr>
-  <tr><td>LLM proxy</td><td>Azure AI Foundry o Azure OpenAI</td><td>API key mai client-side (AD-08); supporto dual-provider via <code>LLM_PROVIDER</code></td></tr>
+  <tr><td>LLM proxy</td><td>Azure AI Foundry o Azure OpenAI</td><td>API key mai client-side; supporto dual-provider via <code>LLM_PROVIDER</code></td></tr>
   <tr><td>Auth</td><td>Magic link + Cloudflare KV</td><td>Accesso controllato per beta test; nessuna password da gestire</td></tr>
   <tr><td>Deploy</td><td>Cloudflare Pages (auto-deploy da main)</td><td>HTTPS obbligatorio per camera/mic; CDN globale; SHA commit come versione</td></tr>
 </table>
@@ -469,14 +465,14 @@
 
 <h3>3.4 Modulo AR e bridge iframe (T3)</h3>
 
-<p>AR.js/A-Frame non e' compatibile con il ciclo reattivo Vue (manipola il DOM globale, richiede canvas e video fullscreen). La soluzione adottata (AD-18) isola AR.js in un iframe:</p>
+<p>AR.js/A-Frame non e' compatibile con il ciclo reattivo Vue (manipola il DOM globale, richiede canvas e video fullscreen). La soluzione adottata isola AR.js in un iframe:</p>
 
 <div class="arch-box">
   <strong>Flusso iframe &harr; Vue (T3):</strong><br>
   <code>/ar-nft.html</code> caricato con <code>&lt;iframe src="/ar-nft.html" allow="camera"&gt;</code> &rarr; A-Frame inizializza e acquisisce la camera autonomamente (no user gesture richiesto nel parent) &rarr; quando il marker viene riconosciuto con confidenza sufficiente, il frame invia <code>postMessage({ type: 'markerFound', markerId, confidence })</code> &rarr; il parent Vue riceve il messaggio, identifica lo spazio associato in <code>NFT_SPACES[]</code>, aggiorna il ReferentTracker e invia la richiesta chat con <code>query_type: "nft_scan"</code>.
 </div>
 
-<p>Il marker Bovisa usa <code>campus_area: 'Bovisa'</code> invece di <code>space_id</code> (AD-23): il D1Adapter esegue un filtro <code>campus_area = 'Bovisa'</code> che restituisce tutti gli episodi dei tre spazi Bovisa (<code>bov_design</code>, <code>bov_bl27</code>, <code>bov_b2</code>).</p>
+<p>Il marker Bovisa usa <code>campus_area: 'Bovisa'</code> invece di <code>space_id</code>: il D1Adapter esegue un filtro <code>campus_area = 'Bovisa'</code> che restituisce tutti gli episodi dei tre spazi Bovisa (<code>bov_design</code>, <code>bov_bl27</code>, <code>bov_b2</code>).</p>
 
 <h3>3.5 ReferentTracker: contesto multidimensionale</h3>
 
@@ -486,7 +482,6 @@
   <tr><th>Asse</th><th>Impostato da</th><th>TTL</th><th>Esempio</th></tr>
   <tr><td><code>spatial</code></td><td>QR scan, NFT marker, slot voce</td><td>5 min</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
   <tr><td><code>temporal</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>2 min</td><td><code>{ year_from: 2010, year_to: 2019 }</code></td></tr>
-  <tr><td><code>thematic</code></td><td>Slot voce</td><td>90 s</td><td><code>{ themes: ["music"] }</code></td></tr>
   <tr><td><code>episode</code></td><td>QR scan (episodio specifico)</td><td>30 s</td><td><code>{ episode_id: "cm_a22117e333e8" }</code></td></tr>
 </table>
 
@@ -504,17 +499,16 @@
     <strong>Distribuzione temporale:</strong><br>
     2009-2013: 6 episodi<br>
     2014-2019: 4 episodi<br>
-    2020-2024: 4 episodi<br>
-    Temi: music, talk, inauguration, sustainability, film, protest, memorial
-  </div>
+    2020-2024: 4 episodi
+    </div>
 </div>
 
-<p>Il retrieval in produzione usa esclusivamente FTS5 BM25 (AD-21): con 14 episodi il retrieval denso (embeddings) non aggiunge valore significativo. Lo schema D1 include la virtual table <code>episodes_fts</code> sincronizzata automaticamente con 3 trigger INSERT/UPDATE/DELETE.</p>
+<p>Il retrieval in produzione usa esclusivamente FTS5 BM25: con 14 episodi il retrieval denso (embeddings) non aggiunge valore significativo. Lo schema D1 include la virtual table <code>episodes_fts</code> sincronizzata automaticamente con 3 trigger INSERT/UPDATE/DELETE.</p>
 
 <h3>3.7 Sicurezza e deployment</h3>
 
 <div class="tip">
-  <strong>API key mai client-side (AD-08):</strong> tutte le chiamate al LLM passano da CF Pages Functions. Le chiavi vivono esclusivamente nelle CF Pages Environment Variables (dashboard Cloudflare). Il bundle frontend non contiene credenziali.
+  <strong>API key mai client-side:</strong> tutte le chiamate al LLM passano da CF Pages Functions. Le chiavi vivono esclusivamente nelle CF Pages Environment Variables (dashboard Cloudflare). Il bundle frontend non contiene credenziali.
 </div>
 
 <p>Il deploy e' automatico ad ogni push su <code>main</code>: CF Pages esegue <code>nuxt generate</code>, distribuisce il bundle statico su CDN globale e aggiorna le Functions. La versione di build (SHA commit) e' visibile nel footer dell'app (<code>fe v&lt;sha&gt;</code> dal bundle, <code>be v&lt;sha&gt;</code> da <code>/healthz</code>).</p>
@@ -522,7 +516,7 @@
 <p>L'accesso e' protetto da magic link one-time (24h) con sessione 7 giorni persistita in Cloudflare KV. Questo permette di distribuire link personalizzati ai beta tester senza account o password.</p>
 
 <p class="doc-footer">
-  Campus Echoes &middot; Politecnico di Milano &middot; MITA a.y. 2025-26 &middot; Filiberto Canino
+  Campus Echoes · Politecnico di Milano · MITA a.y. 2025–26 · Filiberto Canino · Matr. 308027
 </p>
 
 </body>
