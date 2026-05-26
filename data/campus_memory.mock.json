@@ -1,0 +1,426 @@
+[
+  {
+    "id": "cm_a01dedonato01",
+    "title": "Conferenza inaugurale dell'anno accademico 2008-09",
+    "summary_short": "Inaugurazione dell'anno accademico con il rettore in Aula De Donato.",
+    "summary_long": "Il 17 novembre 2008 l'Aula De Donato ospita la cerimonia di apertura dell'anno accademico, con prolusione del rettore e premiazioni dei laureati eccellenti. L'aula viene riallestita per l'occasione con il logo storico del Politecnico in retroproiezione.",
+    "narrative": "Il 17 novembre 2008 in Aula De Donato si tiene la cerimonia istituzionale di inaugurazione dell'anno accademico 2008-09. Il rettore pronuncia la prolusione, vengono consegnati i premi ai laureati con lode, e si esibisce un piccolo coro studentesco nel finale. L'evento è documentato negli archivi di politamtam.polimi.it come momento istituzionale di riferimento per la community studentesca.",
+    "memory_type": "institutional_memory",
+    "time": {
+      "year": 2008,
+      "month": 11,
+      "day": 17,
+      "iso_date": "2008-11-17",
+      "decade": "2000s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "leo_de_donato",
+      "building": "Edificio 3",
+      "campus_area": "Leonardo",
+      "human_label": "Aula De Donato",
+      "coordinates": { "lat": 45.4781, "lng": 9.2278 },
+      "spatial_confidence": 1.0
+    },
+    "people": [
+      { "name": "Giulio Ballio", "role": "rettore", "verified": false }
+    ],
+    "associations": [],
+    "tags": ["inaugurazione", "anno-accademico", "rettorato"],
+    "themes": ["inauguration", "ritual"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/inaugurazione-2008",
+      "archive_snapshot": "20081120103045",
+      "wayback_url": "https://web.archive.org/web/20081120103045/http://politamtam.polimi.it/eventi/inaugurazione-2008",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.7
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_a02dedonato02",
+    "title": "Occupazione studentesca per la legge 240",
+    "summary_short": "Protesta studentesca contro la riforma universitaria, occupazione dell'Aula De Donato.",
+    "summary_long": "Nel novembre 2014 un gruppo di studenti del collettivo politecnico occupa l'Aula De Donato per due giorni in protesta contro gli effetti della legge Gelmini (240/2010) sulla didattica. L'occupazione si conclude con un'assemblea cittadina trasmessa in streaming sui canali studenteschi.",
+    "narrative": "Tra il 12 e il 14 novembre 2014 l'Aula De Donato è occupata da un collettivo studentesco in protesta contro l'attuazione locale della legge 240/2010 e i tagli al diritto allo studio. L'occupazione, pacifica, ospita assemblee aperte, una proiezione di documentari sulla storia del movimento studentesco e si conclude con un comunicato congiunto firmato da rappresentanti di più dipartimenti. La memoria dell'evento è preservata negli archivi politamtam come esempio di partecipazione politica di campus.",
+    "memory_type": "social_memory",
+    "time": {
+      "year": 2014,
+      "month": 11,
+      "day": 13,
+      "iso_date": "2014-11-13",
+      "decade": "2010s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "leo_de_donato",
+      "building": "Edificio 3",
+      "campus_area": "Leonardo",
+      "human_label": "Aula De Donato",
+      "coordinates": { "lat": 45.4781, "lng": 9.2278 },
+      "spatial_confidence": 0.9
+    },
+    "people": [],
+    "associations": [],
+    "tags": ["protesta", "occupazione", "legge-240", "movimento-studentesco"],
+    "themes": ["protest", "politics", "controversy"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/news/occupazione-de-donato-2014",
+      "archive_snapshot": "20141115223010",
+      "wayback_url": "https://web.archive.org/web/20141115223010/http://politamtam.polimi.it/news/occupazione-de-donato-2014",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.65
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_a03dedonato03",
+    "title": "Lezione magistrale di Renzo Piano sull'architettura del 2030",
+    "summary_short": "Lecture aperta dell'architetto Renzo Piano in Aula De Donato.",
+    "summary_long": "Il 4 aprile 2019 Renzo Piano tiene una lezione magistrale in Aula De Donato dal titolo 'Costruire per il 2030', aperta a studenti e cittadinanza. L'aula è gremita oltre la capienza, è allestita una proiezione live nelle aule limitrofe.",
+    "narrative": "Il 4 aprile 2019 l'Aula De Donato ospita una lezione magistrale di Renzo Piano dal titolo 'Costruire per il 2030', organizzata dal dipartimento di Architettura e ingegneria delle costruzioni. L'evento, aperto al pubblico, registra il tutto esaurito: viene allestita una proiezione live in due aule limitrofe per accomodare l'overflow di partecipanti. Piano discute il tema dell'architettura sostenibile e del rapporto tra densità urbana e qualità della vita.",
+    "memory_type": "episodic_memory",
+    "time": {
+      "year": 2019,
+      "month": 4,
+      "day": 4,
+      "iso_date": "2019-04-04",
+      "decade": "2010s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "leo_de_donato",
+      "building": "Edificio 3",
+      "campus_area": "Leonardo",
+      "human_label": "Aula De Donato",
+      "coordinates": { "lat": 45.4781, "lng": 9.2278 },
+      "spatial_confidence": 1.0
+    },
+    "people": [
+      { "name": "Renzo Piano", "role": "architetto", "verified": false }
+    ],
+    "associations": [],
+    "tags": ["renzo-piano", "lezione-magistrale", "architettura", "sostenibilita"],
+    "themes": ["talk"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/renzo-piano-2019",
+      "archive_snapshot": "20190405091500",
+      "wayback_url": "https://web.archive.org/web/20190405091500/http://politamtam.polimi.it/eventi/renzo-piano-2019",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.8
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_b01cripta0001",
+    "title": "Concerto medievale alla Cripta",
+    "summary_short": "Ensemble vocale medievale in concerto nella Trifoglio.",
+    "summary_long": "Il 22 maggio 2010 l'ensemble vocale 'Sonus Litterarum' tiene un concerto di musica medievale e rinascimentale nella Cripta dell'Edificio Trifoglio, sfruttando l'acustica naturale dello spazio voltato. Concerto a ingresso libero, nel cartellone della rassegna 'Musica al Politecnico'.",
+    "narrative": "Il 22 maggio 2010 la Trifoglio ospita un concerto dell'ensemble vocale 'Sonus Litterarum' nell'ambito della rassegna 'Musica al Politecnico'. Il programma comprende mottetti del Quattrocento e canti gregoriani; lo spazio voltato della Cripta offre un'acustica naturale particolarmente adatta al repertorio. L'ingresso è libero ma con prenotazione obbligatoria sulla piattaforma politamtam, che documenta il sold-out raggiunto in 48 ore.",
+    "memory_type": "episodic_memory",
+    "time": {
+      "year": 2010,
+      "month": 5,
+      "day": 22,
+      "iso_date": "2010-05-22",
+      "decade": "2010s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "leo_cripta_trifoglio",
+      "building": "Trifoglio",
+      "campus_area": "Leonardo",
+      "human_label": "Trifoglio",
+      "coordinates": { "lat": 45.4775, "lng": 9.2271 },
+      "spatial_confidence": 1.0
+    },
+    "people": [],
+    "associations": [],
+    "tags": ["musica", "concerto", "medievale", "rinascimentale", "ensemble"],
+    "themes": ["music", "festival"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/concerto-cripta-2010",
+      "archive_snapshot": "20100525120000",
+      "wayback_url": "https://web.archive.org/web/20100525120000/http://politamtam.polimi.it/eventi/concerto-cripta-2010",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.75
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_b02cripta0002",
+    "title": "Mostra fotografica 'Volti del campus'",
+    "summary_short": "Esposizione di ritratti di studenti e docenti nella Cripta.",
+    "summary_long": "Da ottobre a dicembre 2015 la Trifoglio ospita la mostra fotografica 'Volti del campus', curata dal collettivo PoliFoto: ritratti di studenti e docenti realizzati nell'arco di un anno. Inaugurazione il 9 ottobre 2015 con interventi del rettore e del curatore.",
+    "narrative": "Dal 9 ottobre al 18 dicembre 2015 la Trifoglio ospita la mostra fotografica 'Volti del campus', curata dal collettivo studentesco PoliFoto. L'esposizione raccoglie circa 80 ritratti realizzati nell'arco di un anno tra studenti, docenti e personale tecnico-amministrativo. L'inaugurazione del 9 ottobre vede interventi del rettore, del curatore Marco Trentini e una performance acustica di sottofondo. La mostra è ad accesso libero negli orari di apertura del Trifoglio.",
+    "memory_type": "social_memory",
+    "time": {
+      "year": 2015,
+      "month": 10,
+      "day": 9,
+      "iso_date": "2015-10-09",
+      "decade": "2010s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "leo_cripta_trifoglio",
+      "building": "Trifoglio",
+      "campus_area": "Leonardo",
+      "human_label": "Trifoglio",
+      "coordinates": { "lat": 45.4775, "lng": 9.2271 },
+      "spatial_confidence": 0.95
+    },
+    "people": [
+      { "name": "Marco Trentini", "role": "curatore", "verified": false }
+    ],
+    "associations": [],
+    "tags": ["fotografia", "mostra", "polifoto", "ritratti", "campus"],
+    "themes": ["exhibition", "celebration"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/volti-del-campus-2015",
+      "archive_snapshot": "20151012084500",
+      "wayback_url": "https://web.archive.org/web/20151012084500/http://politamtam.polimi.it/eventi/volti-del-campus-2015",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.7
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_b03cripta0003",
+    "title": "Performance sonora contemporanea 'Echoes of Stone'",
+    "summary_short": "Installazione sonora site-specific nella Trifoglio.",
+    "summary_long": "Il 5 novembre 2022 il compositore Giorgio Stelluti presenta nella Cripta l'installazione sonora 'Echoes of Stone', composizione site-specific per ambiente voltato che esplora la riverberazione naturale dello spazio. Evento singolo, durata 45 minuti, ingresso su prenotazione.",
+    "narrative": "Il 5 novembre 2022 la Trifoglio ospita 'Echoes of Stone', installazione sonora site-specific del compositore Giorgio Stelluti commissionata dal festival Milano Suoni. La composizione, della durata di 45 minuti, è scritta sfruttando le caratteristiche di riverbero della Cripta e mescola registrazioni ambient della stessa stanza con strumenti acustici dal vivo. L'evento singolo registra 60 prenotazioni esaurite in poche ore. Stelluti definisce la Cripta 'uno strumento prima ancora che un luogo'.",
+    "memory_type": "episodic_memory",
+    "time": {
+      "year": 2022,
+      "month": 11,
+      "day": 5,
+      "iso_date": "2022-11-05",
+      "decade": "2020s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "leo_cripta_trifoglio",
+      "building": "Trifoglio",
+      "campus_area": "Leonardo",
+      "human_label": "Trifoglio",
+      "coordinates": { "lat": 45.4775, "lng": 9.2271 },
+      "spatial_confidence": 1.0
+    },
+    "people": [
+      { "name": "Giorgio Stelluti", "role": "compositore", "verified": false }
+    ],
+    "associations": [],
+    "tags": ["musica-contemporanea", "site-specific", "installazione", "milano-suoni"],
+    "themes": ["music", "exhibition"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/echoes-of-stone-2022",
+      "archive_snapshot": "20221107103000",
+      "wayback_url": "https://web.archive.org/web/20221107103000/http://politamtam.polimi.it/eventi/echoes-of-stone-2022",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.78
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_c01atriobov01",
+    "title": "Inaugurazione del campus di Bovisa La Masa",
+    "summary_short": "Cerimonia di inaugurazione ufficiale del polo Bovisa.",
+    "summary_long": "Il 12 marzo 2007 il polo Bovisa La Masa viene inaugurato con cerimonia ufficiale all'Atrio del Building B14. Presenti rettore, sindaco di Milano e rappresentanze studentesche. L'atrio ospita un'esposizione storica sul recupero industriale dell'area ex-gasometri.",
+    "narrative": "Il 12 marzo 2007 si tiene la cerimonia ufficiale di inaugurazione del campus Bovisa La Masa nell'Atrio dell'edificio B14. Alla cerimonia partecipano il rettore Giulio Ballio, il sindaco di Milano e rappresentanti del Senato Accademico e degli studenti. Per l'occasione l'atrio ospita un'esposizione storica sul recupero industriale dell'area ex-gasometri Bovisa, con fotografie d'archivio e una maquette del piano urbanistico. L'evento è ricordato come momento di passaggio tra il Politecnico storico e la sua dimensione contemporanea.",
+    "memory_type": "institutional_memory",
+    "time": {
+      "year": 2007,
+      "month": 3,
+      "day": 12,
+      "iso_date": "2007-03-12",
+      "decade": "2000s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "bov_atrio_b14",
+      "building": "Edificio B14",
+      "campus_area": "Bovisa",
+      "human_label": "Atrio Bovisa La Masa",
+      "coordinates": { "lat": 45.5026, "lng": 9.1561 },
+      "spatial_confidence": 0.9
+    },
+    "people": [
+      { "name": "Giulio Ballio", "role": "rettore", "verified": false }
+    ],
+    "associations": [],
+    "tags": ["inaugurazione", "bovisa", "campus", "ex-gasometri"],
+    "themes": ["inauguration", "ritual", "exhibition"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/news/inaugurazione-bovisa-2007",
+      "archive_snapshot": "20070315140000",
+      "wayback_url": "https://web.archive.org/web/20070315140000/http://politamtam.polimi.it/news/inaugurazione-bovisa-2007",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.7
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_c02atriobov02",
+    "title": "Festival 'Bovisa Sound' - prima edizione",
+    "summary_short": "Festival musicale studentesco ospitato in Atrio Bovisa.",
+    "summary_long": "Dal 17 al 19 maggio 2013 l'Atrio Bovisa ospita la prima edizione di 'Bovisa Sound', festival musicale organizzato dalle associazioni studentesche del polo. Tre serate, oltre venti band universitarie italiane, ingresso libero per studenti.",
+    "narrative": "Tra il 17 e il 19 maggio 2013 l'Atrio Bovisa ospita la prima edizione di 'Bovisa Sound', festival musicale organizzato dalle associazioni studentesche del polo (ESN Bovisa, PoliRock, Polifonia). Il festival si svolge su tre serate consecutive con oltre venti band universitarie italiane, su un palco temporaneo allestito nell'atrio. L'ingresso è libero per gli studenti del Politecnico; il festival diventerà appuntamento annuale fino al 2019. La prima edizione registra circa 1500 presenze totali.",
+    "memory_type": "social_memory",
+    "time": {
+      "year": 2013,
+      "month": 5,
+      "day": 17,
+      "iso_date": "2013-05-17",
+      "decade": "2010s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "bov_atrio_b14",
+      "building": "Edificio B14",
+      "campus_area": "Bovisa",
+      "human_label": "Atrio Bovisa La Masa",
+      "coordinates": { "lat": 45.5026, "lng": 9.1561 },
+      "spatial_confidence": 0.95
+    },
+    "people": [],
+    "associations": [],
+    "tags": ["festival", "musica", "bovisa-sound", "studenti", "polirock"],
+    "themes": ["music", "festival", "celebration"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/bovisa-sound-2013",
+      "archive_snapshot": "20130520180000",
+      "wayback_url": "https://web.archive.org/web/20130520180000/http://politamtam.polimi.it/eventi/bovisa-sound-2013",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.72
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  },
+  {
+    "id": "cm_c03atriobov03",
+    "title": "Lezione ibrida in pandemia: 'L'università e la distanza'",
+    "summary_short": "Talk ibrido in Atrio Bovisa durante la pandemia, con audience online maggioritaria.",
+    "summary_long": "Il 14 ottobre 2020, in pieno secondo lockdown, l'Atrio Bovisa ospita un talk ibrido dal titolo 'L'università e la distanza' con relatori in presenza limitata (15 persone, distanziati) e oltre 800 partecipanti online. L'evento simboleggia il ripensamento dello spazio universitario durante la pandemia.",
+    "narrative": "Il 14 ottobre 2020, durante la seconda ondata pandemica, l'Atrio Bovisa ospita un talk ibrido dal titolo 'L'università e la distanza', co-organizzato dalla Scuola di Architettura e dal Centro Metid per la didattica digitale. La presenza fisica è limitata a 15 partecipanti distanziati nell'atrio, mentre la trasmissione streaming via Microsoft Teams raggiunge oltre 800 partecipanti online. L'evento è ricordato come uno dei primi esperimenti consapevoli di ibridazione tra spazio fisico e spazio digitale al Politecnico, e segna un cambio nella percezione degli atri come 'spazi di passaggio' a 'spazi di trasmissione'.",
+    "memory_type": "episodic_memory",
+    "time": {
+      "year": 2020,
+      "month": 10,
+      "day": 14,
+      "iso_date": "2020-10-14",
+      "decade": "2020s",
+      "is_estimated": false
+    },
+    "space_ref": {
+      "space_id": "bov_atrio_b14",
+      "building": "Edificio B14",
+      "campus_area": "Bovisa",
+      "human_label": "Atrio Bovisa La Masa",
+      "coordinates": { "lat": 45.5026, "lng": 9.1561 },
+      "spatial_confidence": 0.85
+    },
+    "people": [],
+    "associations": [],
+    "tags": ["pandemia", "covid", "didattica-digitale", "ibrido", "metid"],
+    "themes": ["talk", "controversy"],
+    "media": [],
+    "source": {
+      "origin": "manual",
+      "source_url": "http://politamtam.polimi.it/eventi/universita-e-distanza-2020",
+      "archive_snapshot": "20201016091500",
+      "wayback_url": "https://web.archive.org/web/20201016091500/http://politamtam.polimi.it/eventi/universita-e-distanza-2020",
+      "fetched_at": "2026-05-04T10:00:00Z",
+      "digest": null,
+      "extraction_confidence": 0.68
+    },
+    "related_episodes": [],
+    "embedding_ref": null,
+    "moderation": {
+      "manually_reviewed": true,
+      "review_notes": "Mock episode (handoff seed)",
+      "exclude_from_demo": false
+    },
+    "language": "it"
+  }
+]

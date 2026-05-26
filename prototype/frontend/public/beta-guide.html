@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Campus Echoes - Guida per Beta Tester</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 22mm 18mm;
+  }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+  }
+
+  h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #3a3a8c;
+    border-bottom: 2px solid #3a3a8c;
+    padding-bottom: 6px;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #3a3a8c;
+    margin: 20px 0 6px;
+    page-break-before: always;
+    break-before: page;
+  }
+  h2.first { page-break-before: avoid; break-before: avoid; }
+  h3 { font-size: 11pt; color: #444; margin: 14px 0 4px; }
+  h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  p { margin: 6px 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 9.5pt;
+    margin: 8px 0;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 5px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f0f0f8;
+    color: #3a3a8c;
+    font-weight: 600;
+  }
+  table, tr, td, th { page-break-inside: avoid; break-inside: avoid; }
+
+  blockquote {
+    background: #fff8e1;
+    border-left: 3px solid #f9a825;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  blockquote p { margin: 4px 0; }
+  blockquote, pre { page-break-inside: avoid; break-inside: avoid; }
+
+  ol, ul { margin: 6px 0 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+
+  code {
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 9pt;
+    background: #f4f4f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e0ddd5;
+    margin: 16px 0;
+  }
+
+  .subtitle {
+    font-size: 10pt;
+    color: #555;
+    margin: 0 0 14px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #3a3a8c;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+  }
+  .tag-t2 { background: #1a7a3c; }
+  .tag-t3 { background: #6a1a9a; }
+
+  .link-box {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 7px 10px;
+    margin: 5px 0;
+    font-size: 9.5pt;
+    background: #f8f8fc;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .link-box strong { color: #3a3a8c; }
+  .link-box code {
+    font-size: 9pt;
+    background: none;
+    padding: 0;
+    color: #1a4a9a;
+  }
+
+  .tip {
+    background: #e8f5e9;
+    border-left: 3px solid #2e7d32;
+    padding: 7px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .wait-note {
+    background: #fff3e0;
+    border-left: 3px solid #e65100;
+    padding: 7px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc-footer {
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 1px solid #e0ddd5;
+    font-size: 9pt;
+    font-style: italic;
+    color: #888;
+    text-align: center;
+  }
+
+  .print-help {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 280px;
+    background: #3a3a8c;
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    z-index: 9999;
+  }
+  .print-help strong { display: block; margin-bottom: 4px; font-size: 12.5px; }
+  .print-help kbd {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 11px;
+  }
+  .print-help button {
+    margin-top: 8px;
+    background: #fff;
+    color: #3a3a8c;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 11.5px;
+  }
+  .print-help .close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    color: rgba(255,255,255,0.7);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: normal;
+    cursor: pointer;
+    border: none;
+  }
+
+  @media print {
+    .print-help { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="print-help" id="printHelp">
+  <button class="close" onclick="document.getElementById('printHelp').remove()" aria-label="chiudi">x</button>
+  <strong>Salva come PDF</strong>
+  1. <kbd>Cmd</kbd>+<kbd>P</kbd> (o <kbd>Ctrl</kbd>+<kbd>P</kbd>)<br>
+  2. Destinazione: <em>Salva come PDF</em><br>
+  3. Altre impostazioni &rarr; <em>deseleziona</em> "Intestazioni e pie' di pagina"<br>
+  4. Salva
+  <br>
+  <button onclick="window.print()">Apri stampa</button>
+</aside>
+
+<!-- ============================================================ -->
+<h1>Campus Echoes - Guida per Beta Tester</h1>
+<p class="subtitle">Politecnico di Milano &middot; Prototipo MITA a.y. 2025-26 &middot; Filiberto Canino</p>
+<hr>
+
+<h2 class="first">1. Cos'e' Campus Echoes</h2>
+
+<p>Campus Echoes e' un prototipo che permette di esplorare la memoria storica degli spazi del Politecnico di Milano. Contiene <strong>14 episodi reali</strong> tratti dagli archivi di <em>politamtam.polimi.it</em>: concerti, inaugurazioni, incontri culturali, proteste &mdash; distribuiti tra Campus Leonardo e Campus Bovisa, dal 2009 al 2024. Ogni risposta cita la fonte d'archivio originale (link Wayback Machine verificabile con un tap).</p>
+
+<p>L'app si usa in tre modi distinti, che puoi testare in qualsiasi ordine:</p>
+
+<table>
+  <tr><th>Task</th><th>Cosa fai</th><th>Cosa serve</th></tr>
+  <tr>
+    <td><span class="tag">T1</span> Esplora con voce</td>
+    <td>Parli o scrivi liberamente: il sistema recupera episodi storici pertinenti e risponde a voce</td>
+    <td>Solo microfono</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-t2">T2</span> Point &amp; Ask</td>
+    <td>Scansioni il QR code su una locandina: il sistema identifica l'episodio e inizia a raccontarlo; poi puoi chiedere di piu'</td>
+    <td>Fotocamera + microfono</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-t3">T3</span> Point Artifact</td>
+    <td>Punti la camera su una targa fotografica del campus: il sistema la riconosce e racconta la memoria del luogo; poi puoi approfondire</td>
+    <td>Fotocamera + microfono</td>
+  </tr>
+</table>
+
+<blockquote>
+  <p><strong>Consiglio pratico:</strong> apri i PDF con QR e targhe su un computer o tablet, tienili sullo schermo e punta il telefono. Non serve stampare nulla.</p>
+</blockquote>
+
+<h3>Come accedere</h3>
+<ol>
+  <li>Nella mail che hai ricevuto trovi il <strong>link di accesso</strong> diretto all'app - cliccalo dal telefono.</li>
+  <li>Alla prima apertura di T2 o T3 l'app chiede i permessi di microfono, fotocamera e (opzionale) posizione GPS.</li>
+  <li>Concedi microfono e fotocamera; la posizione GPS e' opzionale e serve solo per mostrare prima gli spazi piu' vicini se il QR/targa non viene rilevato.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2><span class="tag">T1</span> Esplora con voce</h2>
+
+<p>Il modo piu' semplice: nessuna camera necessaria. Parla o scrivi e il sistema recupera gli episodi storici piu' pertinenti.</p>
+
+<h3>Come si usa</h3>
+<ol>
+  <li>Tieni premuto il <strong>pulsante microfono</strong> mentre parli, rilascia quando hai finito.</li>
+  <li>Oppure digita la domanda nel campo di testo e premi Invia.</li>
+  <li>Il sistema risponde a voce e mostra le citazioni delle fonti originali.</li>
+  <li>Puoi continuare la conversazione: il sistema ricorda il contesto della sessione.</li>
+</ol>
+
+<h3>Domande di prova</h3>
+<table>
+  <tr><th>Tipo</th><th>Esempio</th></tr>
+  <tr><td>Per spazio</td><td>"Cosa e' successo all'Aula De Donato?"</td></tr>
+  <tr><td>Per periodo</td><td>"Ci sono stati eventi musicali prima del 2015?"</td></tr>
+  <tr><td>Per tema</td><td>"Parlami di eventi sulla sostenibilita'"</td></tr>
+  <tr><td>Per campus</td><td>"Cosa e' successo a Bovisa negli anni 2010?"</td></tr>
+  <tr><td>Libera</td><td>"Raccontami qualcosa di insolito che e' successo al Politecnico"</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2><span class="tag tag-t2">T2</span> Point &amp; Ask - QR code</h2>
+
+<p>Scansioni il QR code su una locandina: l'app identifica l'episodio storico specifico e inizia subito a raccontarlo. Dopo puoi fare domande di approfondimento sullo stesso episodio o sullo spazio.</p>
+
+<h3>Materiali necessari</h3>
+<p>Nella mail che hai ricevuto trovi il link alle <strong>locandine con QR code</strong> (PDF). Aprile su un computer o tablet e tieni lo schermo visibile mentre usi l'app dal telefono.</p>
+
+<h3>Come si usa</h3>
+<ol>
+  <li>Apri T2 nell'app e concedi i permessi richiesti.</li>
+  <li>Punta la fotocamera sul QR code di una locandina.</li>
+  <li><strong>Aspetta:</strong> appena il QR viene letto, l'app inizia automaticamente a presentare l'episodio. Lascia che finisca prima di parlare.</li>
+  <li>Poi chiedi quello che vuoi: "Dimmi di piu'", "Chi erano i relatori?", "Ci sono altri eventi simili?"</li>
+</ol>
+
+<div class="wait-note">
+  <strong>Attenzione:</strong> appena il QR viene riconosciuto, il sistema inizia a parlare automaticamente. Aspetta la fine del messaggio introduttivo prima di fare domande - come in una conversazione normale.
+</div>
+
+<h3>Se il QR non viene letto</h3>
+<p>Dopo qualche secondo senza rilevamento compare un pulsante per <strong>selezionare lo spazio manualmente</strong> dalla lista. In questo caso il sistema fornira' informazioni generali sullo spazio selezionato invece che su un episodio specifico.</p>
+
+<!-- ============================================================ -->
+<h2><span class="tag tag-t3">T3</span> Point Artifact - riconoscimento visivo</h2>
+
+<p>Punti la camera su una targa fotografica: il sistema la riconosce tramite visione artificiale (AR) e racconta la memoria del luogo. Puoi poi approfondire con domande.</p>
+
+<h3>Materiali necessari</h3>
+<p>Nella mail che hai ricevuto trovi il link alle <strong>targhe del campus</strong> (PDF). Aprile su un computer o tablet. Tre targhe disponibili: Aula De Donato, Campus Leonardo, Campus Bovisa.</p>
+
+<h3>Come si usa</h3>
+<ol>
+  <li>Apri T3 nell'app e concedi i permessi richiesti.</li>
+  <li>Punta la fotocamera sulla targa (schermo del PC o stampa).</li>
+  <li>Tieni la camera ferma: dopo 1-2 secondi di riconoscimento compare l'indicatore di conferma.</li>
+  <li><strong>Aspetta:</strong> il sistema inizia automaticamente a presentare il luogo. Lascia che finisca prima di parlare.</li>
+  <li>Poi chiedi quello che vuoi: "Cosa e' successo qui?", "Episodi piu' recenti", "Raccontami di piu'"</li>
+</ol>
+
+<div class="wait-note">
+  <strong>Attenzione:</strong> al riconoscimento della targa il sistema inizia a parlare automaticamente. Aspetta la fine del messaggio introduttivo prima di fare domande.
+</div>
+
+<h3>Se la targa non viene riconosciuta</h3>
+<p>Dopo qualche secondo senza rilevamento compare un pulsante per <strong>selezionare lo spazio manualmente</strong> dalla lista, con eventuale ordinamento per vicinanza GPS.</p>
+
+<!-- ============================================================ -->
+<h2>4. Cosa osservare durante il test</h2>
+
+<p>Non e' necessario testare tutto - concentrati sui task che ti sembrano piu' interessanti. Dopo ogni task trovi nella mail un link al <strong>questionario</strong>: compilalo subito mentre hai ancora le impressioni fresche, anche solo per quel task.</p>
+
+<table>
+  <tr><th>Aspetto</th><th>Cosa notare</th></tr>
+  <tr>
+    <td><strong>Qualita' delle risposte</strong></td>
+    <td>Le risposte sono precise e contestuali? Il sistema capisce domande riformulate o con errori?</td>
+  </tr>
+  <tr>
+    <td><strong>Riconoscimento vocale</strong></td>
+    <td>Il microfono trascrive correttamente l'italiano? Quali parole vengono fraintese?</td>
+  </tr>
+  <tr>
+    <td><strong>QR code (T2)</strong></td>
+    <td>Il QR viene letto in modo affidabile? La distanza e l'illuminazione influiscono?</td>
+  </tr>
+  <tr>
+    <td><strong>Riconoscimento AR (T3)</strong></td>
+    <td>La targa viene riconosciuta? Quanto tempo ci vuole? La camera deve stare ferma?</td>
+  </tr>
+  <tr>
+    <td><strong>Citazioni</strong></td>
+    <td>Ogni risposta mostra la fonte? Il link Wayback apre la pagina originale?</td>
+  </tr>
+  <tr>
+    <td><strong>Scorrevolezza</strong></td>
+    <td>Il flusso e' intuitivo? I messaggi di stato sono chiari? C'e' qualcosa che ti ha bloccato?</td>
+  </tr>
+</table>
+
+<h2>5. Link utili</h2>
+
+<div class="link-box">
+  <strong>App Campus Echoes:</strong><br>
+  <code>campus-echoes.filibertocanino.it</code>
+</div>
+<div class="link-box">
+  <strong>Questa guida:</strong><br>
+  <code>campus-echoes.filibertocanino.it/beta-guide.html</code>
+</div>
+<div class="link-box">
+  <strong>Locandine con QR code (per T2) - aprile su PC, usa l'app dal telefono:</strong><br>
+  <code>campus-echoes.filibertocanino.it/locandine.pdf</code>
+</div>
+<div class="link-box">
+  <strong>Targhe campus (per T3) - aprile su PC, usa l'app dal telefono:</strong><br>
+  <code>campus-echoes.filibertocanino.it/targhe.pdf</code>
+</div>
+<div class="link-box">
+  <strong>Questionario di feedback - compilalo dopo ogni task:</strong><br>
+  <code>il link e' nella mail di accesso che hai ricevuto</code>
+</div>
+
+<p class="doc-footer">
+  Campus Echoes &middot; Politecnico di Milano &middot; MITA a.y. 2025-26 &middot; Filiberto Canino
+</p>
+
+</body>
+</html>

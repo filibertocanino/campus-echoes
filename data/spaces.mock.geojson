@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [9.2278, 45.4781]
+      },
+      "properties": {
+        "id": "leo_de_donato",
+        "human_label": "Aula De Donato",
+        "building": "Edificio 3",
+        "campus_area": "Leonardo",
+        "space_type": "lecture_hall",
+        "qr_marker_id": "qr_leo_de_donato",
+        "nft_artifacts": [
+          {
+            "nft_id": "nft_targa_de_donato",
+            "artifact_label": "Targa commemorativa De Donato",
+            "artifact_type": "plaque"
+          }
+        ],
+        "memory_count": 3,
+        "indoor": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [9.2271, 45.4775]
+      },
+      "properties": {
+        "id": "leo_cripta_trifoglio",
+        "human_label": "Cripta del Trifoglio",
+        "building": "Trifoglio",
+        "campus_area": "Leonardo",
+        "space_type": "auditorium",
+        "qr_marker_id": "qr_leo_cripta",
+        "nft_artifacts": [
+          {
+            "nft_id": "nft_locandina_echoes",
+            "artifact_label": "Locandina d'archivio 'Echoes of Stone' 2022",
+            "artifact_type": "poster"
+          }
+        ],
+        "memory_count": 3,
+        "indoor": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [9.1561, 45.5026]
+      },
+      "properties": {
+        "id": "bov_atrio_b14",
+        "human_label": "Atrio Bovisa La Masa",
+        "building": "Edificio B14",
+        "campus_area": "Bovisa",
+        "space_type": "common_area",
+        "qr_marker_id": "qr_bov_atrio",
+        "nft_artifacts": [
+          {
+            "nft_id": "nft_logo_bovisa_sound",
+            "artifact_label": "Logo storico Bovisa Sound 2013",
+            "artifact_type": "logo"
+          }
+        ],
+        "memory_count": 3,
+        "indoor": true
+      }
+    }
+  ]
+}

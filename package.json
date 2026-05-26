@@ -1,0 +1,12 @@
+{
+  "name": "mita-campus-echoes",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix prototype/frontend install",
+    "dev": "npm --prefix prototype/frontend run pages:dev",
+    "build:frontend": "npm --prefix prototype/frontend run generate"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

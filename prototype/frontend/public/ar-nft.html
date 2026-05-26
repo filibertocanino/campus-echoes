@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- A-Frame 1.6.0: versione usata quando il tracking NFT era confermato funzionante (commit 74d8214) -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar-nft.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+    /*
+      NON toccare video né canvas di AR.js via CSS - rompe il tracking NFT.
+      Il feed camera va su #cam-display (clone JS dello stream AR.js).
+      Il canvas Three.js riceve il fix di posizione SOLO via JS dopo scene.loaded,
+      selezionando querySelector('canvas') - solo il primo canvas, non quelli
+      interni di AR.js. Il CSS globale su a-scene canvas coprirebbe tutti i canvas
+      inclusi quelli opachi del processing NFT, oscurando il feed camera.
+    */
+    #cam-display {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      font-family: -apple-system, sans-serif;
+      font-size: 14px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    #loader::before {
+      content: '';
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .a-enter-vr, .a-enter-ar, .a-orientation-modal, .a-loader-title { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="loader">Avvio AR...</div>
+
+  <a-scene
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    renderer="antialias: false; alpha: true;"
+    arjs="trackingMethod: best; debugUIEnabled: false;"
+    loading-screen="enabled: false"
+  >
+    <a-nft
+      id="nft_de_donato"
+      type="nft"
+      url="/nft-markers/nft_de_donato"
+      smooth="true" smooth-count="10" smooth-tolerance="0.01" smooth-threshold="5"
+    >
+      <a-entity position="0 0 0" rotation="-90 0 0">
+        <a-text value="Aula De Donato" color="#ffffff" align="center" width="0.8"></a-text>
+      </a-entity>
+    </a-nft>
+
+    <a-nft
+      id="nft_leonardo"
+      type="nft"
+      url="/nft-markers/nft_leonardo"
+      smooth="true" smooth-count="10" smooth-tolerance="0.01" smooth-threshold="5"
+    >
+      <a-entity position="0 0 0" rotation="-90 0 0">
+        <a-text value="Campus Leonardo" color="#ffffff" align="center" width="0.8"></a-text>
+      </a-entity>
+    </a-nft>
+
+    <a-nft
+      id="nft_bovisa"
+      type="nft"
+      url="/nft-markers/nft_bovisa"
+      smooth="true" smooth-count="10" smooth-tolerance="0.01" smooth-threshold="5"
+    >
+      <a-entity position="0 0 0" rotation="-90 0 0">
+        <a-text value="Campus Bovisa" color="#ffffff" align="center" width="0.8"></a-text>
+      </a-entity>
+    </a-nft>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script>
+    var NFT_IDS = ['nft_de_donato', 'nft_leonardo', 'nft_bovisa']
+
+    // Clone dello stream AR.js su #cam-display per il feed visivo.
+    // AR.js crea il suo <video> internamente - ne copiamo solo il srcObject
+    // senza toccare l'elemento originale (modificarlo rompe il tracking).
+    var streamCloned = false
+    var cloneInterval = setInterval(function () {
+      var arVid = document.querySelector('video')
+      if (!arVid || !arVid.srcObject || streamCloned) return
+      streamCloned = true
+      clearInterval(cloneInterval)
+
+      var display = document.createElement('video')
+      display.id = 'cam-display'
+      display.srcObject = arVid.srcObject
+      display.autoplay = true
+      display.muted = true
+      display.setAttribute('playsinline', '')
+      document.body.insertBefore(display, document.body.firstChild)
+      display.play().catch(function () {})
+    }, 150)
+
+    document.querySelector('a-scene').addEventListener('loaded', function () {
+      document.getElementById('loader').style.display = 'none'
+      window.parent.postMessage({ type: 'arLoaded' }, '*')
+
+      // Applica il fix canvas SOLO al primo canvas (Three.js renderer).
+      // querySelector('canvas') NON seleziona i canvas interni di AR.js.
+      // cssText con !important sovrascrive le assegnazioni di Three.js renderer.setSize().
+      var sceneCanvas = this.querySelector('canvas')
+      if (sceneCanvas) {
+        sceneCanvas.style.cssText = [
+          'position:fixed', 'top:0', 'left:0',
+          'width:100%', 'height:100%', 'z-index:1',
+        ].join('!important;') + '!important'
+      }
+
+      var confidenceTimers = {}
+
+      function emitConfidence(id, confidence) {
+        window.parent.postMessage({ type: 'markerConfidence', nftId: id, confidence: confidence }, '*')
+      }
+
+      function startConfidenceRamp(id) {
+        clearConfidenceTimers(id)
+        emitConfidence(id, 0.55)
+        confidenceTimers[id] = [
+          setTimeout(function () { emitConfidence(id, 0.70) }, 600),
+          setTimeout(function () { emitConfidence(id, 0.88) }, 1600),
+        ]
+      }
+
+      function clearConfidenceTimers(id) {
+        if (confidenceTimers[id]) {
+          confidenceTimers[id].forEach(function (t) { clearTimeout(t) })
+          confidenceTimers[id] = null
+        }
+      }
+
+      NFT_IDS.forEach(function (id) {
+        var el = document.getElementById(id)
+        if (!el) return
+        el.addEventListener('markerFound', function () {
+          window.parent.postMessage({ type: 'markerFound', nftId: id }, '*')
+          startConfidenceRamp(id)
+        })
+        el.addEventListener('markerLost', function () {
+          clearConfidenceTimers(id)
+          window.parent.postMessage({ type: 'markerLost', nftId: id }, '*')
+        })
+      })
+    })
+  </script>
+</body>
+</html>

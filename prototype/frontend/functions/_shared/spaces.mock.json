@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.2278, 45.4781] },
+      "properties": {
+        "id": "leo_de_donato",
+        "human_label": "Aula De Donato",
+        "building": "Edificio 3",
+        "campus_area": "Leonardo",
+        "space_type": "lecture_hall",
+        "qr_marker_id": null,
+        "nft_artifacts": [{ "nft_id": "nft_de_donato", "artifact_label": "Targa Aula De Donato", "artifact_type": "plaque" }],
+        "memory_count": 5,
+        "indoor": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.2265, 45.4778] },
+      "properties": {
+        "id": "leo_campus",
+        "human_label": "Campus Leonardo",
+        "building": "Patio / Piazza",
+        "campus_area": "Leonardo",
+        "space_type": "common_area",
+        "qr_marker_id": null,
+        "nft_artifacts": [],
+        "memory_count": 4,
+        "indoor": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.2271, 45.4775] },
+      "properties": {
+        "id": "leo_trifoglio",
+        "human_label": "Trifoglio",
+        "building": "Trifoglio",
+        "campus_area": "Leonardo",
+        "space_type": "auditorium",
+        "qr_marker_id": null,
+        "nft_artifacts": [{ "nft_id": "nft_cripta_trifoglio", "artifact_label": "Targa Trifoglio", "artifact_type": "plaque" }],
+        "memory_count": 1,
+        "indoor": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.2260, 45.4783] },
+      "properties": {
+        "id": "leo_piazza",
+        "human_label": "Piazza Leonardo da Vinci",
+        "building": null,
+        "campus_area": "Leonardo",
+        "space_type": "outdoor",
+        "qr_marker_id": null,
+        "nft_artifacts": [],
+        "memory_count": 1,
+        "indoor": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.1558, 45.5030] },
+      "properties": {
+        "id": "bov_design",
+        "human_label": "Campus Bovisa - Design",
+        "building": "Edificio Design",
+        "campus_area": "Bovisa",
+        "space_type": "lecture_hall",
+        "qr_marker_id": null,
+        "nft_artifacts": [{ "nft_id": "nft_bovisa", "artifact_label": "Targa Campus Bovisa", "artifact_type": "plaque" }],
+        "memory_count": 1,
+        "indoor": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.1561, 45.5026] },
+      "properties": {
+        "id": "bov_bl27",
+        "human_label": "Campus Bovisa - Aula BL 27.01",
+        "building": "Edificio BL",
+        "campus_area": "Bovisa",
+        "space_type": "lecture_hall",
+        "qr_marker_id": null,
+        "nft_artifacts": [],
+        "memory_count": 1,
+        "indoor": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.1565, 45.5022] },
+      "properties": {
+        "id": "bov_b2",
+        "human_label": "Campus Bovisa - Edificio B2",
+        "building": "Edificio B2",
+        "campus_area": "Bovisa",
+        "space_type": "auditorium",
+        "qr_marker_id": null,
+        "nft_artifacts": [],
+        "memory_count": 1,
+        "indoor": true
+      }
+    }
+  ]
+}

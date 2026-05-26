@@ -1,0 +1,17 @@
+index:
+landing da modificare in una breve descrizione concisa che include che ci sono dati di esempio (con qualche frase catchy per incuriosire l'utente) ed informazioni su come si usa l'app per esplorare i dati di esempio.
+pulsante "Hai già accesso ->" diventa "Accedi"
+se c'è sessione va ad home altrimenti ti chiede email e ti manda magic link
+
+nella mail di magic link (e anche alla home e alla index) inserisci link ad un pdf scaricabile che mettiamo online con url pubblico "Materiale per beta tester" dove ci saranno istruzioni d'uso, codice qr e targhe per la demo
+
+nell'app link logout nel menu e link al pdf piccolo da qualche parte
+
+nella home piccole modifiche sulle descrizioni dei task per renderle coerenti con lo stato attuale del codice
+
+onboarding: aggiungere consenso gps
+
+tts: da mobile non si sente l'audio del primo messaggio (forse perchè l'utente non ha interagito con la pagina? valutare di inserire in onboarding un trigger che abiliti audio output tipo una prova audio o magari scelta della voce)
+
+rimuovi "MITA" dai titoli lascialo solo nella descrizione in index e nel pdf
+

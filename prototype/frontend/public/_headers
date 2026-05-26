@@ -1,0 +1,12 @@
+# ar-nft.html: A-Frame + AR.js usano eval e CDN esterni - CSP dedicata necessaria.
+# NOTA: CF Pages accumula header da TUTTE le regole che matchano un URL.
+# La regola /* NON deve avere Content-Security-Policy: si sovrapporrebbe alla
+# regola /ar-nft.html rendendo effettiva l'intersezione (più restrittiva),
+# che blocca aframe.io e cdn.jsdelivr.net e rompe il caricamento AR.
+/ar-nft.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://aframe.io https://cdn.jsdelivr.net; connect-src 'self' blob: https:; img-src 'self' data: blob: https:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src blob: 'self'
+
+# Tutte le pagine: abilita accesso camera (necessario per iframe con allow="camera").
+# Senza questo header CF Pages può applicare Permissions-Policy restrittiva di default.
+/*
+  Permissions-Policy: camera=*

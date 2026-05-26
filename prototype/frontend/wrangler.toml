@@ -1,0 +1,27 @@
+name = "campus-echoes"
+pages_build_output_dir = ".output/public"
+compatibility_date = "2025-05-20"
+
+# KV namespace per token magic link e sessioni auth.
+[[kv_namespaces]]
+binding = "MITA_KV"
+id = "5544f7d18bb041a3b81c19b27d540b69"
+
+# Variabili non segrete - comparse in chiaro nel repo.
+# Segreti (AZURE_FOUNDRY_API_KEY, WORKER_SECRET) gestiti via `wrangler secret put`.
+[vars]
+LLM_PROVIDER                 = "azure-foundry"
+AZURE_FOUNDRY_ENDPOINT       = "https://mita-polimi-gpt-resource.services.ai.azure.com/openai/v1/"
+AZURE_FOUNDRY_MODEL          = "grok-4-20-reasoning"
+TTS_MODEL                    = ""
+TTS_VOICE                    = "nova"
+APP_URL                      = "https://campus-echoes.filibertocanino.it"
+WORKER_URL                   = "https://contact.filibertocanino.it"
+RETRIEVAL_GROUNDING_ENABLED  = "true"
+
+# D1 database per il corpus reale (14 episodi curati a mano).
+# Sostituire PLACEHOLDER con l'ID reale dopo: wrangler d1 create campus-echoes-corpus
+[[d1_databases]]
+binding      = "CAMPUS_DB"
+database_name = "campus-echoes-corpus"
+database_id  = "e5524d3e-fac7-48c9-806a-191f85cf1c36"
