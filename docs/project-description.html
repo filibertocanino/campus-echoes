@@ -477,14 +477,13 @@
 
 <h3>3.5 ReferentTracker: contesto multidimensionale</h3>
 
-<p>Il <code>useReferentTracker.ts</code> composable mantiene 4 assi di contesto indipendenti con TTL separati. Questa struttura permette ai task di coesistere e al contesto di scadere in modo naturale senza dover resettare esplicitamente la sessione:</p>
+<p>Il <code>useReferentTracker.ts</code> composable mantiene 3 assi di contesto indipendenti. Spatial ed episode sono persistenti per tutta la sessione (nessun TTL); temporal scade dopo 2 minuti. Il contesto si azzera solo con una chiamata esplicita a <code>clear()</code>:</p>
 
 <table>
-  <tr><th>Asse</th><th>Impostato da</th><th>TTL</th><th>Esempio</th></tr>
-  <tr><td><code>spatial</code></td><td>QR scan, NFT marker, slot voce</td><td>5 min</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
+  <tr><th>Asse</th><th>Impostato da</th><th>Persistenza</th><th>Esempio</th></tr>
+  <tr><td><code>spatial</code></td><td>QR scan, NFT marker</td><td>persistente</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
   <tr><td><code>temporal</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>2 min</td><td><code>{ year_from: 2010, year_to: 2019 }</code></td></tr>
-  <tr><td><code>thematic</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>90 s</td><td><code>{ themes: ["music"] }</code></td></tr>
-  <tr><td><code>episode</code></td><td>QR scan (episodio specifico)</td><td>30 s</td><td><code>{ episode_id: "cm_a22117e333e8" }</code></td></tr>
+  <tr><td><code>episode</code></td><td>QR scan (episodio specifico)</td><td>persistente</td><td><code>{ episode_id: "cm_a22117e333e8" }</code></td></tr>
 </table>
 
 <h3>3.6 Corpus e retrieval</h3>
