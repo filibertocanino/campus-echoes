@@ -1,6 +1,6 @@
 # Campus Echoes
 
-Prototipo d'esame per "Multimedia Interactive Technologies and Applications",
+Prototipo d'esame per "Multimodal Interactive Technologies and Applications",
 Politecnico di Milano, sessione estiva 2026. Studente: Filiberto Canino.
 
 
