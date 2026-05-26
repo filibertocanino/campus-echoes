@@ -8,9 +8,8 @@ useHead({
   ]
 })
 
-const BETA_GUIDE_URL = 'https://campus-echoes.filibertocanino.it/beta-guide.html'
-const LOCANDINE_URL  = 'https://campus-echoes.filibertocanino.it/locandine.pdf'
-const TARGHE_URL     = 'https://campus-echoes.filibertocanino.it/targhe.pdf'
+const LOCANDINE_URL = 'https://campus-echoes.filibertocanino.it/locandine.pdf'
+const TARGHE_URL    = 'https://campus-echoes.filibertocanino.it/targhe.pdf'
 
 const config = useRuntimeConfig()
 
@@ -130,6 +129,10 @@ async function requestAccess() {
 
       <!-- CTA -->
       <section class="cta-section" id="accesso" aria-labelledby="cta-heading">
+        <div class="pdf-links pdf-links-top">
+          <a :href="LOCANDINE_URL" target="_blank" rel="noopener" class="guide-link">Locandine QR (T2) →</a>
+          <a :href="TARGHE_URL"    target="_blank" rel="noopener" class="guide-link">Targhe AR (T3) →</a>
+        </div>
         <div class="cta-card">
           <h2 class="cta-title" id="cta-heading">Accedi al prototipo</h2>
           <p class="cta-desc">
@@ -156,11 +159,6 @@ async function requestAccess() {
               </button>
             </div>
             <p v-if="formState === 'error'" class="form-error" role="alert">{{ errorMsg }}</p>
-            <div class="pdf-links">
-              <a :href="BETA_GUIDE_URL" target="_blank" rel="noopener" class="guide-link">Guida beta tester →</a>
-              <a :href="LOCANDINE_URL"  target="_blank" rel="noopener" class="guide-link guide-link-sec">Locandine QR (T2) →</a>
-              <a :href="TARGHE_URL"     target="_blank" rel="noopener" class="guide-link guide-link-sec">Targhe AR (T3) →</a>
-            </div>
           </form>
 
           <div v-else class="sent-state">
@@ -173,11 +171,6 @@ async function requestAccess() {
             </div>
             <!-- dev mode: mostra link direttamente -->
             <a v-if="devLink" :href="devLink" class="dev-link">[dev] Apri link →</a>
-            <div class="pdf-links">
-              <a :href="BETA_GUIDE_URL" target="_blank" rel="noopener" class="guide-link">Guida beta tester →</a>
-              <a :href="LOCANDINE_URL"  target="_blank" rel="noopener" class="guide-link guide-link-sec">Locandine QR (T2) →</a>
-              <a :href="TARGHE_URL"     target="_blank" rel="noopener" class="guide-link guide-link-sec">Targhe AR (T3) →</a>
-            </div>
           </div>
         </div>
       </section>
@@ -394,22 +387,20 @@ async function requestAccess() {
   color: var(--color-text-muted, #5a5a7a);
 }
 
-.pdf-links {
+.pdf-links-top {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.15rem 1rem;
-  margin-top: 0.75rem;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.25rem;
 }
 .guide-link {
-  font-size: 0.8125rem;
-  color: var(--color-text-muted, #5a5a7a);
-  text-decoration: underline dotted;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-accent, #3a3a8c);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   white-space: nowrap;
-}
-.guide-link-sec {
-  font-size: 0.775rem;
-  opacity: 0.8;
 }
 
 /* ─── CTA ───────────────────────────────────────────────────── */

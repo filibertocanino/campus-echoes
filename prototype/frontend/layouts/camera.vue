@@ -124,10 +124,6 @@ onMounted(async () => {
             <span class="drawer-link-tag">T3</span>
             <span class="drawer-link-text">Inquadra targa spazio</span>
           </NuxtLink>
-          <a href="https://campus-echoes.filibertocanino.it/beta-guide.pdf" target="_blank" rel="noopener" class="drawer-link">
-            <span class="drawer-link-tag">PDF</span>
-            <span class="drawer-link-text">Guida beta tester</span>
-          </a>
           <button type="button" class="drawer-link drawer-link-logout" @click="logout">
             <span class="drawer-link-tag">↩</span>
             <span class="drawer-link-text">Esci</span>
