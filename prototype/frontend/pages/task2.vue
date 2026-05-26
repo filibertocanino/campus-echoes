@@ -28,6 +28,7 @@ let rafId: number | null = null
 const detectedQrLabel = ref<string | null>(null)
 let lastScannedQrData: string | null = null
 let detectedLabelTimer: ReturnType<typeof setTimeout> | null = null
+const scannedEpisodeTitle = ref<string | null>(null)
 const showFallback = ref(false)
 const showNotDetectedPrompt = ref(false)
 const userPosition = ref<{ lat: number; lon: number } | null>(null)
@@ -223,6 +224,7 @@ const sendQrScan = async (episodeId: string, spaceId: string) => {
       },
     })
     if (res.answer) {
+      scannedEpisodeTitle.value = res.citations?.[0]?.title ?? null
       messages.value.push({ role: 'assistant', content: res.answer, citations: res.citations, suggestions: res.suggestions })
       scrollToBottom()
       if (res.tts_text) speech.speak(res.tts_text)
@@ -251,6 +253,8 @@ watch(() => spatialLabel.value, (label) => {
     if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
     showNotDetectedPrompt.value = false
     showFallback.value = false
+  } else {
+    scannedEpisodeTitle.value = null
   }
 })
 
@@ -281,6 +285,10 @@ onUnmounted(() => {
       <template v-if="detectedQrLabel">
         <span class="status-dot" aria-hidden="true">●</span>
         <span class="status-label">{{ detectedQrLabel }}</span>
+      </template>
+      <template v-else-if="scannedEpisodeTitle">
+        <span class="status-dot" aria-hidden="true">●</span>
+        <span class="status-label">{{ scannedEpisodeTitle.length > 15 ? scannedEpisodeTitle.slice(0, 15) + '…' : scannedEpisodeTitle }}</span>
       </template>
       <template v-else>
         <span class="status-idle">Cerco un QR code…</span>
