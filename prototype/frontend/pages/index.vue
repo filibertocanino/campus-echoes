@@ -82,7 +82,7 @@ async function requestAccess() {
       <!-- Hero -->
       <section class="hero">
         <div class="eyebrow">
-          <span>Politecnico di Milano · a.y. 2025-26 · prototipo MITA</span>
+          <span>Politecnico di Milano · a.y. 2025-26</span>
         </div>
         <h1 class="hero-title">
           La memoria del campus,<br>
