@@ -114,7 +114,7 @@ async function requestAccess() {
             <div class="step-num" aria-hidden="true">2</div>
             <div class="step-body">
               <strong>Apri l'app sul telefono</strong>
-              <p>Usa Android Chrome per avere microfono e camera. L'app funziona direttamente nel browser, nessuna installazione.</p>
+              <p>Apri il link nel browser del tuo telefono, nessuna installazione. Se microfono o camera non funzionano su Safari, prova con Chrome.</p>
             </div>
           </li>
           <li class="step-item">
