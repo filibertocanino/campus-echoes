@@ -89,14 +89,14 @@ async function requestAccess() {
           <em>resa interrogabile.</em>
         </h1>
         <p class="hero-lead">
-          14 episodi reali dagli archivi di politamtam.polimi.it: concerti, inaugurazioni, conferenze. Tre modi per interrogarli - voce, scan QR e riconoscimento visivo. Ogni risposta cita la fonte originale.
+          14 episodi reali dagli archivi di politamtam.polimi.it: concerti, inaugurazioni, conferenze. Tre modi per interrogarli: voce, scan QR e riconoscimento visivo. Ogni risposta cita la fonte originale.
         </p>
       </section>
 
       <!-- Pull quote -->
       <div class="pull-quote" aria-hidden="true">
         <span class="pull-quote-mark">"</span>
-        <blockquote>cosa è successo nell'Aula De Donato negli anni 2010?</blockquote>
+        <blockquote>cosa è successo nell'Aula De Donato nel 2010?</blockquote>
       </div>
 
       <!-- Come provarlo -->
