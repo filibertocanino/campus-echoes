@@ -94,11 +94,8 @@ const selectCampus = (campusArea: string) => {
 
 const clearSpace = () => {
   confirmedSpace.value = null
-  messages.value = []
   errorMsg.value = null
-  tracker.clear()
-  showFallback.value = true
-  showNotDetectedPrompt.value = false
+  tracker.clear('spatial')
 }
 
 type SelectMethod = 'camera' | 'gps' | 'manual'
@@ -216,6 +213,7 @@ onUnmounted(() => {
         </span>
       </template>
       <template v-else><span class="status-idle">Punta la camera su una targa…</span></template>
+      <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
     </div>
 
     <div class="bottom-panel">
@@ -276,7 +274,7 @@ onUnmounted(() => {
         <div v-if="sending" class="thinking-row">
           <span class="thinking-dot" /><span class="thinking-dot" /><span class="thinking-dot" />
         </div>
-        <p v-if="messages.length === 0 && !sending && !showFallback && !showNotDetectedPrompt" class="chat-hint">Punta la camera su una targa per iniziare…</p>
+        <p v-if="messages.length === 0 && !sending && !showFallback && !showNotDetectedPrompt && tracker.fresh.value.spatial" class="chat-hint">Punta la camera su una targa per iniziare…</p>
       </div>
 
       <div v-if="speech.isSpeaking.value" class="audio-bar">
@@ -290,7 +288,7 @@ onUnmounted(() => {
       <p v-if="!speech.supported.value.tts" class="tts-warn">L'audio non e' disponibile su questo browser. Le risposte saranno solo testuali.</p>
 
       <form v-if="tracker.fresh.value.spatial" class="input-bar" @submit="onTextSubmit">
-        <input v-model="draft" type="text" class="text-input" placeholder="Chiedi un periodo, un tema…" :disabled="sending">
+        <input v-model="draft" type="text" class="text-input" placeholder="Scrivi un messaggio..." :disabled="sending">
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">{{ sending ? '…' : 'Invia' }}</button>
         <button
           type="button"
@@ -314,7 +312,9 @@ onUnmounted(() => {
 .task3v { position: absolute; inset: 0; overflow: hidden; }
 .ar-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: #000; }
 
-.top-status { position: absolute; top: 0.75rem; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1rem; border-radius: 20px; background: rgba(10,10,20,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-size: 0.875rem; white-space: nowrap; max-width: calc(100vw - 2rem); }
+.top-status { position: absolute; top: 0.75rem; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1rem; border-radius: 20px; background: rgba(10,10,20,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-size: 0.875rem; white-space: nowrap; max-width: calc(100vw - 5rem); }
+.status-list-btn { background: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; color: rgba(255,255,255,0.7); font-size: 0.8rem; cursor: pointer; padding: 0.1rem 0.35rem; line-height: 1.4; transition: background 0.15s, color 0.15s; margin-left: 0.35rem; flex-shrink: 0; }
+.status-list-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
 .status-dot { color: #6fcf97; font-size: 0.65rem; }
 .status-label { font-weight: 500; }
 .status-idle { color: rgba(255,255,255,0.65); }

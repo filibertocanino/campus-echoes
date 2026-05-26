@@ -117,7 +117,7 @@ onUnmounted(() => { speech.cancelSpeech() })
           v-model="draft"
           type="text"
           class="text-input"
-          placeholder="Scrivi la tua domanda…"
+          placeholder="Scrivi un messaggio..."
           :disabled="sending"
         >
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">

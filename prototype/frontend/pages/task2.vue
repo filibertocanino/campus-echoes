@@ -283,10 +283,9 @@ onUnmounted(() => {
         <span class="status-label">{{ detectedQrLabel }}</span>
       </template>
       <template v-else>
-        <span class="status-scanning" aria-hidden="true">⬜</span>
-        <span class="status-label">Cerco un QR code…</span>
+        <span class="status-idle">Cerco un QR code…</span>
       </template>
-      <button type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
+      <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
     </div>
 
     <!-- ── Overlay inferiore: referent chips + fallback + chat + input ── -->
@@ -352,7 +351,7 @@ onUnmounted(() => {
         <div v-if="sending" class="thinking-row">
           <span class="thinking-dot" /><span class="thinking-dot" /><span class="thinking-dot" />
         </div>
-        <p v-if="messages.length === 0 && !sending" class="chat-hint">
+        <p v-if="messages.length === 0 && !sending && !showFallback && !showNotDetectedPrompt && tracker.fresh.value.spatial" class="chat-hint">
           Scansiona il QR code di un evento per iniziare…
         </p>
       </div>
@@ -373,7 +372,7 @@ onUnmounted(() => {
           v-model="draft"
           type="text"
           class="text-input"
-          placeholder="Es. 'cosa è successo qui negli anni 2010?'"
+          placeholder="Scrivi un messaggio..."
           :disabled="sending"
         >
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">
@@ -449,10 +448,10 @@ onUnmounted(() => {
   color: #fff;
   font-size: 0.875rem;
   white-space: nowrap;
-  max-width: calc(100vw - 5rem);
+  max-width: calc(100vw - 2rem);
 }
 .status-dot { color: #6fcf97; font-size: 0.65rem; }
-.status-scanning { font-size: 0.7rem; opacity: 0.7; }
+.status-idle { color: rgba(255,255,255,0.65); }
 .status-label { font-weight: 500; }
 .status-list-btn { background: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; color: rgba(255,255,255,0.7); font-size: 0.8rem; cursor: pointer; padding: 0.1rem 0.35rem; line-height: 1.4; transition: background 0.15s, color 0.15s; margin-left: 0.35rem; flex-shrink: 0; }
 .status-list-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
