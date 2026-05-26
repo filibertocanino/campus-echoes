@@ -271,7 +271,7 @@
 <!-- ============================================================ -->
 <h2 class="first">1. Concept</h2>
 
-<p>Campus Echoes e' una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali (concerti, inaugurazioni, proteste, incontri culturali) avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
+<p>Campus Echoes e' una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali (concerti, inaugurazioni, incontri culturali, conferenze) avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
 
 <p>La caratteristica distintiva del progetto e' la <strong>fusione tra spazio fisico e conversazione AI</strong>: l'utente non naviga un database, ma dialoga con i luoghi. Un QR code su una locandina o il riconoscimento visivo di una targa del campus diventano il punto di innesco per una conversazione contestualizzata con citazioni verificabili.</p>
 
@@ -284,7 +284,7 @@
   </tr>
   <tr>
     <td><strong>Citation-grounded</strong></td>
-    <td>Ogni risposta del sistema cita almeno un episodio con link Wayback Machine verificabile. Il backend si rifiuta di generare testo se nessun episodio supera la soglia di similarita' (score &ge;0.20)</td>
+    <td>Ogni risposta fondata su episodi cita almeno un episodio con link Wayback Machine verificabile. Quando nessun episodio supera la soglia di similarita' (score &ge;0.20), il backend ritenta con query vuota e poi senza filtri; il LLM viene sempre chiamato ma riceve istruzione esplicita di reindirizzare l'utente senza inventare fatti quando il contesto e' vuoto.</td>
   </tr>
   <tr>
     <td><strong>True integration</strong></td>
@@ -413,40 +413,22 @@
 
 <h3>3.2 Architettura a layer</h3>
 
-<div class="diagram">
-  Browser (Android Chrome)
-  ┌─────────────────────────────────────────────────────────────────┐
-  │  Nuxt 3 SPA  (campus-echoes.filibertocanino.it)                 │
-  │                                                                  │
-  │  pages/task1.vue    pages/task2.vue    pages/task3.vue           │
-  │       |                  |                  |                    │
-  │  useChatSession.ts  useChatSession.ts  useChatSession.ts        │
-  │                     useFusion.ts                                │
-  │  useReferentTracker.ts (contesto multidimensionale)             │
-  │  useSpeech.ts (ASR + TTS via Web Speech API)                   │
-  │                                            |                    │
-  │                    &lt;iframe allow="camera"&gt;                        │
-  │                    /ar-nft.html (AR.js + A-Frame)               │
-  │                    postMessage bridge (markerFound, etc.)        │
-  └────────────────────────────┬────────────────────────────────────┘
-                               | HTTPS same-origin /api/*
-  ┌────────────────────────────┴────────────────────────────────────┐
-  │  Cloudflare Pages Functions (V8 isolates, edge)                 │
-  │                                                                  │
-  │  /api/chat.ts     /api/retrieve.ts    /api/spaces.ts            │
-  │  /api/auth/*.ts   /api/healthz.ts     /api/dbcheck.ts           │
-  │                                                                  │
-  │  _shared/adapter.ts                                             │
-  │    |-- D1Adapter (produzione: CF D1 FTS5 BM25)                  │
-  │    `-- MockJsonAdapter (dev locale senza binding D1)            │
-  └──────────┬────────────────────────────────────────┬────────────┘
-             |                                        |
-  ┌──────────┴──────────┐              ┌──────────────┴─────────────┐
-  │  Cloudflare D1      │              │  Azure AI Foundry           │
-  │  (SQLite + FTS5)    │              │  (o Azure OpenAI)           │
-  │  14 episodi reali   │              │  LLM per generation         │
-  │  7 spazi            │              │  citation-grounded          │
-  └─────────────────────┘              └────────────────────────────┘
+<div class="arch-box">
+<strong>Layer 1 - Browser (Nuxt 3 SPA, campus-echoes.filibertocanino.it):</strong><br>
+Le tre pagine <code>task1.vue</code>, <code>task2.vue</code>, <code>task3.vue</code> condividono la logica di chat tramite il composable <code>useChatSession.ts</code>, che orchestra slot filling (<code>useFusion.ts</code>), gestione del contesto (<code>useReferentTracker.ts</code>) e ASR/TTS (<code>useSpeech.ts</code> via Web Speech API). T3 carica separatamente un <code>&lt;iframe allow="camera"&gt;</code> con <code>/ar-nft.html</code> (AR.js + A-Frame); la comunicazione avviene via <code>postMessage</code> con messaggi di tipo <code>markerFound</code> e <code>markerConfidence</code>.
+</div>
+
+<div class="arch-box" style="margin-top:6px">
+<strong>Layer 2 - Cloudflare Pages Functions (V8 isolates, edge, same-origin /api/*):</strong><br>
+Endpoint: <code>/api/chat</code>, <code>/api/retrieve</code>, <code>/api/spaces</code>, <code>/api/episodes/titles</code>, <code>/api/episodes/spaces</code>, <code>/api/auth/*</code> (request, validate, check), <code>/api/healthz</code>, <code>/api/dbcheck</code>.<br>
+Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code>RetrievalAdapter</code> con due implementazioni: <code>D1Adapter</code> (produzione, CF D1 FTS5 BM25) e <code>MockJsonAdapter</code> (sviluppo locale senza binding D1).
+</div>
+
+<div class="arch-box" style="margin-top:6px">
+<strong>Layer 3 - Servizi esterni:</strong><br>
+<strong>Cloudflare D1</strong> (SQLite + FTS5): 14 episodi reali, 7 spazi; virtual table <code>episodes_fts</code> sincronizzata via 3 trigger (INSERT/UPDATE/DELETE).<br>
+<strong>Azure AI Foundry o Azure OpenAI</strong> (selezionato da <code>LLM_PROVIDER</code> env var): LLM per generazione citation-grounded; risposta in formato JSON con campi <code>answer</code> e <code>suggestions</code>.<br>
+<strong>Cloudflare KV</strong>: token magic link (TTL 24h) e sessioni utente (TTL 7 giorni).
 </div>
 
 <h3>3.3 Flusso dati per una query chat (T1)</h3>
@@ -457,7 +439,7 @@
   <li><strong>ASR:</strong> <code>useSpeech.ts</code> avvia <code>SpeechRecognition</code> al press del pulsante; la trascrizione arriva come evento <code>result</code> in tempo reale</li>
   <li><strong>Slot filling:</strong> <code>parseVoiceSlots(transcript)</code> estrae spazio e periodo dalla frase (periodo espresso come range decennale) e aggiorna il <code>ReferentTracker</code>; spatial ed episode sono persistenti per l'intera sessione, temporal scade dopo 2 min</li>
   <li><strong>POST /api/chat:</strong> il client invia <code>{ user_query, query_type, referent, history }</code>; <code>referent</code> e' lo snapshot corrente del tracker</li>
-  <li><strong>Retrieval (D1Adapter):</strong> il backend esegue FTS5 BM25 su <code>episodes_fts</code>, poi applica filtri JS (space_id, campus_area, year_from, year_to); assegna score = bm25 + filtersMatchBonus (0.15)</li>
+  <li><strong>Retrieval (D1Adapter):</strong> il backend esegue FTS5 BM25 su <code>episodes_fts</code>, poi applica filtri JS (space_id, campus_area, year_from, year_to); assegna score = bm25 + filtersMatchBonus dove filtersMatchBonus = 0.15 se space_id o campus_area sono attivi, 0 altrimenti (i filtri anno non influenzano il bonus)</li>
   <li><strong>Grounding check:</strong> <code>topK.filter(r =&gt; r.score &gt;= 0.20)</code>; se vuoto, prima ritenta con query vuota e stessi filtri, poi senza filtri; se ancora vuoto il LLM riceve istruzione di reindirizzo gentile (<code>isRedirect</code>) senza inventare fatti</li>
   <li><strong>LLM generation:</strong> il proxy costruisce il system prompt con istruzioni citation-grounded (max 2 frasi, cita con <code>[cm_id]</code>), inietta i narrative degli episodi come contesto e chiama Azure AI; risposta attesa in formato JSON</li>
   <li><strong>Response:</strong> <code>{ answer, citations[], tts_text, suggestions[], took_ms }</code>; <code>tts_text</code> e' <code>answer</code> ripulito da markdown e citation brackets; <code>suggestions</code> sono 2-3 domande contestuali generate dal LLM</li>
@@ -481,7 +463,7 @@
 
 <table>
   <tr><th>Asse</th><th>Impostato da</th><th>Persistenza</th><th>Esempio</th></tr>
-  <tr><td><code>spatial</code></td><td>QR scan, NFT marker</td><td>persistente</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
+  <tr><td><code>spatial</code></td><td>QR scan, NFT scan, testo/voce (<code>parseSpatialSlot</code>)</td><td>persistente</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
   <tr><td><code>temporal</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>2 min</td><td><code>{ year_from: 2010, year_to: 2019 }</code></td></tr>
   <tr><td><code>episode</code></td><td>QR scan (episodio specifico)</td><td>persistente</td><td><code>{ episode_id: "cm_a22117e333e8" }</code></td></tr>
 </table>
@@ -493,7 +475,7 @@
 <div class="cols-2">
   <div class="arch-box">
     <strong>Distribuzione per campus:</strong><br>
-    Campus Leonardo: 11 episodi (leo_de_donato &times;5, leo_campus &times;4, leo_trifoglio &times;1, leo_piazza &times;1)<br>
+    Campus Leonardo: 11 episodi (leo_de_donato &times;6, leo_campus &times;2, leo_trifoglio &times;1, leo_piazza &times;2)<br>
     Campus Bovisa: 3 episodi (bov_design &times;1, bov_bl27 &times;1, bov_b2 &times;1)
   </div>
   <div class="arch-box">
@@ -512,9 +494,9 @@
   <strong>API key mai client-side:</strong> tutte le chiamate al LLM passano da CF Pages Functions. Le chiavi vivono esclusivamente nelle CF Pages Environment Variables (dashboard Cloudflare). Il bundle frontend non contiene credenziali.
 </div>
 
-<p>Il deploy e' automatico ad ogni push su <code>main</code>: CF Pages esegue <code>nuxt generate</code>, distribuisce il bundle statico su CDN globale e aggiorna le Functions. La versione di build (SHA commit) e' visibile nel footer dell'app (<code>fe v&lt;sha&gt;</code> dal bundle, <code>be v&lt;sha&gt;</code> da <code>/healthz</code>).</p>
+<p>Il deploy e' automatico ad ogni push su <code>main</code>: CF Pages esegue <code>nuxt generate</code>, distribuisce il bundle statico su CDN globale e aggiorna le Functions. La versione di build (7 char SHA commit) e' esposta dall'endpoint <code>/healthz</code> nel campo <code>version</code> per diagnostica; non e' attualmente visualizzata nell'interfaccia utente.</p>
 
-<p>L'accesso e' protetto da magic link one-time (24h) con sessione 7 giorni persistita in Cloudflare KV. Questo permette di distribuire link personalizzati ai beta tester senza account o password.</p>
+<p>L'accesso e' protetto da magic link valido 24 ore (riutilizzabile entro la scadenza) con sessione 7 giorni persistita in Cloudflare KV. Questo permette di distribuire link personalizzati ai beta tester senza account o password.</p>
 
 <p class="doc-footer">
   Campus Echoes · Politecnico di Milano · MITA a.y. 2025–26 · Filiberto Canino · Matr. 308027
