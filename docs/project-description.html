@@ -343,7 +343,7 @@
 <ol>
   <li>L'utente apre T2; la modal di onboarding guida l'acquisizione dei permessi microfono e camera in sequenza</li>
   <li>Il viewfinder mostra il feed camera in tempo reale; lo scanner QR opera in background tramite <code>jsQR</code></li>
-  <li>Al riconoscimento del payload <code>&lt;episode_id&gt;/&lt;space_id&gt;</code>, il sistema imposta automaticamente il ReferentTracker (episode + spatial) e invia una richiesta <code>query_type: "qr_scan"</code></li>
+  <li>Al riconoscimento del payload <code>mita://episode/&lt;episode_id&gt;/&lt;space_id&gt;</code>, il sistema imposta automaticamente il ReferentTracker (episode + spatial) e invia una richiesta <code>query_type: "qr_scan"</code></li>
   <li>Il sistema inizia a parlare automaticamente: presenta l'episodio in una frase e chiede se l'utente vuole dettagli o esplorare lo stesso spazio o lo stesso periodo</li>
   <li>L'utente puo' rispondere con voce o testo; il contesto dell'episodio guida le risposte successive</li>
 </ol>
@@ -379,7 +379,7 @@
 <table>
   <tr><th>Marker</th><th>Spazio associato</th><th>Filtro retrieval</th></tr>
   <tr><td><code>nft_de_donato</code></td><td>Aula De Donato</td><td><code>space_id: leo_de_donato</code> (5 episodi)</td></tr>
-  <tr><td><code>nft_cripta_trifoglio</code></td><td>Trifoglio</td><td><code>space_id: leo_trifoglio</code> (1 episodio)</td></tr>
+  <tr><td><code>nft_leonardo</code></td><td>Campus Leonardo (intero)</td><td><code>campus_area: Leonardo</code> (11 episodi)</td></tr>
   <tr><td><code>nft_bovisa</code></td><td>Campus Bovisa (intero)</td><td><code>campus_area: Bovisa</code> (3 episodi)</td></tr>
 </table>
 
@@ -403,7 +403,7 @@
   <tr><th>Layer</th><th>Tecnologia</th><th>Motivazione del vincolo</th></tr>
   <tr><td>Frontend SPA</td><td>Nuxt 3 + Vue 3 (<code>ssr: false</code>)</td><td>Course-mandated; genera bundle statico distribuibile su CDN</td></tr>
   <tr><td>Backend/API</td><td>Cloudflare Pages Functions (V8 isolates)</td><td>Same-origin con frontend, no CORS, deploy in &lt;30s, gratuito per prototipi</td></tr>
-  <tr><td>Database</td><td>Cloudflare D1 (SQLite) con FTS5</td><td>Compatible con V8 Workers; FTS5 BM25 sufficiente per 14 episodi</td></tr>
+  <tr><td>Database</td><td>Cloudflare D1 (SQLite) con FTS5</td><td>Compatibile con V8 Workers; FTS5 BM25 sufficiente per 14 episodi</td></tr>
   <tr><td>AR / visione</td><td>AR.js + A-Frame (via CDN, in iframe)</td><td>Course-mandated (no WebXR puro); iframe per isolamento da Vue</td></tr>
   <tr><td>ASR / TTS</td><td>Web Speech API (browser-native)</td><td>Course-mandated (no speech library esterne); zero costo API</td></tr>
   <tr><td>LLM proxy</td><td>Azure AI Foundry o Azure OpenAI</td><td>API key mai client-side; supporto dual-provider via <code>LLM_PROVIDER</code></td></tr>
@@ -420,10 +420,11 @@
   │                                                                  │
   │  pages/task1.vue    pages/task2.vue    pages/task3.vue           │
   │       |                  |                  |                    │
-  │  useChat.ts         useFusion.ts       useFusion.ts             │
+  │  useChatSession.ts  useChatSession.ts  useChatSession.ts        │
+  │                     useFusion.ts                                │
   │  useReferentTracker.ts (contesto multidimensionale)             │
   │  useSpeech.ts (ASR + TTS via Web Speech API)                   │
-  │                          |                                      │
+  │                                            |                    │
   │                    &lt;iframe allow="camera"&gt;                        │
   │                    /ar-nft.html (AR.js + A-Frame)               │
   │                    postMessage bridge (markerFound, etc.)        │
@@ -482,6 +483,7 @@
   <tr><th>Asse</th><th>Impostato da</th><th>TTL</th><th>Esempio</th></tr>
   <tr><td><code>spatial</code></td><td>QR scan, NFT marker, slot voce</td><td>5 min</td><td><code>{ space_id: "leo_de_donato" }</code></td></tr>
   <tr><td><code>temporal</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>2 min</td><td><code>{ year_from: 2010, year_to: 2019 }</code></td></tr>
+  <tr><td><code>thematic</code></td><td>Slot voce (<code>parseVoiceSlots</code>)</td><td>90 s</td><td><code>{ themes: ["music"] }</code></td></tr>
   <tr><td><code>episode</code></td><td>QR scan (episodio specifico)</td><td>30 s</td><td><code>{ episode_id: "cm_a22117e333e8" }</code></td></tr>
 </table>
 
