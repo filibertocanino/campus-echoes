@@ -256,7 +256,7 @@
   <strong>Salva come PDF</strong>
   1. <kbd>Cmd</kbd>+<kbd>P</kbd> (o <kbd>Ctrl</kbd>+<kbd>P</kbd>)<br>
   2. Destinazione: <em>Salva come PDF</em><br>
-  3. Altre impostazioni &rarr; <em>deseleziona</em> "Intestazioni e pie' di pagina"<br>
+  3. Altre impostazioni &rarr; <em>deseleziona</em> "Intestazioni e piè di pagina"<br>
   4. Salva
   <br>
   <button onclick="window.print()">Apri stampa</button>
@@ -271,20 +271,20 @@
 <!-- ============================================================ -->
 <h2 class="first">1. Concept</h2>
 
-<p>Campus Echoes e' una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali (concerti, inaugurazioni, incontri culturali, conferenze) avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
+<p>Campus Echoes è una web app multimodale per esplorare la memoria storica degli spazi fisici del Politecnico di Milano. Il sistema consente di accedere a 14 episodi reali (concerti, inaugurazioni, incontri culturali, conferenze) avvenuti tra il 2009 e il 2024 a Campus Leonardo e Campus Bovisa, recuperati dagli archivi di <em>politamtam.polimi.it</em> tramite Wayback Machine.</p>
 
-<p>La caratteristica distintiva del progetto e' la <strong>fusione tra spazio fisico e conversazione AI</strong>: l'utente non naviga un database, ma dialoga con i luoghi. Un QR code su una locandina o il riconoscimento visivo di una targa del campus diventano il punto di innesco per una conversazione contestualizzata con citazioni verificabili.</p>
+<p>La caratteristica distintiva del progetto è la <strong>fusione tra spazio fisico e conversazione AI</strong>: l'utente non naviga un database, ma dialoga con i luoghi. Un QR code su una locandina o il riconoscimento visivo di una targa del campus diventano il punto di innesco per una conversazione contestualizzata con citazioni verificabili.</p>
 
 <h3>Caratteristiche fondamentali</h3>
 <table>
   <tr><th>Caratteristica</th><th>Implementazione</th></tr>
   <tr>
-    <td><strong>Multimodalita' integrata</strong></td>
+    <td><strong>Multimodalità integrata</strong></td>
     <td>Voce (ASR/TTS via Web Speech API), visione (QR scan e AR marker recognition via AR.js/A-Frame), testo. Tutti operativi all'interno dello stesso flusso conversazionale</td>
   </tr>
   <tr>
     <td><strong>Citation-grounded</strong></td>
-    <td>Ogni risposta fondata su episodi cita almeno un episodio con link Wayback Machine verificabile. Quando nessun episodio supera la soglia di similarita' (score &ge;0.20), il backend ritenta con query vuota e poi senza filtri; il LLM viene sempre chiamato ma riceve istruzione esplicita di reindirizzare l'utente senza inventare fatti quando il contesto e' vuoto.</td>
+    <td>Ogni risposta fondata su episodi cita almeno un episodio con link Wayback Machine verificabile. Quando nessun episodio supera la soglia di similarità (score &ge;0.20), il backend ritenta con query vuota e poi senza filtri; il LLM viene sempre chiamato ma riceve istruzione esplicita di reindirizzare l'utente senza inventare fatti quando il contesto è vuoto.</td>
   </tr>
   <tr>
     <td><strong>True integration</strong></td>
@@ -296,17 +296,17 @@
   </tr>
 </table>
 
-<p>Il corpus e' ristretto (14 episodi importati a mano) per poter controllare qualita' della citazione e verificabilita' delle fonti, in linea con un approccio di prototipazione responsabile dell'AI.</p>
+<p>Il corpus è ristretto (14 episodi importati a mano) per poter controllare qualità della citazione e verificabilità delle fonti, in linea con un approccio di prototipazione responsabile dell'AI.</p>
 
 <!-- ============================================================ -->
 <h2>2. Task principali</h2>
 
-<p>Il prototipo implementa tre task distinti, progettati per essere testati indipendentemente. I task T2 e T3 sono classificati come <em>truly integrated</em>: la modalita' visiva non e' solo un trigger, ma determina il contesto semantico completo della risposta.</p>
+<p>Il prototipo implementa tre task distinti, progettati per essere testati indipendentemente. I task T2 e T3 sono classificati come <em>truly integrated</em>: la modalità visiva non è solo un trigger, ma determina il contesto semantico completo della risposta.</p>
 
 <!-- T1 -->
 <h3><span class="tag">T1</span> Conversational Exploration</h3>
 
-<p><strong>Obiettivo:</strong> l'utente esplora liberamente la memoria storica del Politecnico tramite voce o testo, senza necessita' di camera o artefatti fisici.</p>
+<p><strong>Obiettivo:</strong> l'utente esplora liberamente la memoria storica del Politecnico tramite voce o testo, senza necessità di camera o artefatti fisici.</p>
 
 <p><strong>Flusso d'uso:</strong></p>
 <ol>
@@ -314,23 +314,23 @@
   <li>L'ASR trascrive l'audio; il sistema estrae slot semantici (spazio e periodo) tramite <code>parseVoiceSlots</code> e aggiorna il ReferentTracker</li>
   <li>Il backend esegue retrieval BM25 su D1, filtra per soglia e genera la risposta LLM con citation brackets <code>[cm_id]</code></li>
   <li>Il sistema legge la risposta ad alta voce (TTS browser) e mostra i citation chip cliccabili con link Wayback</li>
-  <li>L'utente puo' continuare la conversazione: il contesto spaziale e temporale persiste nella sessione</li>
+  <li>L'utente può continuare la conversazione: il contesto spaziale e temporale persiste nella sessione</li>
 </ol>
 
 <p><strong>Domande di prova rappresentative:</strong></p>
 <table>
   <tr><th>Tipo di query</th><th>Esempio</th><th>Slot estratti</th></tr>
-  <tr><td>Per spazio</td><td>"Cosa e' successo nell'Aula De Donato?"</td><td><code>space_id: leo_de_donato</code></td></tr>
+  <tr><td>Per spazio</td><td>"Cosa è successo nell'Aula De Donato?"</td><td><code>space_id: leo_de_donato</code></td></tr>
   <tr><td>Per periodo</td><td>"Ci sono stati eventi musicali prima del 2015?"</td><td><code>year_to: 2015</code></td></tr>
-  <tr><td>Per campus</td><td>"Cosa e' successo a Bovisa negli anni 2010?"</td><td><code>campus_area: Bovisa, year_from: 2010, year_to: 2019</code></td></tr>
+  <tr><td>Per campus</td><td>"Cosa è successo a Bovisa negli anni 2010?"</td><td><code>campus_area: Bovisa, year_from: 2010, year_to: 2019</code></td></tr>
   <tr><td>Libera</td><td>"Raccontami qualcosa di insolito"</td><td>nessun filtro (full-text BM25)</td></tr>
 </table>
 
 <p><strong>Aspetti importanti:</strong></p>
 <ul>
   <li>Feedback visivo durante l'ascolto (stato ASR: idle / recording / processing)</li>
-  <li>Gestione del refuse: quando nessun episodio e' pertinente, il sistema risponde con un reindirizzo gentile invece di inventare</li>
-  <li>Leggibilita' dei citation chip e percorso verso la fonte Wayback</li>
+  <li>Gestione del refuse: quando nessun episodio è pertinente, il sistema risponde con un reindirizzo gentile invece di inventare</li>
+  <li>Leggibilità dei citation chip e percorso verso la fonte Wayback</li>
   <li>Naturalezza del flusso conversazionale multi-turno</li>
 </ul>
 
@@ -345,20 +345,20 @@
   <li>Il viewfinder mostra il feed camera in tempo reale; lo scanner QR opera in background tramite <code>jsQR</code></li>
   <li>Al riconoscimento del payload <code>mita://episode/&lt;episode_id&gt;/&lt;space_id&gt;</code>, il sistema imposta automaticamente il ReferentTracker (episode + spatial) e invia una richiesta <code>query_type: "qr_scan"</code></li>
   <li>Il sistema inizia a parlare automaticamente: presenta l'episodio in una frase e chiede se l'utente vuole dettagli o esplorare lo stesso spazio o lo stesso periodo</li>
-  <li>L'utente puo' rispondere con voce o testo; il contesto dell'episodio guida le risposte successive</li>
+  <li>L'utente può rispondere con voce o testo; il contesto dell'episodio guida le risposte successive</li>
 </ol>
 
 <div class="warn">
-  <strong>Punto di integrazione critico:</strong> lo scan QR e l'avvio del TTS avvengono senza ulteriore input utente. Il sistema non chiede conferma, inizia a parlare appena il QR e' letto con sufficiente confidenza. Questo e' il comportamento <em>truly integrated</em> che distingue T2 da un semplice "scan + open link".
+  <strong>Punto di integrazione critico:</strong> lo scan QR e l'avvio del TTS avvengono senza ulteriore input utente. Il sistema non chiede conferma, inizia a parlare appena il QR è letto con sufficiente confidenza. Questo è il comportamento <em>truly integrated</em> che distingue T2 da un semplice "scan + open link".
 </div>
 
-<p><strong>Fallback:</strong> se dopo alcuni secondi nessun QR viene letto (scarsa illuminazione, distanza eccessiva, tremolii), compare un pulsante per selezionare lo spazio manualmente dalla lista degli spazi noti. In questo caso <code>query_type</code> passa a <code>"space_select"</code> e il contesto e' spaziale (non episodico).</p>
+<p><strong>Fallback:</strong> se dopo alcuni secondi nessun QR viene letto (scarsa illuminazione, distanza eccessiva, tremolii), compare un pulsante per selezionare lo spazio manualmente dalla lista degli spazi noti. In questo caso <code>query_type</code> passa a <code>"space_select"</code> e il contesto è spaziale (non episodico).</p>
 
 <p><strong>Aspetti importanti:</strong></p>
 <ul>
-  <li>Affidabilita' del riconoscimento QR in condizioni variabili (illuminazione, angolo, distanza)</li>
+  <li>Affidabilità del riconoscimento QR in condizioni variabili (illuminazione, angolo, distanza)</li>
   <li>Chiarezza del feedback durante la scansione (frame di riconoscimento, stato di lettura)</li>
-  <li>Facilita' di utilizzo del fallback manuale</li>
+  <li>Facilità di utilizzo del fallback manuale</li>
 </ul>
 
 <!-- T3 -->
@@ -369,10 +369,10 @@
 <p><strong>Flusso d'uso:</strong></p>
 <ol>
   <li>L'utente apre T3 (stessa modal di onboarding di T2 per i permessi)</li>
-  <li>AR.js/A-Frame (caricato in un iframe isolato per compatibilita' con Vue) processa il feed camera e tenta il match del marker NFT contro i descrittori pre-calcolati</li>
+  <li>AR.js/A-Frame (caricato in un iframe isolato per compatibilità con Vue) processa il feed camera e tenta il match del marker NFT contro i descrittori pre-calcolati</li>
   <li>Quando il marker viene riconosciuto con confidenza sufficiente, il frame invia <code>markerFound</code> via <code>postMessage</code> al parent Vue, che mostra un overlay di conferma e inizia automaticamente la presentazione vocale (<code>query_type: "nft_scan"</code>)</li>
   <li>Il sistema invia come filtro <code>space_id</code> (per targhe specifiche) o <code>campus_area</code> (per il marker Bovisa, che copre l'intero campus)</li>
-  <li>Dopo la presentazione iniziale, l'utente puo' approfondire con voce o testo</li>
+  <li>Dopo la presentazione iniziale, l'utente può approfondire con voce o testo</li>
 </ol>
 
 <p><strong>Marker NFT disponibili (3):</strong></p>
@@ -384,9 +384,9 @@
 </table>
 
 
-<p><strong>Aspetti critici per la valutazione euristica:</strong></p>
+<p><strong>Aspetti importanti:</strong></p>
 <ul>
-  <li>Affidabilita' del riconoscimento NFT (stabilita' del frame, distanza ottimale, angolo)</li>
+  <li>Affidabilità del riconoscimento NFT (stabilità del frame, distanza ottimale, angolo)</li>
   <li>Tempo di riconoscimento percepito e feedback durante l'attesa</li>
   <li>Gestione della perdita del marker (<code>markerLost</code>) durante la conversazione</li>
   <li>Chiarezza della distinzione tra "marker riconosciuto" e "presentazione avviata"</li>
@@ -397,7 +397,7 @@
 
 <h3>3.1 Stack tecnologico</h3>
 
-<p>Lo stack e' orientato all'esecuzione edge/serverless senza infrastruttura dedicata:</p>
+<p>Lo stack è orientato all'esecuzione edge/serverless senza infrastruttura dedicata:</p>
 
 <table>
   <tr><th>Layer</th><th>Tecnologia</th><th>Motivazione del vincolo</th></tr>
@@ -408,7 +408,7 @@
   <tr><td>ASR / TTS</td><td>Web Speech API (browser-native)</td><td>Course-mandated (no speech library esterne); zero costo API</td></tr>
   <tr><td>LLM proxy</td><td>Azure AI Foundry o Azure OpenAI</td><td>API key mai client-side; supporto dual-provider via <code>LLM_PROVIDER</code></td></tr>
   <tr><td>Auth</td><td>Magic link + Cloudflare KV</td><td>Accesso controllato per beta test; nessuna password da gestire</td></tr>
-  <tr><td>Deploy</td><td>Cloudflare Pages (auto-deploy da main)</td><td>HTTPS obbligatorio per camera/mic; CDN globale; SHA commit come versione</td></tr>
+  <tr><td>Deploy</td><td>Cloudflare Pages</td><td>HTTPS obbligatorio per camera/mic; CDN globale; SHA commit come versione</td></tr>
 </table>
 
 <h3>3.2 Architettura a layer</h3>
@@ -438,17 +438,17 @@ Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code
 <ol>
   <li><strong>ASR:</strong> <code>useSpeech.ts</code> avvia <code>SpeechRecognition</code> al press del pulsante; la trascrizione arriva come evento <code>result</code> in tempo reale</li>
   <li><strong>Slot filling:</strong> <code>parseVoiceSlots(transcript)</code> estrae spazio e periodo dalla frase (periodo espresso come range decennale) e aggiorna il <code>ReferentTracker</code>; spatial ed episode sono persistenti per l'intera sessione, temporal scade dopo 2 min</li>
-  <li><strong>POST /api/chat:</strong> il client invia <code>{ user_query, query_type, referent, history }</code>; <code>referent</code> e' lo snapshot corrente del tracker</li>
+  <li><strong>POST /api/chat:</strong> il client invia <code>{ user_query, query_type, referent, history }</code>; <code>referent</code> è lo snapshot corrente del tracker</li>
   <li><strong>Retrieval (D1Adapter):</strong> il backend esegue FTS5 BM25 su <code>episodes_fts</code>, poi applica filtri JS (space_id, campus_area, year_from, year_to); assegna score = bm25 + filtersMatchBonus dove filtersMatchBonus = 0.15 se space_id o campus_area sono attivi, 0 altrimenti (i filtri anno non influenzano il bonus)</li>
   <li><strong>Grounding check:</strong> <code>topK.filter(r =&gt; r.score &gt;= 0.20)</code>; se vuoto, prima ritenta con query vuota e stessi filtri, poi senza filtri; se ancora vuoto il LLM riceve istruzione di reindirizzo gentile (<code>isRedirect</code>) senza inventare fatti</li>
   <li><strong>LLM generation:</strong> il proxy costruisce il system prompt con istruzioni citation-grounded (max 2 frasi, cita con <code>[cm_id]</code>), inietta i narrative degli episodi come contesto e chiama Azure AI; risposta attesa in formato JSON</li>
-  <li><strong>Response:</strong> <code>{ answer, citations[], tts_text, suggestions[], took_ms }</code>; <code>tts_text</code> e' <code>answer</code> ripulito da markdown e citation brackets; <code>suggestions</code> sono 2-3 domande contestuali generate dal LLM</li>
+  <li><strong>Response:</strong> <code>{ answer, citations[], tts_text, suggestions[], took_ms }</code>; <code>tts_text</code> è <code>answer</code> ripulito da markdown e citation brackets; <code>suggestions</code> sono 2-3 domande contestuali generate dal LLM</li>
   <li><strong>TTS:</strong> <code>useSpeech.ts</code> legge <code>tts_text</code> via <code>window.speechSynthesis</code>; i citation chip vengono renderizzati in parallelo con link Wayback cliccabili</li>
 </ol>
 
 <h3>3.4 Modulo AR e bridge iframe (T3)</h3>
 
-<p>AR.js/A-Frame non e' compatibile con il ciclo reattivo Vue (manipola il DOM globale, richiede canvas e video fullscreen). La soluzione adottata isola AR.js in un iframe:</p>
+<p>AR.js/A-Frame non funziona bene con ciclo reattivo Vue (manipola il DOM globale, richiede canvas e video fullscreen). La soluzione adottata isola AR.js in un iframe:</p>
 
 <div class="arch-box">
   <strong>Flusso iframe &harr; Vue (T3):</strong><br>
@@ -470,7 +470,7 @@ Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code
 
 <h3>3.6 Corpus e retrieval</h3>
 
-<p>Il corpus e' composto da 14 episodi reali curati a mano, caricati su CF D1 tramite migration SQL (<code>0002_seed.sql</code>). In sviluppo locale senza binding D1, <code>getAdapter()</code> cade automaticamente su <code>MockJsonAdapter</code> che legge <code>campus_memory.mock.json</code>.</p>
+<p>Il corpus è composto da 14 episodi reali curati a mano, caricati su Cloudflare D1.</p>
 
 <div class="cols-2">
   <div class="arch-box">
@@ -486,7 +486,7 @@ Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code
     </div>
 </div>
 
-<p>Il retrieval in produzione usa esclusivamente FTS5 BM25: con 14 episodi il retrieval denso (embeddings) non aggiunge valore significativo. Lo schema D1 include la virtual table <code>episodes_fts</code> sincronizzata automaticamente con 3 trigger INSERT/UPDATE/DELETE.</p>
+<p>Il retrieval in produzione usa FTS5 BM25: con 14 episodi il retrieval denso (embeddings) non aggiunge valore significativo. Lo schema D1 include la virtual table <code>episodes_fts</code> sincronizzata automaticamente con 3 trigger INSERT/UPDATE/DELETE.</p>
 
 <h3>3.7 Sicurezza e deployment</h3>
 
@@ -494,34 +494,34 @@ Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code
   <strong>API key mai client-side:</strong> tutte le chiamate al LLM passano da CF Pages Functions. Le chiavi vivono esclusivamente nelle CF Pages Environment Variables (dashboard Cloudflare). Il bundle frontend non contiene credenziali.
 </div>
 
-<p>Il deploy e' automatico ad ogni push su <code>main</code>: CF Pages esegue <code>nuxt generate</code>, distribuisce il bundle statico su CDN globale e aggiorna le Functions. La versione di build (7 char SHA commit) e' esposta dall'endpoint <code>/healthz</code> nel campo <code>version</code> per diagnostica; non e' attualmente visualizzata nell'interfaccia utente.</p>
+<p>Il deploy è automatico ad ogni push su <code>main</code>: CF Pages esegue <code>nuxt generate</code>, distribuisce il bundle statico su CDN globale e aggiorna le Functions. La versione di build (7 char SHA commit) è esposta dall'endpoint <code>/healthz</code> nel campo <code>version</code> per diagnostica; non è attualmente visualizzata nell'interfaccia utente.</p>
 
-<p>L'accesso e' protetto da magic link valido 24 ore (riutilizzabile entro la scadenza) con sessione 7 giorni persistita in Cloudflare KV. Questo permette di distribuire link personalizzati ai beta tester senza account o password.</p>
+<p>L'accesso è protetto da magic link valido 24 ore (riutilizzabile entro la scadenza) con sessione 7 giorni persistita in Cloudflare KV. Questo permette di distribuire link personalizzati ai beta tester senza account o password.</p>
 
 <!-- ============================================================ -->
 <h2>4. Accesso e istruzioni per la valutazione</h2>
 
-<p>Il prototipo e' raggiungibile all'indirizzo:</p>
+<p>Il prototipo è raggiungibile all'indirizzo:</p>
 
 <div class="callout">
   <p><strong>URL:</strong> <a href="https://campus-echoes.filibertocanino.it">campus-echoes.filibertocanino.it</a></p>
-  <p>L'accesso e' richiesto tramite magic link. Inserire la propria email nella pagina di atterraggio per ricevere il link nella posta (valido 24 ore, riutilizzabile entro la scadenza). Se si usa una casella <strong>@mail.polimi.it</strong> la mail puo' arrivare lentamente e finire nello spam per via dei filtri Outlook; si consiglia una casella Gmail o equivalente.</p>
+  <p>L'accesso è richiesto tramite magic link. Inserire la propria email nella pagina di atterraggio per ricevere il link nella posta (valido 24 ore, riutilizzabile entro la scadenza). Se si usa una casella <strong>@mail.polimi.it</strong> la mail può arrivare lentamente e finire nello spam per via dei filtri Outlook; si consiglia una casella Gmail o equivalente.</p>
 </div>
 
 <h3>4.1 Video dimostrativo</h3>
 
-<p>Un video di walkthrough completo dei tre task e' disponibile al link seguente:</p>
+<p>Un video di walkthrough completo dei tre task è disponibile al link seguente:</p>
 
 <div class="callout">
   <p><strong>Demo:</strong> <a href="https://campus-echoes.filibertocanino.it/demo.mp4">campus-echoes.filibertocanino.it/demo.mp4</a></p>
 </div>
-
+<br>
 <h3>4.2 Come usare il prototipo</h3>
 
 <ol>
   <li><strong>Richiedere l'accesso</strong> - inserire la propria email alla landing page e attendere il link nella posta.</li>
-  <li><strong>Aprire l'app sul telefono</strong> - aprire il link nel browser del telefono (Android o iOS). Se microfono o camera non funzionano su Safari, provare con Chrome. Non e' richiesta alcuna installazione.</li>
-  <li><strong>Aprire i PDF su PC o tablet</strong> - per usare T2 e T3 e' necessario avere le locandine QR e le targhe AR sullo schermo di un secondo dispositivo (PC o tablet) da inquadrare con il telefono:
+  <li><strong>Aprire l'app sul telefono</strong> - aprire il link nel browser del telefono (Android o iOS). Se microfono o camera non funzionano su Safari, provare con Chrome. Non è richiesta alcuna installazione.</li>
+  <li><strong>Aprire i PDF su PC o tablet</strong> - per usare T2 e T3 è necessario avere le locandine QR e le targhe AR sullo schermo di un secondo dispositivo (PC o tablet) da inquadrare con il telefono:
     <ul>
       <li>Locandine QR per T2: <a href="https://campus-echoes.filibertocanino.it/locandine.pdf">campus-echoes.filibertocanino.it/locandine.pdf</a></li>
       <li>Targhe AR per T3: <a href="https://campus-echoes.filibertocanino.it/targhe.pdf">campus-echoes.filibertocanino.it/targhe.pdf</a></li>
@@ -534,13 +534,13 @@ Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code
       <li><strong>T3</strong> - Point Artifact NFT: aprire T3, puntare la camera su una targa AR. Il sistema riconosce il luogo e avvia la presentazione vocale; proseguire con domande sullo spazio.</li>
     </ul>
   </li>
-  <li><strong>Questionario (facoltativo)</strong> - il link al questionario di valutazione e' incluso nella stessa mail con il link di accesso. Puo' essere compilato dopo aver provato tutti e tre i task; richiede circa 5 minuti.</li>
+  <li><strong>Questionario (facoltativo)</strong> - il link al questionario per i tester è incluso nella stessa mail con il link di accesso. Può essere compilato dopo aver provato tutti e tre i task; richiede circa 5 minuti.</li>
 </ol>
-
+<br>
 <div class="warn">
-  <strong>Nota hardware:</strong> T2 e T3 richiedono un dispositivo con camera e microfono funzionanti. Il riconoscimento QR (T2) funziona in condizioni di illuminazione normale a una distanza di 10-40 cm dallo schermo. Il riconoscimento NFT (T3) richiede che la targa sia ben illuminata, frontale e a una distanza di 15-30 cm; la stabilita' della mano migliora il riconoscimento.
+  <strong>Nota hardware:</strong> T2 e T3 richiedono un dispositivo con camera e microfono funzionanti. Il riconoscimento QR (T2) funziona in condizioni di illuminazione normale a una distanza di 10-40 cm dallo schermo. Il riconoscimento NFT (T3) richiede che la targa sia ben illuminata, frontale e a una distanza di 15-30 cm; la stabilità della mano migliora il riconoscimento.
 </div>
-
+<br>
 <p class="doc-footer">
   Campus Echoes · Politecnico di Milano · MITA a.y. 2025–26 · Filiberto Canino · Matr. 308027
 </p>
