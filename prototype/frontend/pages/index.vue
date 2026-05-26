@@ -179,6 +179,10 @@ async function requestAccess() {
               </button>
             </div>
             <p v-if="formState === 'error'" class="form-error" role="alert">{{ errorMsg }}</p>
+            <div class="polimi-warn" role="note">
+              <span class="polimi-warn-icon" aria-hidden="true">⚠</span>
+              <span>Se usi <strong>@mail.polimi.it</strong> la mail arriva lentamente e finisce quasi certamente nello spam (limite Outlook). Usa una casella Gmail o simile per riceverla subito.</span>
+            </div>
           </form>
 
           <div v-else class="sent-state">
@@ -543,6 +547,24 @@ async function requestAccess() {
   font-size: 0.875rem;
   color: #b33a2e;
   margin: 0;
+}
+.polimi-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.6rem 0.875rem;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #78350f;
+}
+.polimi-warn-icon {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  margin-top: 1px;
+  color: #d97706;
 }
 
 /* Sent state */
