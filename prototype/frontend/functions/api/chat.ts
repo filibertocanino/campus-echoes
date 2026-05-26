@@ -232,7 +232,7 @@ Rispondi seguendo le regole del system prompt.`
         { status: 503 }
       )
     }
-    console.error('[chat] llm error', { status: e.status, code: e.code })
+    console.error('[chat] llm error', { status: e.status, code: e.code, message: e.message })
     return Response.json(
       { error: 'llm_failed', llm_status: e.status ?? null, hint: e.message ?? 'Errore LLM' },
       { status: 502 }
