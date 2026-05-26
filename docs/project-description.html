@@ -489,7 +489,7 @@ Il pattern Adapter (<code>_shared/adapter.ts</code>) espone un'interfaccia <code
 
 <p>Il retrieval in produzione usa FTS5 BM25: con 14 episodi il retrieval denso (embeddings) non aggiunge valore significativo. Lo schema D1 include la virtual table <code>episodes_fts</code> sincronizzata automaticamente con 3 trigger INSERT/UPDATE/DELETE.</p>
 
-<p>L'architettura e' predisposta per l'estensione a retrieval denso: il pattern Adapter isola il retrieval in <code>D1Adapter</code>, sostituibile con un adapter vettoriale (Vectorize, pgvector) senza modifiche al layer LLM. Su un corpus di centinaia di episodi gli embeddings offrirebbero recall semantico superiore al BM25 lessicale.</p>
+<p>L'architettura è predisposta per l'estensione a retrieval denso: il pattern Adapter isola il retrieval in <code>D1Adapter</code>, sostituibile con un adapter vettoriale (Vectorize, pgvector) senza modifiche al layer LLM. Su un corpus di centinaia di episodi gli embeddings offrirebbero recall semantico superiore al BM25 lessicale.</p>
 
 <h3>3.7 Sicurezza e deployment</h3>
 
