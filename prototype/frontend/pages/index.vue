@@ -89,39 +89,63 @@ async function requestAccess() {
           <em>resa interrogabile.</em>
         </h1>
         <p class="hero-lead">
-          14 episodi reali dagli archivi di politamtam.polimi.it: concerti, proteste, inaugurazioni. Ogni risposta ha una fonte verificabile. Nessuna invenzione.
+          14 episodi reali dagli archivi di politamtam.polimi.it: concerti, inaugurazioni, conferenze. Tre modi per interrogarli - voce, scan QR e riconoscimento visivo. Ogni risposta cita la fonte originale.
         </p>
       </section>
 
-      <!-- Quote highlight -->
+      <!-- Pull quote -->
       <div class="pull-quote" aria-hidden="true">
         <span class="pull-quote-mark">"</span>
-        <blockquote>cosa è successo qui negli anni delle proteste?</blockquote>
+        <blockquote>cosa è successo nell'Aula De Donato negli anni 2010?</blockquote>
       </div>
 
-      <!-- Section: Tre modi -->
+      <!-- Come provarlo -->
       <section class="section">
-        <h2 class="section-title">Tre modi di usarlo</h2>
-        <ol class="modes-list">
-          <li class="mode-item">
-            <div class="mode-tag">T1</div>
-            <div class="mode-body">
-              <strong>Esplora da lontano</strong>
-              <p>Parla o scrivi. Il sistema recupera gli episodi pertinenti e li racconta a voce.</p>
+        <h2 class="section-title">Come provarlo</h2>
+        <ol class="steps-list">
+          <li class="step-item">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div class="step-body">
+              <strong>Richiedi l'accesso</strong>
+              <p>Inserisci la tua email qui sotto. Ricevi subito un link valido 24 ore.</p>
             </div>
           </li>
-          <li class="mode-item">
-            <div class="mode-tag">T2</div>
-            <div class="mode-body">
-              <strong>Punta uno spazio</strong>
-              <p>Scansiona il QR code vicino a un evento, poi fai domande vocali.</p>
+          <li class="step-item">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div class="step-body">
+              <strong>Apri l'app sul telefono</strong>
+              <p>Usa Android Chrome per avere microfono e camera. L'app funziona direttamente nel browser, nessuna installazione.</p>
             </div>
           </li>
-          <li class="mode-item">
-            <div class="mode-tag">T3</div>
-            <div class="mode-body">
-              <strong>Punta un artefatto</strong>
-              <p>Inquadra una targa: Aula De Donato, Campus Leonardo o Campus Bovisa.</p>
+          <li class="step-item">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div class="step-body">
+              <strong>Apri i PDF su PC o tablet</strong>
+              <p>Tieni le locandine e le targhe sullo schermo del computer mentre usi l'app dal telefono. Potrai inquadrarle con la camera per avviare T2 e T3.</p>
+              <div class="pdf-btns">
+                <a :href="LOCANDINE_URL" target="_blank" rel="noopener" class="pdf-btn">
+                  <span class="pdf-btn-label">Locandine QR</span>
+                  <span class="pdf-btn-sub">per T2 - scan QR code</span>
+                </a>
+                <a :href="TARGHE_URL" target="_blank" rel="noopener" class="pdf-btn">
+                  <span class="pdf-btn-label">Targhe AR</span>
+                  <span class="pdf-btn-sub">per T3 - riconoscimento visivo</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num" aria-hidden="true">4</div>
+            <div class="step-body">
+              <strong>Prova tutti e tre i task</strong>
+              <p><strong>T1</strong> - conversa con voce o testo senza camera. <strong>T2</strong> - scansiona il QR di una locandina e fai domande vocali. <strong>T3</strong> - inquadra una targa: il sistema riconosce il luogo e racconta la sua storia.</p>
+            </div>
+          </li>
+          <li class="step-item step-optional">
+            <div class="step-num" aria-hidden="true">5</div>
+            <div class="step-body">
+              <strong>Rispondi al questionario <span class="optional-badge">facoltativo</span></strong>
+              <p>Il link al questionario arriva nella stessa mail con il link di accesso. Puoi rispondere dopo aver completato i tre task - richiede circa 5 minuti.</p>
             </div>
           </li>
         </ol>
@@ -129,14 +153,10 @@ async function requestAccess() {
 
       <!-- CTA -->
       <section class="cta-section" id="accesso" aria-labelledby="cta-heading">
-        <div class="pdf-links pdf-links-top">
-          <a :href="LOCANDINE_URL" target="_blank" rel="noopener" class="guide-link">Locandine QR (T2) →</a>
-          <a :href="TARGHE_URL"    target="_blank" rel="noopener" class="guide-link">Targhe AR (T3) →</a>
-        </div>
         <div class="cta-card">
-          <h2 class="cta-title" id="cta-heading">Accedi al prototipo</h2>
+          <h2 class="cta-title" id="cta-heading">Richiedi il link di accesso</h2>
           <p class="cta-desc">
-            Inserisci la tua email per ricevere un link di accesso. Valido 24 ore.
+            Inserisci la tua email. Riceverai il link nella posta, valido per le prossime 24 ore.
           </p>
 
           <form v-if="formState !== 'sent'" class="cta-form" @submit.prevent="requestAccess" novalidate>
@@ -167,10 +187,10 @@ async function requestAccess() {
             </svg>
             <div>
               <p class="sent-title">Controlla la tua posta.</p>
-              <p class="sent-desc">Abbiamo inviato un link di accesso. È valido per le prossime 24 ore.</p>
+              <p class="sent-desc">Abbiamo inviato il link di accesso. E' valido per le prossime 24 ore. Nella stessa mail trovi anche il link al questionario - puoi compilarlo dopo aver provato i task.</p>
             </div>
             <!-- dev mode: mostra link direttamente -->
-            <a v-if="devLink" :href="devLink" class="dev-link">[dev] Apri link →</a>
+            <a v-if="devLink" :href="devLink" class="dev-link">[dev] Apri link -&gt;</a>
           </div>
         </div>
       </section>
@@ -285,7 +305,6 @@ async function requestAccess() {
   max-width: 58ch;
   text-wrap: pretty;
 }
-.hero-lead strong { color: var(--color-text, #1a1a2e); font-weight: 600; }
 
 /* ─── Pull quote ────────────────────────────────────────────── */
 .pull-quote {
@@ -315,7 +334,7 @@ async function requestAccess() {
 }
 
 /* ─── Sections ──────────────────────────────────────────────── */
-.section { display: flex; flex-direction: column; gap: 0.875rem; }
+.section { display: flex; flex-direction: column; gap: 1.25rem; }
 .section-title {
   font-size: 1.125rem;
   font-weight: 600;
@@ -323,88 +342,129 @@ async function requestAccess() {
   margin: 0;
   color: var(--color-text, #1a1a2e);
 }
-.section p {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--color-text-muted, #5a5a7a);
-  text-wrap: pretty;
-}
-.section p strong { color: var(--color-text, #1a1a2e); font-weight: 600; }
-.section p em { font-style: italic; }
-.section-note {
-  font-size: 0.875rem !important;
-  color: var(--color-text-faint, #8888aa) !important;
-  font-style: italic;
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--color-divider, #e8e5dc);
-}
 
-/* ─── Modes list ────────────────────────────────────────────── */
-.modes-list {
+/* ─── Steps ─────────────────────────────────────────────────── */
+.steps-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0;
+  border: 1px solid var(--color-border, #d8d4c8);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface, #fff);
 }
-.mode-item {
+.step-item {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: var(--color-surface, #fff);
-  border: 1px solid var(--color-border, #d8d4c8);
-  border-radius: 10px;
+  padding: 1.25rem 1.375rem;
+  border-bottom: 1px solid var(--color-divider, #e8e5dc);
 }
-.mode-tag {
+.step-item:last-child { border-bottom: none; }
+.step-optional {
+  background: color-mix(in srgb, var(--color-bg, #f6f4ee) 60%, transparent);
+}
+.step-num {
   flex-shrink: 0;
-  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px; height: 32px;
-  font-family: ui-monospace, monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: ui-monospace, monospace;
   color: var(--color-accent, #3a3a8c);
   background: color-mix(in srgb, var(--color-accent, #3a3a8c) 10%, transparent);
-  border-radius: 6px;
+  margin-top: 1px;
 }
-.mode-body { flex: 1; min-width: 0; }
-.mode-body strong {
-  display: block;
+.step-optional .step-num {
+  color: var(--color-text-faint, #8888aa);
+  background: color-mix(in srgb, var(--color-text-faint, #8888aa) 10%, transparent);
+}
+.step-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.step-body strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-text, #1a1a2e);
-  margin-bottom: 0.25rem;
 }
-.mode-body p {
+.step-body p {
   margin: 0;
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--color-text-muted, #5a5a7a);
 }
-
-.pdf-links-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 1.25rem;
+.step-body p strong {
+  display: inline;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--color-text, #1a1a2e);
 }
-.guide-link {
-  font-size: 0.9rem;
-  font-weight: 500;
+.optional-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: var(--color-surface-2, #ededf5);
+  color: var(--color-text-faint, #8888aa);
+  border: 1px solid var(--color-divider, #e8e5dc);
+}
+
+/* ─── PDF buttons ───────────────────────────────────────────── */
+.pdf-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.pdf-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-bg, #f6f4ee);
+  border: 1px solid var(--color-border, #d8d4c8);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--color-text, #1a1a2e);
+  transition: background 150ms ease, border-color 150ms ease;
+  min-height: 44px;
+}
+.pdf-btn:hover {
+  background: color-mix(in srgb, var(--color-accent, #3a3a8c) 6%, var(--color-bg, #f6f4ee));
+  border-color: var(--color-accent, #3a3a8c);
+}
+.pdf-btn-label {
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--color-accent, #3a3a8c);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
+}
+.pdf-btn-label::after { content: ' \2192'; }
+.pdf-btn-sub {
+  font-size: 0.75rem;
+  color: var(--color-text-faint, #8888aa);
+  font-family: ui-monospace, monospace;
 }
 
 /* ─── CTA ───────────────────────────────────────────────────── */
-.cta-section { display: flex; justify-content: center; }
+.cta-section { display: flex; flex-direction: column; }
 .cta-card {
   width: 100%;
   padding: 2rem 1.75rem;
@@ -429,14 +489,13 @@ async function requestAccess() {
 .cta-form { display: flex; flex-direction: column; gap: 0.75rem; }
 .input-row {
   display: flex;
+  flex-direction: column;
   gap: 0.5rem;
-  flex-wrap: wrap;
 }
 .email-input {
-  flex: 1;
-  min-width: 200px;
-  padding: 0.6875rem 0.875rem;
-  font-size: 0.9375rem;
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  font-size: 1rem;
   font-family: inherit;
   color: var(--color-text, #1a1a2e);
   background: var(--color-bg, #f6f4ee);
@@ -455,8 +514,8 @@ async function requestAccess() {
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  padding: 0.6875rem 1.375rem;
-  font-size: 0.9rem;
+  padding: 0.75rem 1.375rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   font-family: inherit;
   color: #fff;
@@ -466,6 +525,7 @@ async function requestAccess() {
   cursor: pointer;
   transition: background 150ms ease, opacity 150ms ease;
   white-space: nowrap;
+  min-height: 44px;
 }
 .submit-btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--color-accent, #3a3a8c) 85%, #000);
@@ -494,7 +554,7 @@ async function requestAccess() {
 }
 .sent-state svg { flex-shrink: 0; margin-top: 2px; color: #2a7a4a; }
 .sent-title { font-size: 1rem; font-weight: 600; margin: 0 0 0.25rem; }
-.sent-desc { font-size: 0.875rem; color: var(--color-text-muted, #5a5a7a); margin: 0; }
+.sent-desc { font-size: 0.875rem; color: var(--color-text-muted, #5a5a7a); margin: 0; line-height: 1.55; }
 .dev-link {
   display: inline-block;
   margin-top: 0.75rem;
@@ -517,6 +577,10 @@ async function requestAccess() {
 
 @media (min-width: 640px) {
   .content { padding: 4rem 2rem 5rem; }
-  .input-row { flex-wrap: nowrap; }
+  .input-row { flex-direction: row; }
+  .email-input { flex: 1; font-size: 0.9375rem; padding: 0.6875rem 0.875rem; }
+  .submit-btn { padding: 0.6875rem 1.375rem; font-size: 0.9rem; }
+  .pdf-btns { flex-direction: row; }
+  .pdf-btn { flex: 1; }
 }
 </style>

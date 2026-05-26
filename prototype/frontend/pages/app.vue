@@ -157,11 +157,6 @@ const tasks: TaskCard[] = [
       </div>
     </section>
 
-    <div class="home-footer-row">
-      <a href="https://campus-echoes.filibertocanino.it/beta-guide.pdf" target="_blank" rel="noopener" class="guide-link-small">
-        Materiale per beta tester (PDF) →
-      </a>
-    </div>
   </div>
 </template>
 
@@ -427,17 +422,6 @@ const tasks: TaskCard[] = [
   color: var(--color-text);
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.78em;
-}
-
-.home-footer-row {
-  display: flex;
-  justify-content: center;
-  padding: 0.5rem 0 1rem;
-}
-.guide-link-small {
-  font-size: 0.8125rem;
-  color: var(--color-text-faint);
-  text-decoration: underline dotted;
 }
 
 /* ---- Breakpoints ------------------------------------------ */
