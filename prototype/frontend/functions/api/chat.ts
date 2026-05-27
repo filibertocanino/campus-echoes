@@ -151,9 +151,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return Response.json({ error: 'llm_config_missing', hint: `Provider: ${provider}` }, { status: 503 })
   }
 
-  const constructedBaseUrl = baseUrl.replace(/\/$/, '') + '/'
-  console.log('[chat] llm init', { provider, model, baseUrl: constructedBaseUrl })
-  const aiClient = new OpenAI({ baseURL: constructedBaseUrl, apiKey })
+  const aiClient = new OpenAI({ baseURL: baseUrl.replace(/\/$/, '') + '/', apiKey })
 
   const contextBlock = topK.map((r, i) => {
     const e = r.episode
@@ -191,7 +189,6 @@ ${contextBlock || '(nessun episodio nel contesto)'}
 
 Rispondi seguendo le regole del system prompt.`
 
-  // Reasoning models (grok-4-20-reasoning) possono impiegare 60-120s.
   // CF Pages Functions ha un wall-clock timeout di 30s: usiamo Promise.race a 24s
   // perche' AbortController con openai v6 SDK non e' affidabile in CF Workers.
   const llmPromise = aiClient.chat.completions.create({
