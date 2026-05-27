@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useTheme } from '~/composables/useTheme'
+import { useLocale } from '~/composables/useLocale'
 
 const { theme, toggleTheme } = useTheme()
+const { locale, setLocale, t } = useLocale()
 
 const menuOpen = ref(false)
 function openMenu()  { menuOpen.value = true }
@@ -36,25 +38,32 @@ async function logout() {
         </NuxtLink>
 
         <!-- Nav inline su desktop -->
-        <nav class="nav-inline" aria-label="Navigazione principale">
-          <NuxtLink to="/app" class="nav-link" exact-active-class="is-active">Home</NuxtLink>
-          <NuxtLink to="/task1" class="nav-link" active-class="is-active">T1 · Voce</NuxtLink>
-          <NuxtLink to="/task2" class="nav-link" active-class="is-active">T2 · QR</NuxtLink>
-          <NuxtLink to="/task3" class="nav-link" active-class="is-active">T3 · Targa</NuxtLink>
+        <nav class="nav-inline" :aria-label="t('drawer_nav_label')">
+          <NuxtLink to="/app" class="nav-link" exact-active-class="is-active">{{ t('nav_home') }}</NuxtLink>
+          <NuxtLink to="/task1" class="nav-link" active-class="is-active">{{ t('nav_t1') }}</NuxtLink>
+          <NuxtLink to="/task2" class="nav-link" active-class="is-active">{{ t('nav_t2') }}</NuxtLink>
+          <NuxtLink to="/task3" class="nav-link" active-class="is-active">{{ t('nav_t3') }}</NuxtLink>
         </nav>
 
         <div class="header-actions">
           <ClientOnly>
             <button
               type="button"
+              class="icon-btn locale-btn"
+              :aria-label="locale === 'it' ? t('locale_toggle_to_en_label') : t('locale_toggle_to_it_label')"
+              @click="setLocale(locale === 'it' ? 'en' : 'it')">
+              <span class="icon-glyph" style="font-size:0.75rem;font-weight:700;letter-spacing:0.04em">{{ locale === 'it' ? t('locale_toggle_to_en') : t('locale_toggle_to_it') }}</span>
+            </button>
+            <button
+              type="button"
               class="icon-btn theme-btn"
-              :aria-label="theme === 'dark' ? 'Passa al tema chiaro' : 'Passa al tema scuro'"
-              :title="theme === 'dark' ? 'Tema chiaro' : 'Tema scuro'"
+              :aria-label="theme === 'dark' ? t('theme_to_light_label') : t('theme_to_dark_label')"
+              :title="theme === 'dark' ? t('theme_to_light_title') : t('theme_to_dark_title')"
               @click="toggleTheme">
               <span class="icon-glyph">{{ theme === 'dark' ? '☀️' : '🌙' }}</span>
             </button>
             <template #fallback>
-              <button type="button" class="icon-btn theme-btn" aria-label="Cambia tema">
+              <button type="button" class="icon-btn theme-btn" :aria-label="t('theme_toggle_label')">
                 <span class="icon-glyph">🌙</span>
               </button>
             </template>
@@ -65,7 +74,7 @@ async function logout() {
             class="icon-btn burger-btn"
             :aria-expanded="menuOpen"
             aria-controls="mobile-drawer"
-            aria-label="Apri menu di navigazione"
+            :aria-label="t('drawer_open_label')"
             @click="toggleMenu">
             <span class="icon-glyph">☰</span>
           </button>
@@ -90,42 +99,42 @@ async function logout() {
         class="drawer"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu di navigazione">
+        :aria-label="t('drawer_mobile_label')">
         <div class="drawer-head">
-          <span class="drawer-title">Navigazione</span>
+          <span class="drawer-title">{{ t('drawer_title') }}</span>
           <button
             type="button"
             class="icon-btn"
-            aria-label="Chiudi menu"
+            :aria-label="t('drawer_close_label')"
             @click="closeMenu">
             <span class="icon-glyph">✕</span>
           </button>
         </div>
-        <nav class="drawer-nav" aria-label="Menu mobile">
+        <nav class="drawer-nav" :aria-label="t('drawer_mobile_label')">
           <NuxtLink to="/app" class="drawer-link" @click="closeMenu">
             <span class="drawer-link-arrow" aria-hidden="true">←</span>
-            <span class="drawer-link-text">Home</span>
+            <span class="drawer-link-text">{{ t('nav_home') }}</span>
           </NuxtLink>
           <NuxtLink to="/task1" class="drawer-link" @click="closeMenu">
             <span class="drawer-link-tag">T1</span>
-            <span class="drawer-link-text">Esplora con voce</span>
+            <span class="drawer-link-text">{{ t('drawer_t1_text') }}</span>
           </NuxtLink>
           <NuxtLink to="/task2" class="drawer-link" @click="closeMenu">
             <span class="drawer-link-tag">T2</span>
-            <span class="drawer-link-text">Inquadra locandina evento</span>
+            <span class="drawer-link-text">{{ t('drawer_t2_text') }}</span>
           </NuxtLink>
           <NuxtLink to="/task3" class="drawer-link" @click="closeMenu">
             <span class="drawer-link-tag">T3</span>
-            <span class="drawer-link-text">Inquadra targa spazio</span>
+            <span class="drawer-link-text">{{ t('drawer_t3_text') }}</span>
           </NuxtLink>
           <button type="button" class="drawer-link drawer-link-logout" @click="logout">
             <span class="drawer-link-tag">↩</span>
-            <span class="drawer-link-text">Esci</span>
+            <span class="drawer-link-text">{{ t('drawer_logout') }}</span>
           </button>
         </nav>
         <div class="drawer-foot">
           <span>Politecnico di Milano</span>
-          <span>Prototipo di ricerca</span>
+          <span>{{ t('drawer_footer_2') }}</span>
         </div>
       </aside>
     </Transition>

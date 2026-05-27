@@ -4,15 +4,16 @@ interface Props {
 }
 const props = defineProps<Props>()
 const emit = defineEmits<{ done: [] }>()
+const { t } = useLocale()
 
 const step = ref(1)
 const checking = ref(true)
 
-const taskInfo = {
-  1: { icon: '💬', name: 'Conversazione', desc: 'Parla o scrivi per esplorare la memoria storica degli spazi del Politecnico di Milano.' },
-  2: { icon: '📱', name: 'Point & Ask', desc: 'Punta la fotocamera sulla locandina di un evento passato con il QR code, poi chiedi a voce.' },
-  3: { icon: '🔍', name: 'Point Artifact', desc: 'Punta la fotocamera sulla targa di uno spazio storico: il sistema lo riconosce e ne racconta la memoria.' },
-}
+const taskInfo = computed(() => ({
+  1: { icon: '💬', name: t('ob_task1_name'), desc: t('ob_task1_desc') },
+  2: { icon: '📱', name: t('ob_task2_name'), desc: t('ob_task2_desc') },
+  3: { icon: '🔍', name: t('ob_task3_name'), desc: t('ob_task3_desc') },
+}))
 
 const needsCamera = computed(() => props.task === 2 || props.task === 3)
 const totalSteps = computed(() => {
@@ -83,42 +84,34 @@ const requestGps = async () => {
         <!-- Step 1: Microfono -->
         <template v-if="step === 1">
           <div class="ob-icon">🎙</div>
-          <h2 class="ob-title">Abilita il microfono</h2>
+          <h2 class="ob-title">{{ t('ob_enable_mic_title') }}</h2>
           <p class="ob-desc">{{ taskInfo[task].desc }}</p>
-          <p class="ob-perm-hint">Servirà per ascoltare le tue domande vocali.</p>
-          <p class="ob-tip">Dopo aver parlato, fai una pausa breve: il sistema trascrive automaticamente. Puoi anche ripremere il pulsante rosso per fermare.</p>
+          <p class="ob-perm-hint">{{ t('ob_mic_perm_hint') }}</p>
+          <p class="ob-tip">{{ t('ob_mic_tip') }}</p>
           <button type="button" class="ob-btn ob-btn-primary" @click="requestMic">
-            Abilita microfono
+            {{ t('ob_enable_mic_btn') }}
           </button>
         </template>
 
         <!-- Step 2: Camera -->
         <template v-if="step === 2">
           <div class="ob-icon">{{ task === 2 ? '📷' : '🔍' }}</div>
-          <h2 class="ob-title">Abilita la fotocamera</h2>
-          <p class="ob-desc">
-            {{ task === 2
-              ? 'Punta la fotocamera su un QR code per identificare lo spazio e iniziare la conversazione.'
-              : 'Punta la fotocamera su una targa per riconoscere lo spazio e ascoltarne i ricordi.' }}
-          </p>
-          <p class="ob-perm-hint">Servirà per {{ task === 2 ? 'scansionare i QR code' : 'riconoscere le targhe' }}.</p>
+          <h2 class="ob-title">{{ t('ob_enable_camera_title') }}</h2>
+          <p class="ob-desc">{{ task === 2 ? t('ob_camera_desc_t2') : t('ob_camera_desc_t3') }}</p>
+          <p class="ob-perm-hint">{{ task === 2 ? t('ob_camera_perm_t2') : t('ob_camera_perm_t3') }}</p>
           <button type="button" class="ob-btn ob-btn-primary" @click="requestCamera">
-            Abilita fotocamera
+            {{ t('ob_enable_camera_btn') }}
           </button>
         </template>
 
         <!-- Step 3: GPS (task 2 e 3) -->
         <template v-if="step === 3 && (task === 2 || task === 3)">
           <div class="ob-icon">📍</div>
-          <h2 class="ob-title">Posizione (opzionale)</h2>
-          <p class="ob-desc">
-            {{ task === 2
-              ? 'Campus Echoes usa la tua posizione per mostrare prima gli spazi piu\' vicini quando non riesci a leggere un QR code.'
-              : 'Campus Echoes rileva automaticamente se sei in Leonardo o a Bovisa e seleziona la targa piu\' vicina - come se l\'avessi inquadrata.' }}
-          </p>
-          <p class="ob-perm-hint">Puoi negare: la fotocamera resta il metodo principale.</p>
-          <button type="button" class="ob-btn ob-btn-primary" @click="requestGps">Abilita posizione</button>
-          <button type="button" class="ob-btn ob-btn-secondary" @click="emit('done')">Salta</button>
+          <h2 class="ob-title">{{ t('ob_location_title') }}</h2>
+          <p class="ob-desc">{{ task === 2 ? t('ob_location_desc_t2') : t('ob_location_desc_t3') }}</p>
+          <p class="ob-perm-hint">{{ t('ob_location_perm_hint') }}</p>
+          <button type="button" class="ob-btn ob-btn-primary" @click="requestGps">{{ t('ob_enable_location_btn') }}</button>
+          <button type="button" class="ob-btn ob-btn-secondary" @click="emit('done')">{{ t('ob_skip_btn') }}</button>
         </template>
 
         <!-- Step dots -->

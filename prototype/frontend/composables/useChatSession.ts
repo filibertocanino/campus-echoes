@@ -1,4 +1,5 @@
 import type { Ref } from 'vue'
+import { useLocale } from '~/composables/useLocale'
 
 export interface ChatCitation {
   episode_id: string
@@ -25,6 +26,7 @@ export interface ChatApiResponse {
 }
 
 export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend?: () => void }) {
+  const { locale, t } = useLocale()
   const speech = useSpeech()
   const tracker = useReferentTracker()
   const episodeSpaces = useEpisodeSpaces()
@@ -57,7 +59,7 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
       if (spatial.space_id) tracker.setSpatial(spatial.space_id, spatial.human_label, spatial.campus_area ?? undefined)
       else if (spatial.campus_area) tracker.setCampus(spatial.campus_area)
       if (prevSpatial && prevSpatial.human_label !== spatial.human_label) {
-        messages.value.push({ role: 'system', content: `Cerchi ${spatial.human_label} - aggiorno il filtro spazio` })
+        messages.value.push({ role: 'system', content: t('filter_space_update', { label: spatial.human_label }) })
       }
     }
 
@@ -67,13 +69,13 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
     try {
       const res = await $fetch<ChatApiResponse>(`${apiBaseUrl.value}/chat`, {
         method: 'POST',
-        body: { user_query: query, referent: tracker.toChatReferent.value, history },
+        body: { user_query: query, referent: tracker.toChatReferent.value, history, lang: locale.value },
       })
 
       if (res.refuse) {
         messages.value.push({
           role: 'assistant',
-          content: `Nessun episodio trovato per questa domanda${res.reason ? ': ' + res.reason : ''}. Prova a riformulare.`,
+          content: t('no_episode_found', { reason: res.reason ? ': ' + res.reason : '' }),
         })
         scrollToBottom()
         return
@@ -81,7 +83,7 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
 
       if (res.used_no_filter_fallback && tracker.fresh.value.temporal) {
         tracker.clear('temporal')
-        messages.value.push({ role: 'system', content: 'Nessun episodio con il filtro periodo - rimosso automaticamente' })
+        messages.value.push({ role: 'system', content: t('period_filter_removed') })
       }
 
       messages.value.push({ role: 'assistant', content: res.answer, citations: res.citations, suggestions: res.suggestions })
@@ -93,9 +95,9 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
       const hint = errObj?.data?.hint
       if (apiError === 'llm_failed') {
         const status = errObj?.data?.llm_status
-        errorMsg.value = `Richiesta rifiutata dal servizio AI${status ? ` (${status})` : ''}. ${hint ?? 'Riprova tra qualche secondo.'}`
+        errorMsg.value = t('ai_rejected', { status: status ? ` (${status})` : '', hint: hint ?? (locale.value === 'it' ? 'Riprova tra qualche secondo.' : 'Please try again in a moment.') })
       } else {
-        errorMsg.value = hint ?? apiError ?? errObj?.message ?? 'Errore di rete. Controlla la connessione e riprova.'
+        errorMsg.value = hint ?? apiError ?? errObj?.message ?? t('network_error')
       }
       messages.value.pop()
     } finally {
@@ -108,7 +110,7 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
     errorMsg.value = null
     speech.unlockAudio()
     if (!speech.supported.value.asr) {
-      errorMsg.value = 'Riconoscimento vocale non disponibile. Usa il campo testuale.'
+      errorMsg.value = t('asr_unavailable_short')
       return
     }
     speech.playTone(880)
@@ -118,7 +120,7 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
       await sendMessage(r.transcript)
     } catch (e: unknown) {
       if ((e as Error)?.message !== 'asr_stopped') {
-        errorMsg.value = `Problema con il microfono: ${(e as Error)?.message}`
+        errorMsg.value = t('mic_problem', { msg: (e as Error)?.message ?? '' })
       }
     }
   }

@@ -11,8 +11,8 @@ interface D1PreparedStatement {
 }
 
 type EpisodeRow = {
-  id: string; title: string; summary_short: string; summary_long: string
-  narrative: string; memory_type: string; year: number; month: number | null
+  id: string; title: string; title_en: string | null; summary_short: string; summary_long: string
+  narrative: string; narrative_en: string | null; memory_type: string; year: number; month: number | null
   decade: string; space_id: string; campus_area: string | null; human_label: string | null
   spatial_confidence: number; themes: string; tags: string
   wayback_url: string | null; image_url: string | null
@@ -24,9 +24,11 @@ function rowToEpisode(row: EpisodeRow): CampusMemoryEpisode {
   return {
     id: row.id,
     title: row.title,
+    title_en: row.title_en ?? undefined,
     summary_short: row.summary_short ?? '',
     summary_long: row.summary_long ?? '',
     narrative: row.narrative ?? '',
+    narrative_en: row.narrative_en ?? undefined,
     memory_type: row.memory_type as CampusMemoryEpisode['memory_type'],
     time: {
       year: row.year,

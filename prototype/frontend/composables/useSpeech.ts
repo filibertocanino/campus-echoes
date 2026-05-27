@@ -1,7 +1,8 @@
-// Web Speech API wrapper (ASR it-IT + TTS via speechSynthesis nativo).
+// Web Speech API wrapper (locale-aware ASR + TTS via speechSynthesis nativo).
 // Nessuna chiamata di rete per TTS - solo browser speechSynthesis.
 
 import { ref, readonly } from 'vue'
+import { useLocale } from '~/composables/useLocale'
 
 interface SpeechRecognitionResult {
   transcript: string
@@ -23,6 +24,7 @@ type AnySpeechRecognition = {
 }
 
 export function useSpeech() {
+  const { locale } = useLocale()
   const supported = ref({ asr: false, tts: false })
   const isListening = ref(false)
   const isSpeaking = ref(false)
@@ -39,7 +41,7 @@ export function useSpeech() {
     supported.value.tts = !!window.speechSynthesis
     if (SR) {
       recognition = new SR()
-      recognition.lang = 'it-IT'
+      recognition.lang = locale.value === 'it' ? 'it-IT' : 'en-US'
       recognition.continuous = false
       recognition.interimResults = false
       recognition.maxAlternatives = 1
@@ -48,6 +50,7 @@ export function useSpeech() {
 
   const startListening = () => new Promise<SpeechRecognitionResult>((resolve, reject) => {
     if (!recognition) { reject(new Error('asr_unsupported')); return }
+    recognition.lang = locale.value === 'it' ? 'it-IT' : 'en-US'
     cancelSpeech()
     // Sblocca speechSynthesis nella gesture del mic - necessario su iOS Safari
     unlockAudio()
@@ -99,7 +102,7 @@ export function useSpeech() {
     }
     window.speechSynthesis.cancel()
     const utter = new SpeechSynthesisUtterance(text)
-    utter.lang = 'it-IT'
+    utter.lang = locale.value === 'it' ? 'it-IT' : 'en-US'
     utter.rate = opts.rate ?? 1
     utter.pitch = opts.pitch ?? 1
     isSpeaking.value = true

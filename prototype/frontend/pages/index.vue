@@ -1,10 +1,11 @@
 <script setup lang="ts">
 definePageMeta({ layout: false })
+const { t } = useLocale()
 
 useHead({
   title: 'Campus Echoes · Politecnico di Milano',
   meta: [
-    { name: 'description', content: 'Un\'esperienza multimodale per esplorare la memoria storica degli spazi del Politecnico di Milano.' }
+    { name: 'description', content: 'A multimodal experience to explore the historical memory of Politecnico di Milano spaces.' }
   ]
 })
 
@@ -38,7 +39,7 @@ async function requestAccess() {
   const baseUrl = config.public.apiBaseUrl
   if (!baseUrl) {
     formState.value = 'error'
-    errorMsg.value = 'Servizio non disponibile. Riprova tra qualche secondo.'
+    errorMsg.value = t('error_service_unavailable')
     return
   }
 
@@ -58,10 +59,10 @@ async function requestAccess() {
     const e = err as { data?: { error?: string } }
     const code = e.data?.error
     errorMsg.value = code === 'invalid_email'
-      ? 'Inserisci un indirizzo email valido.'
+      ? t('error_invalid_email')
       : code === 'mail_failed'
-      ? 'Invio non riuscito. Riprova tra qualche secondo.'
-      : 'Qualcosa è andato storto. Riprova.'
+      ? t('error_mail_failed')
+      : t('error_generic')
   }
 }
 </script>
@@ -74,7 +75,7 @@ async function requestAccess() {
         <span class="topbar-dot" aria-hidden="true"></span>
         Campus Echoes
       </span>
-      <button type="button" class="topbar-btn" @click="goToApp">Accedi</button>
+      <button type="button" class="topbar-btn" @click="goToApp">{{ t('sign_in') }}</button>
     </header>
 
     <main class="content">
@@ -82,54 +83,52 @@ async function requestAccess() {
       <!-- Hero -->
       <section class="hero">
         <div class="eyebrow">
-          <span>Politecnico di Milano · a.y. 2025-26</span>
+          <span>{{ t('eyebrow') }}</span>
         </div>
         <h1 class="hero-title">
-          La memoria del campus,<br>
-          <em>resa interrogabile.</em>
+          {{ t('hero_title_1') }}<br>
+          <em>{{ t('hero_title_2') }}</em>
         </h1>
-        <p class="hero-lead">
-          14 episodi reali dagli archivi di politamtam.polimi.it: concerti, inaugurazioni, conferenze. Tre modi per interrogarli: voce, scan QR e riconoscimento visivo. Ogni risposta cita la fonte originale.
-        </p>
+        <p class="hero-lead">{{ t('hero_lead') }}</p>
       </section>
 
       <!-- Pull quote -->
       <div class="pull-quote" aria-hidden="true">
         <span class="pull-quote-mark">"</span>
-        <blockquote>cosa è successo nell'Aula De Donato nel 2010?</blockquote>
+        <blockquote>{{ t('pull_quote') }}</blockquote>
       </div>
 
       <!-- Come provarlo -->
       <section class="section">
-        <h2 class="section-title">Come provarlo</h2>
+        <h2 class="section-title">{{ t('how_title') }}</h2>
         <ol class="steps-list">
           <li class="step-item">
             <div class="step-num" aria-hidden="true">1</div>
             <div class="step-body">
-              <strong>Richiedi l'accesso</strong>
-              <p>Inserisci la tua email qui sotto. Ricevi subito un link valido 24 ore.</p>
+              <strong>{{ t('step1_title') }}</strong>
+              <p>{{ t('step1_desc') }}</p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num" aria-hidden="true">2</div>
             <div class="step-body">
-              <strong>Apri l'app sul telefono</strong>
-              <p>Apri il link nel browser del tuo telefono, nessuna installazione. Se microfono o camera non funzionano su Safari, prova con Chrome.</p>
+              <strong>{{ t('step2_title') }}</strong>
+              <p>{{ t('step2_desc') }}</p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num" aria-hidden="true">3</div>
             <div class="step-body">
-              <strong>Apri i PDF su PC o tablet</strong>
-              <p>Tieni le locandine e le targhe sullo schermo del computer mentre usi l'app dal telefono. Potrai inquadrarle con la camera per avviare T2 e T3.</p>
+              <strong>{{ t('step3_title') }}</strong>
+              <p>{{ t('step3_desc') }}</p>
               <div class="pdf-btns">
                 <a :href="LOCANDINE_URL" target="_blank" rel="noopener" class="pdf-btn">
-                  <span class="pdf-btn-label">Locandine QR</span>
-                  <span class="pdf-btn-sub">per T2 - scan QR code</span>
+                  <span class="pdf-btn-label">{{ t('qr_posters_label') }}</span>
+                  <span class="pdf-btn-sub">{{ t('qr_posters_sub') }}</span>
                 </a>
                 <a :href="TARGHE_URL" target="_blank" rel="noopener" class="pdf-btn">
-                  <span class="pdf-btn-label">Targhe AR</span>
-                  <span class="pdf-btn-sub">per T3 - riconoscimento visivo</span>
+                  <span class="pdf-btn-label">{{ t('ar_plaques_label') }}</span>
+                  <span class="pdf-btn-sub">{{ t('ar_plaques_sub') }}</span>
                 </a>
               </div>
             </div>
@@ -137,17 +136,15 @@ async function requestAccess() {
           <li class="step-item">
             <div class="step-num" aria-hidden="true">4</div>
             <div class="step-body">
-              <strong>Prova tutti e tre i task</strong>
-              <p><strong>T1</strong> - conversa con voce o testo senza camera.<br>
-              <strong>T2</strong> - scansiona il QR di una locandina e fai domande vocali.<br>
-              <strong>T3</strong> - inquadra una targa: il sistema riconosce il luogo e racconta la sua storia.</p>
+              <strong>{{ t('step4_title') }}</strong>
+              <p>{{ t('step4_t1') }}<br>{{ t('step4_t2') }}<br>{{ t('step4_t3') }}</p>
             </div>
           </li>
           <li class="step-item step-optional">
             <div class="step-num" aria-hidden="true">5</div>
             <div class="step-body">
-              <strong>Rispondi al questionario <span class="optional-badge">facoltativo</span></strong>
-              <p>Il link al questionario arriva nella stessa mail con il link di accesso. Puoi rispondere dopo aver completato i tre task - richiede circa 5 minuti.</p>
+              <strong>{{ t('step5_title') }} <span class="optional-badge">{{ t('optional_badge') }}</span></strong>
+              <p>{{ t('step5_desc') }}</p>
             </div>
           </li>
         </ol>
@@ -156,10 +153,8 @@ async function requestAccess() {
       <!-- CTA -->
       <section class="cta-section" id="accesso" aria-labelledby="cta-heading">
         <div class="cta-card">
-          <h2 class="cta-title" id="cta-heading">Richiedi il link di accesso</h2>
-          <p class="cta-desc">
-            Inserisci la tua email. Riceverai il link nella posta, valido per le prossime 24 ore.
-          </p>
+          <h2 class="cta-title" id="cta-heading">{{ t('cta_title') }}</h2>
+          <p class="cta-desc">{{ t('cta_desc') }}</p>
 
           <form v-if="formState !== 'sent'" class="cta-form" @submit.prevent="requestAccess" novalidate>
             <div class="input-row">
@@ -168,22 +163,22 @@ async function requestAccess() {
                 v-model="email"
                 type="email"
                 name="email"
-                placeholder="nome@esempio.it"
+                :placeholder="t('email_placeholder')"
                 autocomplete="email"
                 required
                 :disabled="formState === 'loading'"
                 class="email-input"
-                aria-label="Indirizzo email"
+                :aria-label="t('email_label')"
               />
               <button type="submit" class="submit-btn" :disabled="formState === 'loading'">
                 <span v-if="formState === 'loading'" class="btn-spinner" aria-hidden="true"></span>
-                <span v-else>Richiedi accesso</span>
+                <span v-else>{{ t('request_access_btn') }}</span>
               </button>
             </div>
             <p v-if="formState === 'error'" class="form-error" role="alert">{{ errorMsg }}</p>
             <div class="polimi-warn" role="note">
               <span class="polimi-warn-icon" aria-hidden="true">⚠</span>
-              <span>Se usi <strong>@mail.polimi.it</strong> la mail arriva lentamente e finisce quasi certamente nello spam (limite Outlook). Usa una casella Gmail o simile per riceverla subito.</span>
+              <span v-html="t('polimi_warn')"></span>
             </div>
           </form>
 
@@ -192,11 +187,11 @@ async function requestAccess() {
               <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <div>
-              <p class="sent-title">Controlla la tua posta.</p>
-              <p class="sent-desc">Abbiamo inviato il link di accesso. E' valido per le prossime 24 ore. Nella stessa mail trovi anche il link al questionario - puoi compilarlo dopo aver provato i task.</p>
+              <p class="sent-title">{{ t('sent_title') }}</p>
+              <p class="sent-desc">{{ t('sent_desc') }}</p>
             </div>
-            <!-- dev mode: mostra link direttamente -->
-            <a v-if="devLink" :href="devLink" class="dev-link">[dev] Apri link -&gt;</a>
+            <!-- dev mode -->
+            <a v-if="devLink" :href="devLink" class="dev-link">[dev] Open link -&gt;</a>
           </div>
         </div>
       </section>
@@ -204,7 +199,7 @@ async function requestAccess() {
     </main>
 
     <footer class="landing-footer">
-      <p>Campus Echoes · Politecnico di Milano · a.y. 2025-26 · Filiberto Canino</p>
+      <p>{{ t('footer') }}</p>
     </footer>
   </div>
 </template>
