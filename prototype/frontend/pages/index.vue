@@ -177,7 +177,7 @@ async function requestAccess() {
               <p>{{ t('step4_t1') }}<br>{{ t('step4_t2') }}<br>{{ t('step4_t3') }}</p>
             </div>
           </li>
-          <li class="step-item step-optional">
+          <li v-if="locale === 'it'" class="step-item step-optional">
             <div class="step-num" aria-hidden="true">5</div>
             <div class="step-body">
               <strong>{{ t('step5_title') }} <span class="optional-badge">{{ t('optional_badge') }}</span></strong>

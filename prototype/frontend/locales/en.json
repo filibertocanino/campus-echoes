@@ -34,7 +34,7 @@
   "error_mail_failed": "Sending failed. Please try again in a moment.",
   "error_generic": "Something went wrong. Please try again.",
   "sent_title": "Check your inbox.",
-  "sent_desc": "We've sent your access link. It's valid for the next 24 hours. The same email includes the survey link - you can fill it in after trying the tasks.",
+  "sent_desc": "We've sent your access link. It's valid for the next 24 hours.",
   "footer": "Campus Echoes · Politecnico di Milano · a.y. 2025-26 · Filiberto Canino",
   "app_eyebrow": "Oral Archive · Politecnico di Milano",
   "app_title_pre": "Explore campus ",
