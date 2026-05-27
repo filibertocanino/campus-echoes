@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: false })
-const { t } = useLocale()
+const { locale, setLocale, t } = useLocale()
 
 useHead({
   title: 'Campus Echoes · Politecnico di Milano',
@@ -18,6 +18,34 @@ const email = ref('')
 const formState = ref<'idle' | 'loading' | 'sent' | 'error'>('idle')
 const devLink = ref<string | null>(null)
 const errorMsg = ref('')
+
+const showLangDialog = ref(false)
+const detectedLang = ref<'en' | 'it'>('en')
+
+const dialogTitle = computed(() =>
+  detectedLang.value === 'it' ? "Il tuo browser e' in italiano" : 'Your browser is in English'
+)
+const dialogBody = computed(() =>
+  detectedLang.value === 'it' ? "Vuoi continuare in italiano o preferisci l'inglese?" : 'Do you want to continue in English or switch to Italian?'
+)
+const dialogPrimaryBtn = computed(() =>
+  detectedLang.value === 'it' ? 'Continua in italiano' : 'Continue in English'
+)
+const dialogSecondaryBtn = computed(() =>
+  detectedLang.value === 'it' ? 'Switch to English' : "Passa all'italiano"
+)
+
+onMounted(() => {
+  if (!localStorage.getItem('mita_locale')) {
+    detectedLang.value = navigator.language.startsWith('it') ? 'it' : 'en'
+    showLangDialog.value = true
+  }
+})
+
+function chooseLang(lang: 'en' | 'it') {
+  setLocale(lang)
+  showLangDialog.value = false
+}
 
 async function goToApp() {
   try {
@@ -46,7 +74,7 @@ async function requestAccess() {
   try {
     const data = await $fetch<{ ok: boolean; dev_link?: string; error?: string }>(
       `${baseUrl}/auth/request`,
-      { method: 'POST', body: { email: email.value } }
+      { method: 'POST', body: { email: email.value, lang: locale.value } }
     )
     if (data.ok) {
       formState.value = 'sent'
@@ -75,7 +103,16 @@ async function requestAccess() {
         <span class="topbar-dot" aria-hidden="true"></span>
         Campus Echoes
       </span>
-      <button type="button" class="topbar-btn" @click="goToApp">{{ t('sign_in') }}</button>
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="topbar-lang"
+          :aria-label="locale === 'it' ? t('locale_toggle_to_en_label') : t('locale_toggle_to_it_label')"
+          @click="setLocale(locale === 'it' ? 'en' : 'it')">
+          {{ locale === 'it' ? t('locale_toggle_to_en') : t('locale_toggle_to_it') }}
+        </button>
+        <button type="button" class="topbar-btn" @click="goToApp">{{ t('sign_in') }}</button>
+      </div>
     </header>
 
     <main class="content">
@@ -202,6 +239,25 @@ async function requestAccess() {
       <p>{{ t('footer') }}</p>
     </footer>
   </div>
+
+  <Teleport to="body">
+    <div
+      v-if="showLangDialog"
+      class="lang-overlay"
+      role="dialog"
+      aria-modal="true"
+      :lang="detectedLang"
+      @click.self="chooseLang(detectedLang)">
+      <div class="lang-dialog">
+        <p class="lang-dialog-title">{{ dialogTitle }}</p>
+        <p class="lang-dialog-body">{{ dialogBody }}</p>
+        <div class="lang-dialog-btns">
+          <button class="lang-dialog-primary" @click="chooseLang(detectedLang)">{{ dialogPrimaryBtn }}</button>
+          <button class="lang-dialog-secondary" @click="chooseLang(detectedLang === 'it' ? 'en' : 'it')">{{ dialogSecondaryBtn }}</button>
+        </div>
+      </div>
+    </div>
+  </Teleport>
 </template>
 
 <style scoped>
@@ -245,6 +301,29 @@ async function requestAccess() {
   width: 7px; height: 7px;
   border-radius: 50%;
   background: var(--color-accent, #3a3a8c);
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.topbar-lang {
+  padding: 0.3rem 0.5rem;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-muted, #5a5a7a);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border, #d8d4c8);
+  cursor: pointer;
+  font-family: ui-monospace, monospace;
+}
+.topbar-lang:hover {
+  background: color-mix(in srgb, var(--color-accent, #3a3a8c) 8%, transparent);
+  border-color: var(--color-accent, #3a3a8c);
+  color: var(--color-accent, #3a3a8c);
 }
 .topbar-btn {
   padding: 0.4rem 0.85rem;
@@ -601,5 +680,79 @@ async function requestAccess() {
   .submit-btn { padding: 0.6875rem 1.375rem; font-size: 0.9rem; }
   .pdf-btns { flex-direction: row; }
   .pdf-btn { flex: 1; }
+}
+
+/* Language detection dialog */
+.lang-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(26, 26, 46, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+@media (min-width: 480px) {
+  .lang-overlay { align-items: center; }
+}
+.lang-dialog {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #d8d4c8);
+  border-radius: 16px;
+  padding: 1.75rem;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(26, 26, 46, 0.18);
+}
+.lang-dialog-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text, #1a1a2e);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+.lang-dialog-body {
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #5a5a7a);
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+}
+.lang-dialog-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.lang-dialog-primary {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: var(--color-accent, #3a3a8c);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+}
+.lang-dialog-primary:hover { opacity: 0.88; }
+.lang-dialog-secondary {
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-muted, #5a5a7a);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border, #d8d4c8);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+}
+.lang-dialog-secondary:hover {
+  background: color-mix(in srgb, var(--color-accent, #3a3a8c) 5%, transparent);
+  border-color: var(--color-accent, #3a3a8c);
+  color: var(--color-accent, #3a3a8c);
 }
 </style>

@@ -8,7 +8,7 @@ const PDF = {
 }
 
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
-  const { email } = await request.json() as { email?: string }
+  const { email, lang } = await request.json() as { email?: string; lang?: string }
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: 'invalid_email' }, { status: 400 })
   }
@@ -35,6 +35,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       body: JSON.stringify({
         to: email,
         magic_link,
+        lang: lang === 'it' ? 'it' : 'en',
         expires_in_hours: 24,
         guide_url:     PDF.guide,
         locandine_url: PDF.locandine,
