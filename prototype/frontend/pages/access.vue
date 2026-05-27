@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: false })
-const { t } = useLocale()
+const { setLocale, t } = useLocale()
 
 useHead({ title: 'Access - Campus Echoes' })
 
@@ -11,6 +11,9 @@ const status = ref<'pending' | 'ok' | 'error'>('pending')
 const errorMsg = ref('')
 
 onMounted(async () => {
+  const lang = route.query.lang as string
+  if (lang === 'it' || lang === 'en') setLocale(lang)
+
   const token = route.query.token as string
   if (!token) {
     status.value = 'error'

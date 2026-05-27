@@ -15,7 +15,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
   const token = crypto.randomUUID()
   const appUrl = env.APP_URL ?? 'http://localhost:8788'
-  const magic_link = `${appUrl}/access?token=${token}`
+  const langParam = lang === 'it' ? 'it' : 'en'
+  const magic_link = `${appUrl}/access?token=${token}&lang=${langParam}`
 
   await env.MITA_KV.put(`token:${token}`, JSON.stringify({ email }), { expirationTtl: 86400 })
 
