@@ -2,6 +2,7 @@
 definePageMeta({ middleware: 'auth' })
 
 import type { ChatApiResponse } from '~/composables/useChatSession'
+const { t } = useLocale()
 
 const config = useRuntimeConfig()
 const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:8787')
@@ -48,14 +49,14 @@ onUnmounted(() => { speech.cancelSpeech() })
     <!-- Label task compatta -->
     <div class="task-label">
       <span class="task-tag">T1</span>
-      <span class="task-name">Esplora con voce</span>
+      <span class="task-name">{{ t('task1_label') }}</span>
     </div>
 
     <!-- Area chat: si espande, fa scroll interno -->
     <div ref="chatEl" class="chat" aria-live="polite">
       <p v-if="messages.length === 0 && !sending" class="hint">
-        Premi il microfono e chiedi qualcosa, ad esempio:<br>
-        <em>"Raccontami del Trifoglio."</em>
+        {{ t('hint_press_mic') }}<br>
+        <em>{{ t('hint_example_query') }}</em>
       </p>
       <div v-if="sending && messages.length === 0" class="thinking-row">
         <span class="thinking-dot" /><span class="thinking-dot" /><span class="thinking-dot" />
@@ -90,22 +91,22 @@ onUnmounted(() => { speech.cancelSpeech() })
     <!-- Pannello inferiore: status + input -->
     <div class="bottom-stack">
       <div v-if="speech.isSpeaking.value" class="audio-bar">
-        <span class="audio-status" aria-hidden="true">🔊 In riproduzione…</span>
+        <span class="audio-status" aria-hidden="true">{{ t('audio_playing') }}</span>
         <button
           type="button"
           class="btn btn-stop"
-          aria-label="Interrompi audio della risposta"
+          :aria-label="t('stop_audio_label')"
           @click="speech.cancelSpeech"
         >
-          ⏹ Interrompi
+          {{ t('stop_audio_btn') }}
         </button>
       </div>
 
       <div v-if="tracker.fresh.value.spatial || tracker.fresh.value.temporal" class="referent-chips">
-        <button v-if="tracker.fresh.value.spatial" type="button" class="chip" @click="tracker.clear('spatial')" :aria-label="`Rimuovi filtro spazio ${spatialLabel}`">
+        <button v-if="tracker.fresh.value.spatial" type="button" class="chip" @click="tracker.clear('spatial')" :aria-label="t('remove_space_filter', { label: spatialLabel ?? '' })">
           📍 {{ spatialLabel }} <span class="chip-x">✕</span>
         </button>
-        <button v-if="tracker.fresh.value.temporal" type="button" class="chip" @click="tracker.clear('temporal')" :aria-label="`Rimuovi filtro periodo`">
+        <button v-if="tracker.fresh.value.temporal" type="button" class="chip" @click="tracker.clear('temporal')" :aria-label="t('remove_period_filter')">
           🕐 {{ tracker.fresh.value.temporal.year_from }}-{{ tracker.fresh.value.temporal.year_to }} <span class="chip-x">✕</span>
         </button>
       </div>
@@ -117,17 +118,17 @@ onUnmounted(() => { speech.cancelSpeech() })
           v-model="draft"
           type="text"
           class="text-input"
-          placeholder="Scrivi un messaggio..."
+          :placeholder="t('message_placeholder')"
           :disabled="sending"
         >
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">
-          {{ sending ? '…' : 'Invia' }}
+          {{ sending ? '…' : t('send_btn') }}
         </button>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
           :disabled="sending"
-          aria-label="Tieni premuto per parlare"
+          :aria-label="t('hold_to_speak_label')"
           @pointerdown.prevent="startHold"
           @pointerup="endHold"
           @pointercancel="endHold"
@@ -137,14 +138,10 @@ onUnmounted(() => { speech.cancelSpeech() })
           <span v-else>🎙</span>
         </button>
       </form>
-      <p v-if="speech.isListening.value" class="mic-hint">Premi ancora per fermare</p>
+      <p v-if="speech.isListening.value" class="mic-hint">{{ t('press_again_to_stop') }}</p>
 
-      <p v-if="!speech.supported.value.asr" class="footer-note">
-        Riconoscimento vocale non disponibile su questo browser. Usa il campo di testo.
-      </p>
-      <p v-if="!speech.supported.value.tts" class="footer-note footer-note-warn">
-        L'audio non è disponibile su questo browser. Le risposte saranno solo testuali.
-      </p>
+      <p v-if="!speech.supported.value.asr" class="footer-note">{{ t('asr_unavailable') }}</p>
+      <p v-if="!speech.supported.value.tts" class="footer-note footer-note-warn">{{ t('tts_unavailable') }}</p>
     </div>
   </div>
 </template>

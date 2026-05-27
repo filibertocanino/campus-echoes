@@ -12,6 +12,7 @@ type NftSpace = typeof NFT_SPACES[number]
 
 const config = useRuntimeConfig()
 const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:8787')
+const { t } = useLocale()
 
 const { speech, tracker, episodeSpaces, messages, sending, errorMsg, draft, chatEl, scrollToBottom, sendMessage, startHold, endHold, onTextSubmit } = useChatSession(apiBaseUrl)
 
@@ -128,7 +129,7 @@ const sendNftIntro = async (space: NftSpace, method: SelectMethod = 'camera') =>
       },
     })
     if (res.refuse) {
-      messages.value.push({ role: 'assistant', content: `Nessun episodio trovato${res.reason ? ': ' + res.reason : ''}. Prova a riformulare.` })
+      messages.value.push({ role: 'assistant', content: t('no_episode_found', { reason: res.reason ? ': ' + res.reason : '' }) })
     } else {
       messages.value.push({ role: 'assistant', content: res.answer, citations: res.citations, suggestions: res.suggestions })
       scrollToBottom()
@@ -136,7 +137,7 @@ const sendNftIntro = async (space: NftSpace, method: SelectMethod = 'camera') =>
     }
   } catch (err: unknown) {
     const e = err as { data?: { error?: string; hint?: string }; message?: string }
-    errorMsg.value = e?.data?.hint ?? e?.data?.error ?? e?.message ?? 'Errore di rete. Controlla la connessione e riprova.'
+    errorMsg.value = e?.data?.hint ?? e?.data?.error ?? e?.message ?? t('network_error')
   } finally { sending.value = false }
 }
 
@@ -204,7 +205,7 @@ onUnmounted(() => {
     />
 
     <div class="top-status">
-      <template v-if="!arLoaded"><span class="status-idle">Avvio AR…</span></template>
+      <template v-if="!arLoaded"><span class="status-idle">{{ t('ar_starting') }}</span></template>
       <template v-else-if="activeMarkerId">
         <span class="status-dot">●</span>
         <span class="status-label">{{ NFT_SPACES.find(s => s.nft_id === activeMarkerId)?.label }}</span>
@@ -212,17 +213,17 @@ onUnmounted(() => {
           {{ Math.round(confidenceMap[activeMarkerId] * 100) }}%
         </span>
       </template>
-      <template v-else><span class="status-idle">Punta la camera su una targa…</span></template>
-      <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
+      <template v-else><span class="status-idle">{{ t('aim_at_plaque') }}</span></template>
+      <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" :aria-label="t('choose_space_list_label')" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
     </div>
 
     <div class="bottom-panel">
       <!-- Referent chips compatti -->
       <div v-if="tracker.fresh.value.spatial || tracker.fresh.value.temporal" class="referent-chips">
-        <button v-if="tracker.fresh.value.spatial" type="button" class="chip" @click="clearSpace" :aria-label="`Rimuovi spazio ${tracker.fresh.value.spatial.human_label}`">
+        <button v-if="tracker.fresh.value.spatial" type="button" class="chip" @click="clearSpace" :aria-label="t('remove_space_label', { label: tracker.fresh.value.spatial.human_label })">
           📍 {{ tracker.fresh.value.spatial.human_label }} <span class="chip-x">✕</span>
         </button>
-        <button v-if="tracker.fresh.value.temporal" type="button" class="chip" @click="tracker.clear('temporal')" aria-label="Rimuovi filtro periodo">
+        <button v-if="tracker.fresh.value.temporal" type="button" class="chip" @click="tracker.clear('temporal')" :aria-label="t('remove_period_filter')">
           🕐 {{ tracker.fresh.value.temporal.year_from }}-{{ tracker.fresh.value.temporal.year_to }} <span class="chip-x">✕</span>
         </button>
       </div>
@@ -230,22 +231,22 @@ onUnmounted(() => {
       <!-- Prompt "non riesco a individuare": appare dopo 5s senza NFT rilevato -->
       <div v-if="showNotDetectedPrompt && !tracker.fresh.value.spatial" class="not-detected-prompt">
         <button type="button" class="not-detected-btn" :disabled="gettingGpsForList" @click="openFallbackList">
-          {{ gettingGpsForList ? 'Cerco spazi vicino a te...' : 'Non riesco ad individuare la targa, clicca per selezionare dalla lista' }}
+          {{ gettingGpsForList ? t('searching_nearby') : t('plaque_not_detected') }}
         </button>
       </div>
 
       <!-- Lista manuale (ordinata per prossimita' GPS se disponibile) -->
       <div v-if="showFallback && !tracker.fresh.value.spatial" class="fallback-section">
-        <p class="fallback-title">Scegli un campus:</p>
+        <p class="fallback-title">{{ t('choose_campus') }}</p>
         <div class="fallback-list">
           <button type="button" class="fallback-btn fallback-campus-btn" @click="() => { speech.unlockAudio(); selectCampus('Leonardo') }">
-            🏛 Tutto Campus Leonardo
+            {{ t('all_leonardo') }}
           </button>
           <button type="button" class="fallback-btn fallback-campus-btn" @click="() => { speech.unlockAudio(); selectCampus('Bovisa') }">
-            🏛 Tutto Campus Bovisa
+            {{ t('all_bovisa') }}
           </button>
         </div>
-        <p class="fallback-places-title">{{ userPosition ? 'Posizioni vicino a te:' : 'Scegli una posizione:' }}</p>
+        <p class="fallback-places-title">{{ userPosition ? t('nearby_positions') : t('choose_position') }}</p>
         <div class="fallback-list">
           <button v-for="s in orderedSpaces" :key="s.space_id" type="button" class="fallback-btn" @click="() => { speech.unlockAudio(); selectFromFallback(s) }">{{ s.human_label }}</button>
         </div>
@@ -274,27 +275,27 @@ onUnmounted(() => {
         <div v-if="sending" class="thinking-row">
           <span class="thinking-dot" /><span class="thinking-dot" /><span class="thinking-dot" />
         </div>
-        <p v-if="messages.length === 0 && !sending && !showFallback && !showNotDetectedPrompt && tracker.fresh.value.spatial" class="chat-hint">Punta la camera su una targa per iniziare…</p>
+        <p v-if="messages.length === 0 && !sending && !showFallback && !showNotDetectedPrompt && tracker.fresh.value.spatial" class="chat-hint">{{ t('ar_chat_hint') }}</p>
       </div>
 
       <div v-if="speech.isSpeaking.value" class="audio-bar">
-        <span class="audio-status" aria-hidden="true">🔊 In riproduzione…</span>
-        <button type="button" class="btn btn-stop" aria-label="Interrompi audio della risposta" @click="speech.cancelSpeech">
-          ⏹ Interrompi
+        <span class="audio-status" aria-hidden="true">{{ t('audio_playing') }}</span>
+        <button type="button" class="btn btn-stop" :aria-label="t('stop_audio_label')" @click="speech.cancelSpeech">
+          {{ t('stop_audio_btn') }}
         </button>
       </div>
 
       <div v-if="errorMsg" class="error">{{ errorMsg }}</div>
-      <p v-if="!speech.supported.value.tts" class="tts-warn">L'audio non e' disponibile su questo browser. Le risposte saranno solo testuali.</p>
+      <p v-if="!speech.supported.value.tts" class="tts-warn">{{ t('tts_unavailable') }}</p>
 
       <form v-if="tracker.fresh.value.spatial" class="input-bar" @submit="onTextSubmit">
-        <input v-model="draft" type="text" class="text-input" placeholder="Scrivi un messaggio..." :disabled="sending">
-        <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">{{ sending ? '…' : 'Invia' }}</button>
+        <input v-model="draft" type="text" class="text-input" :placeholder="t('message_placeholder')" :disabled="sending">
+        <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">{{ sending ? '…' : t('send_btn') }}</button>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
           :disabled="sending"
-          aria-label="Tieni premuto per parlare"
+          :aria-label="t('hold_to_speak_label')"
           @pointerdown.prevent="startHold"
           @pointerup="endHold"
           @pointercancel="endHold"
@@ -303,7 +304,7 @@ onUnmounted(() => {
           <span v-if="speech.isListening.value">●</span><span v-else>🎙</span>
         </button>
       </form>
-      <p v-if="speech.isListening.value && tracker.fresh.value.spatial" class="mic-hint">Premi ancora per fermare</p>
+      <p v-if="speech.isListening.value && tracker.fresh.value.spatial" class="mic-hint">{{ t('press_again_to_stop') }}</p>
     </div>
   </div>
 </template>

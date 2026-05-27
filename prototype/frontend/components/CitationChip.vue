@@ -8,6 +8,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const { t } = useLocale()
 
 const disabled = computed(() => !props.waybackUrl)
 
@@ -21,7 +22,7 @@ const onImgError = () => { imgVisible.value = false }
     :class="['chip', { disabled, 'chip-with-img': imageUrl && imgVisible }]"
     target="_blank"
     rel="noopener noreferrer"
-    :aria-label="`Apri fonte: ${title}`"
+    :aria-label="`${t('open_source_label')} ${title}`"
     role="link"
     :title="snippet ?? title"
   >

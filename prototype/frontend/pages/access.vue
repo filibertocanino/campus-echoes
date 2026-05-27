@@ -1,7 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: false })
+const { t } = useLocale()
 
-useHead({ title: 'Accesso - Campus Echoes' })
+useHead({ title: 'Access - Campus Echoes' })
 
 const route = useRoute()
 const config = useRuntimeConfig()
@@ -13,13 +14,13 @@ onMounted(async () => {
   const token = route.query.token as string
   if (!token) {
     status.value = 'error'
-    errorMsg.value = 'Il link non è valido. Torna alla home per richiedere un nuovo accesso.'
+    errorMsg.value = t('access_invalid')
     return
   }
   const baseUrl = config.public.apiBaseUrl
   if (!baseUrl) {
     status.value = 'error'
-    errorMsg.value = 'Servizio temporaneamente non disponibile.'
+    errorMsg.value = t('service_temporarily_unavailable')
     return
   }
   try {
@@ -35,7 +36,7 @@ onMounted(async () => {
     }
   } catch {
     status.value = 'error'
-    errorMsg.value = 'Il link è scaduto o non è più valido. Torna alla home per richiedere un nuovo link.'
+    errorMsg.value = t('access_expired')
   }
 })
 </script>
@@ -45,7 +46,7 @@ onMounted(async () => {
     <div class="access-card">
       <div v-if="status === 'pending'" class="state-pending">
         <div class="spinner" aria-hidden="true"></div>
-        <p>Verifica in corso…</p>
+        <p>{{ t('access_verifying') }}</p>
       </div>
 
       <div v-else-if="status === 'error'" class="state-error">
@@ -55,7 +56,7 @@ onMounted(async () => {
           <circle cx="12" cy="16" r="0.5" fill="currentColor" />
         </svg>
         <p>{{ errorMsg }}</p>
-        <NuxtLink to="/" class="back-link">← Torna alla home</NuxtLink>
+        <NuxtLink to="/" class="back-link">{{ t('back_home') }}</NuxtLink>
       </div>
     </div>
   </div>

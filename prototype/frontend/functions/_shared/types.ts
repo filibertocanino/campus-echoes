@@ -6,9 +6,11 @@ export type Theme =
 export interface CampusMemoryEpisode {
   id: string
   title: string
+  title_en?: string
   summary_short: string
   summary_long: string
   narrative: string
+  narrative_en?: string
   memory_type: 'social_memory' | 'episodic_memory' | 'institutional_memory' | 'architectural_memory'
   time: {
     year: number

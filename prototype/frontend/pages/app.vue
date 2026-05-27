@@ -1,10 +1,11 @@
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
+const { t } = useLocale()
 
 useHead({
   title: 'Campus Echoes',
   meta: [
-    { name: 'description', content: 'Esplora la memoria storica del Politecnico di Milano attraverso voce, scansione e riconoscimento di artefatti.' }
+    { name: 'description', content: 'Explore the historical memory of Politecnico di Milano through voice, scan and artefact recognition.' }
   ]
 })
 
@@ -17,32 +18,32 @@ interface TaskCard {
   illustration: 'voice' | 'scan' | 'artifact'
 }
 
-const tasks: TaskCard[] = [
+const tasks = computed<TaskCard[]>(() => [
   {
     to: '/task1',
     tag: 'T1',
-    title: 'Esplora con voce',
-    description: 'Conversa con voce o testo. 14 episodi reali, ogni risposta con fonte verificabile.',
-    meta: 'Conversazione · 14 episodi',
+    title: t('t1_title'),
+    description: t('t1_desc'),
+    meta: t('t1_meta'),
     illustration: 'voice'
   },
   {
     to: '/task2',
     tag: 'T2',
-    title: 'Inquadra locandina evento',
-    description: 'Scansiona il QR code sulla locandina di un evento passato, poi fai domande vocali sulla sua storia.',
-    meta: 'QR · locandine eventi',
+    title: t('t2_title'),
+    description: t('t2_desc'),
+    meta: t('t2_meta'),
     illustration: 'scan'
   },
   {
     to: '/task3',
     tag: 'T3',
-    title: 'Inquadra targa spazio',
-    description: 'Punta la camera sulla targa di uno spazio storico: il sistema riconosce il luogo e ne racconta la memoria.',
-    meta: 'NFT · targhe spazi',
+    title: t('t3_title'),
+    description: t('t3_desc'),
+    meta: t('t3_meta'),
     illustration: 'artifact'
   }
-]
+])
 </script>
 
 <template>
@@ -50,16 +51,13 @@ const tasks: TaskCard[] = [
     <!-- Eyebrow -->
     <div class="eyebrow">
       <span class="eyebrow-dot" aria-hidden="true"></span>
-      <span class="eyebrow-text">Archivio orale · Politecnico di Milano</span>
+      <span class="eyebrow-text">{{ t('app_eyebrow') }}</span>
     </div>
 
     <h1 class="home-title">
-      Esplora la <em>memoria</em> del campus.
+      {{ t('app_title_pre') }}<em>{{ t('app_title_em') }}</em>{{ t('app_title_post') }}
     </h1>
-    <p class="home-subtitle">
-      Tre modi per ascoltare le voci che abitano gli spazi storici del Politecnico
-      di Milano. Scegli da dove iniziare.
-    </p>
+    <p class="home-subtitle">{{ t('app_subtitle') }}</p>
 
     <!-- ============== Cards ============== -->
     <ul class="task-grid" role="list">
@@ -133,7 +131,7 @@ const tasks: TaskCard[] = [
           <div class="task-foot">
             <span class="task-meta">{{ task.meta }}</span>
             <span class="task-cta" aria-hidden="true">
-              Inizia
+              {{ t('start_btn') }}
               <svg viewBox="0 0 16 16" width="14" height="14" class="task-cta-arrow">
                 <path d="M3 8 H13 M9 4 L13 8 L9 12"
                       fill="none" stroke="currentColor" stroke-width="1.5"
@@ -146,14 +144,11 @@ const tasks: TaskCard[] = [
     </ul>
 
     <!-- ============== Note di campo ============== -->
-    <section class="field-note" aria-label="Nota di ricerca">
+    <section class="field-note" :aria-label="t('field_note_label')">
       <div class="field-note-rail" aria-hidden="true"></div>
       <div class="field-note-body">
-        <span class="field-note-label">Nota di ricerca</span>
-        <p>
-          Le risposte sono generate a partire da fonti d'archivio verificabili.
-          Ogni episodio citato riporta il link alla fonte originale - puoi verificare con un tap.
-        </p>
+        <span class="field-note-label">{{ t('field_note_label') }}</span>
+        <p>{{ t('field_note_text') }}</p>
       </div>
     </section>
 

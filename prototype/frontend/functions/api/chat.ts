@@ -9,6 +9,7 @@ type QueryType = 'welcome' | 'qr_scan' | 'nft_scan' | 'space_select' | 'user'
 interface ChatBody {
   user_query: string
   query_type?: QueryType
+  lang?: 'en' | 'it'
   referent?: {
     spatial?: { space_id?: string; campus_area?: string }
     temporal?: { year_from?: number; year_to?: number }
@@ -22,6 +23,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const body = await request.json() as ChatBody
   const userQuery = body.user_query?.trim() ?? ''
   const queryType: QueryType = body.query_type ?? 'user'
+  const lang: 'en' | 'it' = body.lang === 'it' ? 'it' : 'en'
 
   const filters: Filters = {
     space_id: body.referent?.spatial?.space_id,
@@ -32,28 +34,53 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
   // Welcome: risposta fissa + suggestions casuali da pool curati (no retrieval, no LLM).
   if (queryType === 'welcome') {
-    const LUOGHI = [
+    const LUOGHI_IT = [
       'Cosa è successo nell\'Aula De Donato?',
       'Cosa c\'è stato in Piazza Leonardo?',
       'Raccontami di qualcosa al Campus Bovisa',
       'Dimmi qualcosa del Trifoglio',
       'Cosa è successo al Campus Leonardo?',
     ]
-    const EVENTI = [
+    const LUOGHI_EN = [
+      'What happened in Aula De Donato?',
+      'What took place in Piazza Leonardo?',
+      'Tell me about something at Campus Bovisa',
+      'Tell me about the Trifoglio',
+      'What happened at Campus Leonardo?',
+    ]
+    const EVENTI_IT = [
       'Ci sono stati concerti?',
       'C\'è stato qualche evento sulla sostenibilità?',
       'Dimmi di qualche festival o rassegna',
       'C\'è stata qualche conferenza su tecnologia o scienza?',
       'C\'è stato qualche evento internazionale?',
     ]
-    const PERIODI = [
+    const EVENTI_EN = [
+      'Were there any concerts?',
+      'Was there any event about sustainability?',
+      'Tell me about a festival or exhibition',
+      'Was there any conference on technology or science?',
+      'Were there any international events?',
+    ]
+    const PERIODI_IT = [
       'Cosa è successo negli anni 2010?',
       'Dimmi di qualcosa del 2009',
       'Cosa c\'è stato dopo il 2020?',
       'Raccontami di qualcosa prima del 2015',
     ]
+    const PERIODI_EN = [
+      'What happened in the 2010s?',
+      'Tell me about something from 2009',
+      'What took place after 2020?',
+      'Tell me about something before 2015',
+    ]
     const pick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)]
-    const answer = 'Benvenuto! Quale spazio o evento del Politecnico di Milano vuoi esplorare oggi?'
+    const LUOGHI = lang === 'it' ? LUOGHI_IT : LUOGHI_EN
+    const EVENTI = lang === 'it' ? EVENTI_IT : EVENTI_EN
+    const PERIODI = lang === 'it' ? PERIODI_IT : PERIODI_EN
+    const answer = lang === 'it'
+      ? 'Benvenuto! Quale spazio o evento del Politecnico di Milano vuoi esplorare oggi?'
+      : 'Welcome! Which space or event at Politecnico di Milano would you like to explore today?'
     return Response.json({
       answer,
       citations: [],
@@ -70,16 +97,17 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       : filters.campus_area === 'Bovisa'
       ? 'Campus Bovisa'
       : 'Campus Leonardo'
-    const answer = `Benvenuto in ${spaceLabel}! Che eventi vuoi esplorare oggi?`
+    const answer = lang === 'it'
+      ? `Benvenuto in ${spaceLabel}! Che eventi vuoi esplorare oggi?`
+      : `Welcome to ${spaceLabel}! Which events would you like to explore today?`
+    const suggestions = lang === 'it'
+      ? ['Cosa è successo qui di recente?', 'Ci sono eventi in questo spazio prima del 2016?', 'Raccontami il tuo evento preferito']
+      : ['What happened here recently?', 'Are there events in this space before 2016?', 'Tell me your favourite event']
     return Response.json({
       answer,
       citations: [],
       tts_text: answer,
-      suggestions: [
-        'Cosa è successo qui di recente?',
-        'Ci sono eventi in questo spazio prima del 2016?',
-        'Raccontami il tuo evento preferito',
-      ],
+      suggestions,
       took_ms: Date.now() - start,
     })
   }
@@ -155,22 +183,40 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
   const contextBlock = topK.map((r, i) => {
     const e = r.episode
-    return `Episodio ${i + 1} (id=${e.id}, anno=${e.time.year}, spazio=${e.space_ref.human_label ?? e.space_ref.space_id}):\n${e.title}\n${e.narrative}`
+    const title = lang === 'en' ? (e.title_en ?? e.title) : e.title
+    const narrative = lang === 'en' ? (e.narrative_en ?? e.narrative) : e.narrative
+    const label = lang === 'en' ? 'Episode' : 'Episodio'
+    const yearLabel = lang === 'en' ? 'year' : 'anno'
+    const spaceLabel = lang === 'en' ? 'space' : 'spazio'
+    return `${label} ${i + 1} (id=${e.id}, ${yearLabel}=${e.time.year}, ${spaceLabel}=${e.space_ref.human_label ?? e.space_ref.space_id}):\n${title}\n${narrative}`
   }).join('\n\n')
 
-  const specialInstruction = queryType === 'welcome'
-    ? '\nISTRUZIONE - BENVENUTO: Una sola frase colloquiale e breve per aprire. La domanda e\' opzionale e va nella stessa frase, non separata.'
-    : queryType === 'qr_scan'
-    ? '\nISTRUZIONE - QR SCAN: Una sola frase: presenta il titolo e l\'anno dell\'evento (NON lo spazio fisico), includi [id]. Le suggestions devono aiutare a esplorare quell\'evento o trovare eventi correlati.'
-    : queryType === 'nft_scan'
-    ? '\nISTRUZIONE - NFT SCAN: Una sola frase di benvenuto spaziale: cita solo il nome dello spazio fisico riconosciuto, NON titoli di eventi o episodi specifici anche se presenti nel contesto. Invita a fare domande in modo naturale.'
-    : queryType === 'space_select'
-    ? '\nISTRUZIONE - SPAZIO SELEZIONATO: Una sola frase: presenta lo spazio con curiosita\'. Nessun elenco di opzioni.'
-    : isRedirect
-    ? '\nISTRUZIONE - FUORI TEMA: La domanda non riguarda il Politecnico di Milano. Rispondi con una frase gentile di reindirizzo e proponi un aspetto della memoria del Politecnico che puoi esplorare.'
-    : ''
+  const specialInstruction = lang === 'it'
+    ? (queryType === 'welcome'
+        ? '\nISTRUZIONE - BENVENUTO: Una sola frase colloquiale e breve per aprire. La domanda e\' opzionale e va nella stessa frase, non separata.'
+        : queryType === 'qr_scan'
+        ? '\nISTRUZIONE - QR SCAN: Una sola frase: presenta il titolo e l\'anno dell\'evento (NON lo spazio fisico), includi [id]. Le suggestions devono aiutare a esplorare quell\'evento o trovare eventi correlati.'
+        : queryType === 'nft_scan'
+        ? '\nISTRUZIONE - NFT SCAN: Una sola frase di benvenuto spaziale: cita solo il nome dello spazio fisico riconosciuto, NON titoli di eventi o episodi specifici anche se presenti nel contesto. Invita a fare domande in modo naturale.'
+        : queryType === 'space_select'
+        ? '\nISTRUZIONE - SPAZIO SELEZIONATO: Una sola frase: presenta lo spazio con curiosita\'. Nessun elenco di opzioni.'
+        : isRedirect
+        ? '\nISTRUZIONE - FUORI TEMA: La domanda non riguarda il Politecnico di Milano. Rispondi con una frase gentile di reindirizzo e proponi un aspetto della memoria del Politecnico che puoi esplorare.'
+        : '')
+    : (queryType === 'welcome'
+        ? '\nINSTRUCTION - WELCOME: One short colloquial sentence to open. The question is optional and goes in the same sentence, not on a separate line.'
+        : queryType === 'qr_scan'
+        ? '\nINSTRUCTION - QR SCAN: One sentence: introduce the event title and year (NOT the physical space), include [id]. Suggestions should help explore that event or find related events.'
+        : queryType === 'nft_scan'
+        ? '\nINSTRUCTION - NFT SCAN: One spatial welcome sentence: cite only the name of the recognised physical space, NOT specific event titles or episodes even if present in the context. Invite questions naturally.'
+        : queryType === 'space_select'
+        ? '\nINSTRUCTION - SPACE SELECTED: One sentence: introduce the space with curiosity. No list of options.'
+        : isRedirect
+        ? '\nINSTRUCTION - OFF-TOPIC: The question is not about Politecnico di Milano. Reply with one polite redirection sentence and suggest an aspect of Politecnico memory you can explore.'
+        : '')
 
-  const systemPrompt = `Sei Campus Echoes, l'assistente che racconta la memoria storica degli spazi del Politecnico di Milano. Rispondi sempre in italiano.
+  const systemPrompt = lang === 'it'
+    ? `Sei Campus Echoes, l'assistente che racconta la memoria storica degli spazi del Politecnico di Milano. Rispondi sempre in italiano.
 
 REGOLE OBBLIGATORIE:
 • MAX 2 FRASI per risposta. Eccezione: se l'utente chiede esplicitamente "dimmi di più", "raccontami tutto", "approfondisci" o "in dettaglio", usa la narrativa completa dell'episodio senza limite di frasi.
@@ -181,13 +227,31 @@ REGOLE OBBLIGATORIE:
 FORMATO RISPOSTA OBBLIGATORIO: rispondi SOLO con un oggetto JSON valido, nessun testo fuori dal JSON.
 {"answer":"<risposta con [id_episodio] inline>","suggestions":["<domanda 1>","<domanda 2>"]}
 Regole suggestions: 2-3 domande brevi in italiano (max 8 parole ciascuna). Le domande devono essere coerenti con l'episodio o il tema che hai appena menzionato nella risposta: non fare riferimento a episodi presenti nel contesto ma non citati. NON includere nomi di eventi, spazi o campus: usa solo pronomi e riferimenti impliciti (es. "Chi ha parlato?" non "Chi ha parlato alla conferenza X?"). Almeno una approfondisce il contenuto appena descritto; almeno una apre verso un altro periodo o tema dello stesso spazio.`
+    : `You are Campus Echoes, the assistant that narrates the historical memory of Politecnico di Milano spaces. Always respond in English.
 
-  const userMsg = `${userQuery ? `Domanda: "${userQuery}"` : '(avvia conversazione)'}
+MANDATORY RULES:
+• MAX 2 SENTENCES per response. Exception: if the user explicitly asks "tell me more", "expand on that", "go into detail" or similar, use the full episode narrative without a sentence limit.
+• Cite episodes with [full-cm-id] immediately after the statement. Do not invent facts not supported by the context.
+• If the question is off-topic (not about Politecnico di Milano), reply with 1 polite redirection sentence + a question about a topic you can explore.
+• For user queries: end with ONE short question inviting the user to continue (except full narratives). For welcome and scan: the question is optional and integrated in the response, not a separate line.${specialInstruction}
+
+MANDATORY RESPONSE FORMAT: respond ONLY with a valid JSON object, no text outside the JSON.
+{"answer":"<response with [episode_id] inline>","suggestions":["<question 1>","<question 2>"]}
+Suggestions rules: 2-3 short questions in English (max 8 words each). Questions must be consistent with the episode or theme just mentioned in the response: do not reference episodes present in the context but not cited. Do NOT include event, space or campus names: use only pronouns and implicit references (e.g. "Who spoke?" not "Who spoke at conference X?"). At least one deepens the content just described; at least one opens toward another period or theme of the same space.`
+
+  const userMsg = lang === 'it'
+    ? `${userQuery ? `Domanda: "${userQuery}"` : '(avvia conversazione)'}
 
 Contesto (${topK.length} episodi):
 ${contextBlock || '(nessun episodio nel contesto)'}
 
 Rispondi seguendo le regole del system prompt.`
+    : `${userQuery ? `Question: "${userQuery}"` : '(start conversation)'}
+
+Context (${topK.length} episodes):
+${contextBlock || '(no episodes in context)'}
+
+Respond following the system prompt rules.`
 
   // CF Pages Functions ha un wall-clock timeout di 30s: usiamo Promise.race a 24s
   // perche' AbortController con openai v6 SDK non e' affidabile in CF Workers.
@@ -202,9 +266,12 @@ Rispondi seguendo le regole del system prompt.`
     ...(provider === 'azure-openai' ? { presence_penalty: 0.6, frequency_penalty: 0.4, response_format: { type: 'json_object' } } : {}),
   })
 
+  const timeoutMsg = lang === 'it'
+    ? `Il modello ${model} non ha risposto entro 24s. Riprova.`
+    : `Model ${model} did not respond within 24s. Please retry.`
   const timeoutPromise = new Promise<never>((_, reject) =>
     setTimeout(
-      () => reject(Object.assign(new Error(`Il modello ${model} non ha risposto entro 24s. Riprova.`), { name: 'LlmTimeout' })),
+      () => reject(Object.assign(new Error(timeoutMsg), { name: 'LlmTimeout' })),
       24_000,
     )
   )
@@ -242,7 +309,7 @@ Rispondi seguendo le regole del system prompt.`
     .filter(r => answer.includes(r.episode.id))
     .map(r => ({
       episode_id: r.episode.id,
-      title: r.episode.title,
+      title: lang === 'en' ? (r.episode.title_en ?? r.episode.title) : r.episode.title,
       wayback_url: r.episode.source.wayback_url,
       image_url: r.episode.source.image_url ?? null,
       snippet: r.episode.summary_short,

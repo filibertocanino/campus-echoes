@@ -6,6 +6,7 @@ import type { ChatApiResponse } from '~/composables/useChatSession'
 
 const config = useRuntimeConfig()
 const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:8787')
+const { t } = useLocale()
 
 let qrTimeoutId: ReturnType<typeof setTimeout> | null = null
 
@@ -128,7 +129,7 @@ const sendSpaceIntro = async () => {
       body: { user_query: '', query_type: 'space_select', referent: tracker.toChatReferent.value, history: [] },
     })
     if (res.refuse) {
-      messages.value.push({ role: 'assistant', content: `Nessun episodio trovato${res.reason ? ': ' + res.reason : ''}. Prova a riformulare.` })
+      messages.value.push({ role: 'assistant', content: t('no_episode_found', { reason: res.reason ? ': ' + res.reason : '' }) })
     } else {
       messages.value.push({ role: 'assistant', content: res.answer, citations: res.citations, suggestions: res.suggestions })
       scrollToBottom()
@@ -136,7 +137,7 @@ const sendSpaceIntro = async () => {
     }
   } catch (err: unknown) {
     const e = err as { data?: { error?: string; hint?: string }; message?: string }
-    errorMsg.value = e?.data?.hint ?? e?.data?.error ?? e?.message ?? 'Errore di rete. Controlla la connessione e riprova.'
+    errorMsg.value = e?.data?.hint ?? e?.data?.error ?? e?.message ?? t('network_error')
   } finally { sending.value = false }
 }
 
@@ -231,7 +232,7 @@ const sendQrScan = async (episodeId: string, spaceId: string) => {
     }
   } catch (err: unknown) {
     const e = err as { data?: { hint?: string }; message?: string }
-    errorMsg.value = e?.data?.hint ?? e?.message ?? 'Errore di rete.'
+    errorMsg.value = e?.data?.hint ?? e?.message ?? t('network_error')
   } finally { sending.value = false }
 }
 
@@ -285,9 +286,9 @@ onUnmounted(() => {
         <span class="status-label">{{ detectedQrLabel.length > 15 ? detectedQrLabel.slice(0, 15) + '…' : detectedQrLabel }}</span>
       </template>
       <template v-else>
-        <span class="status-idle">Cerco un QR code…</span>
+        <span class="status-idle">{{ t('qr_scanning') }}</span>
       </template>
-      <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" aria-label="Scegli spazio dalla lista" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
+      <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" :aria-label="t('choose_space_list_label')" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
     </div>
 
     <!-- ── Overlay inferiore: referent chips + fallback + chat + input ── -->
@@ -295,22 +296,22 @@ onUnmounted(() => {
       <!-- Prompt "non riesco a trovare il QR": appare dopo 5s senza scan -->
       <div v-if="showNotDetectedPrompt && !spatialLabel" class="not-detected-prompt">
         <button type="button" class="not-detected-btn" :disabled="gettingGpsForList" @click="openFallbackList">
-          {{ gettingGpsForList ? 'Cerco spazi vicino a te...' : 'Non riesco a leggere il QR code - clicca per selezionare dalla lista' }}
+          {{ gettingGpsForList ? t('searching_nearby') : t('qr_not_detected') }}
         </button>
       </div>
 
       <!-- Lista manuale (ordinata per prossimita' GPS se disponibile) -->
       <div v-if="showFallback && !spatialLabel" class="fallback-section">
-        <p class="fallback-title">Scegli un campus:</p>
+        <p class="fallback-title">{{ t('choose_campus') }}</p>
         <div class="fallback-list">
           <button type="button" class="fallback-btn fallback-campus-btn" @click="() => { speech.unlockAudio(); selectCampus('Leonardo') }">
-            🏛 Tutto Campus Leonardo
+            {{ t('all_leonardo') }}
           </button>
           <button type="button" class="fallback-btn fallback-campus-btn" @click="() => { speech.unlockAudio(); selectCampus('Bovisa') }">
-            🏛 Tutto Campus Bovisa
+            {{ t('all_bovisa') }}
           </button>
         </div>
-        <p class="fallback-places-title">{{ userPosition ? 'Posizioni vicino a te:' : 'Scegli una posizione:' }}</p>
+        <p class="fallback-places-title">{{ userPosition ? t('nearby_positions') : t('choose_position') }}</p>
         <div class="fallback-list">
           <button v-for="s in orderedSpaces" :key="s.space_id" type="button" class="fallback-btn" @click="() => { speech.unlockAudio(); selectFromFallback(s) }">{{ s.human_label }}</button>
         </div>
@@ -318,10 +319,10 @@ onUnmounted(() => {
 
       <!-- Referent chips compatti -->
       <div v-if="tracker.fresh.value.spatial || tracker.fresh.value.temporal" class="referent-chips">
-        <button v-if="tracker.fresh.value.spatial" type="button" class="chip" @click="tracker.clear('spatial')" :aria-label="`Rimuovi spazio ${spatialLabel ?? ''}`">
+        <button v-if="tracker.fresh.value.spatial" type="button" class="chip" @click="tracker.clear('spatial')" :aria-label="t('remove_space_label', { label: spatialLabel ?? '' })">
           📍 {{ spatialLabel }} <span class="chip-x">✕</span>
         </button>
-        <button v-if="tracker.fresh.value.temporal" type="button" class="chip" @click="tracker.clear('temporal')" aria-label="Rimuovi filtro periodo">
+        <button v-if="tracker.fresh.value.temporal" type="button" class="chip" @click="tracker.clear('temporal')" :aria-label="t('remove_period_filter')">
           🕐 {{ tracker.fresh.value.temporal.year_from }}-{{ tracker.fresh.value.temporal.year_to }} <span class="chip-x">✕</span>
         </button>
       </div>
@@ -354,19 +355,19 @@ onUnmounted(() => {
           <span class="thinking-dot" /><span class="thinking-dot" /><span class="thinking-dot" />
         </div>
         <p v-if="messages.length === 0 && !sending && !showFallback && !showNotDetectedPrompt && tracker.fresh.value.spatial" class="chat-hint">
-          Scansiona il QR code di un evento per iniziare…
+          {{ t('qr_chat_hint') }}
         </p>
       </div>
 
       <div v-if="speech.isSpeaking.value" class="audio-bar">
-        <span class="audio-status" aria-hidden="true">🔊 In riproduzione…</span>
-        <button type="button" class="btn btn-stop" aria-label="Interrompi audio della risposta" @click="speech.cancelSpeech">
-          ⏹ Interrompi
+        <span class="audio-status" aria-hidden="true">{{ t('audio_playing') }}</span>
+        <button type="button" class="btn btn-stop" :aria-label="t('stop_audio_label')" @click="speech.cancelSpeech">
+          {{ t('stop_audio_btn') }}
         </button>
       </div>
 
       <div v-if="errorMsg" class="error">{{ errorMsg }}</div>
-      <p v-if="!speech.supported.value.tts" class="tts-warn">L'audio non è disponibile su questo browser. Le risposte saranno solo testuali.</p>
+      <p v-if="!speech.supported.value.tts" class="tts-warn">{{ t('tts_unavailable') }}</p>
 
       <!-- Input bar -->
       <form v-if="tracker.fresh.value.spatial" class="input-bar" @submit="onTextSubmit">
@@ -374,17 +375,17 @@ onUnmounted(() => {
           v-model="draft"
           type="text"
           class="text-input"
-          placeholder="Scrivi un messaggio..."
+          :placeholder="t('message_placeholder')"
           :disabled="sending"
         >
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">
-          {{ sending ? '…' : 'Invia' }}
+          {{ sending ? '…' : t('send_btn') }}
         </button>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
           :disabled="sending"
-          aria-label="Tieni premuto per parlare"
+          :aria-label="t('hold_to_speak_label')"
           @pointerdown.prevent="startHold"
           @pointerup="endHold"
           @pointercancel="endHold"
@@ -394,16 +395,16 @@ onUnmounted(() => {
           <span v-else>🎙</span>
         </button>
       </form>
-      <p v-if="speech.isListening.value && tracker.fresh.value.spatial" class="mic-hint">Premi ancora per fermare</p>
+      <p v-if="speech.isListening.value && tracker.fresh.value.spatial" class="mic-hint">{{ t('press_again_to_stop') }}</p>
     </div>
 
     <!-- ── Errore camera: overlay floating card ── -->
     <div v-if="cameraError" class="error-overlay" role="alert">
       <div class="error-card">
-        <p class="error-title">Fotocamera non disponibile</p>
+        <p class="error-title">{{ t('camera_unavailable_title') }}</p>
         <p class="error-msg">{{ cameraError }}</p>
         <button type="button" class="btn btn-list" :disabled="gettingGpsForList" @click="() => { cameraError = null; openFallbackList() }">
-          {{ gettingGpsForList ? 'Cerco spazi vicino a te...' : 'Seleziona uno spazio dall\'elenco' }}
+          {{ gettingGpsForList ? t('searching_nearby') : t('select_from_list_btn') }}
         </button>
       </div>
     </div>

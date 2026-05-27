@@ -14,6 +14,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const { t } = useLocale()
 
 // Rimuove i marker di citazione [cm_...] dal testo visibile - le citation
 // chips sotto il messaggio già coprono quella informazione.
@@ -24,7 +25,7 @@ const displayContent = computed(() =>
 
 <template>
   <div :class="['msg', `msg-${role}`]">
-    <span class="msg-role">{{ role === 'user' ? 'Tu' : 'Echo' }}</span>
+    <span class="msg-role">{{ role === 'user' ? t('msg_user_role') : t('msg_assistant_role') }}</span>
     <p class="msg-content">{{ displayContent }}</p>
     <div v-if="citations && citations.length > 0" class="msg-citations">
       <CitationChip

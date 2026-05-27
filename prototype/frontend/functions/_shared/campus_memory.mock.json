@@ -19,15 +19,29 @@
       "building": "Edificio 3",
       "campus_area": "Leonardo",
       "human_label": "Aula De Donato",
-      "coordinates": { "lat": 45.4781, "lng": 9.2278 },
+      "coordinates": {
+        "lat": 45.4781,
+        "lng": 9.2278
+      },
       "spatial_confidence": 1.0
     },
     "people": [
-      { "name": "Giulio Ballio", "role": "rettore", "verified": false }
+      {
+        "name": "Giulio Ballio",
+        "role": "rettore",
+        "verified": false
+      }
     ],
     "associations": [],
-    "tags": ["inaugurazione", "anno-accademico", "rettorato"],
-    "themes": ["inauguration", "ritual"],
+    "tags": [
+      "inaugurazione",
+      "anno-accademico",
+      "rettorato"
+    ],
+    "themes": [
+      "inauguration",
+      "ritual"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -46,7 +60,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Inaugural Lecture of Academic Year 2008-09",
+    "narrative_en": "The opening ceremony of the 2008-09 academic year takes place in Aula De Donato. The Rector delivers a speech on the future of the university in Europe, followed by the traditional inaugural lecture by a distinguished professor. The ceremony marks the beginning of the academic year and is attended by students, faculty, and institutional representatives."
   },
   {
     "id": "cm_a02dedonato02",
@@ -68,13 +84,25 @@
       "building": "Edificio 3",
       "campus_area": "Leonardo",
       "human_label": "Aula De Donato",
-      "coordinates": { "lat": 45.4781, "lng": 9.2278 },
+      "coordinates": {
+        "lat": 45.4781,
+        "lng": 9.2278
+      },
       "spatial_confidence": 0.9
     },
     "people": [],
     "associations": [],
-    "tags": ["protesta", "occupazione", "legge-240", "movimento-studentesco"],
-    "themes": ["protest", "politics", "controversy"],
+    "tags": [
+      "protesta",
+      "occupazione",
+      "legge-240",
+      "movimento-studentesco"
+    ],
+    "themes": [
+      "protest",
+      "politics",
+      "controversy"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -92,7 +120,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Student Occupation Against Law 240",
+    "narrative_en": "Students at Politecnico di Milano occupy Aula De Donato in protest against Law 240 (the Gelmini Reform), which restructures Italian universities. The occupation lasts several days, with assemblies, debates and cultural events. The protest is part of a wider national student movement opposing the reform."
   },
   {
     "id": "cm_a03dedonato03",
@@ -114,15 +144,29 @@
       "building": "Edificio 3",
       "campus_area": "Leonardo",
       "human_label": "Aula De Donato",
-      "coordinates": { "lat": 45.4781, "lng": 9.2278 },
+      "coordinates": {
+        "lat": 45.4781,
+        "lng": 9.2278
+      },
       "spatial_confidence": 1.0
     },
     "people": [
-      { "name": "Renzo Piano", "role": "architetto", "verified": false }
+      {
+        "name": "Renzo Piano",
+        "role": "architetto",
+        "verified": false
+      }
     ],
     "associations": [],
-    "tags": ["renzo-piano", "lezione-magistrale", "architettura", "sostenibilita"],
-    "themes": ["talk"],
+    "tags": [
+      "renzo-piano",
+      "lezione-magistrale",
+      "architettura",
+      "sostenibilita"
+    ],
+    "themes": [
+      "talk"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -140,7 +184,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Renzo Piano - Master Lecture on Architecture of 2030",
+    "narrative_en": "Renowned architect and Pritzker Prize winner Renzo Piano delivers a master lecture at Aula De Donato on his vision for architecture in 2030. Piano discusses sustainable building, the role of light and materials, and his ongoing projects around the world. The lecture attracts students and faculty from architecture, engineering and design."
   },
   {
     "id": "cm_b01cripta0001",
@@ -162,13 +208,25 @@
       "building": "Trifoglio",
       "campus_area": "Leonardo",
       "human_label": "Trifoglio",
-      "coordinates": { "lat": 45.4775, "lng": 9.2271 },
+      "coordinates": {
+        "lat": 45.4775,
+        "lng": 9.2271
+      },
       "spatial_confidence": 1.0
     },
     "people": [],
     "associations": [],
-    "tags": ["musica", "concerto", "medievale", "rinascimentale", "ensemble"],
-    "themes": ["music", "festival"],
+    "tags": [
+      "musica",
+      "concerto",
+      "medievale",
+      "rinascimentale",
+      "ensemble"
+    ],
+    "themes": [
+      "music",
+      "festival"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -187,7 +245,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Medieval Concert at the Cripta",
+    "narrative_en": "The Cripta del Trifoglio hosts a concert of medieval music featuring early instruments including lute, hurdy-gurdy and recorder. The intimate underground space provides exceptional acoustics for this historical programme."
   },
   {
     "id": "cm_b02cripta0002",
@@ -209,15 +269,31 @@
       "building": "Trifoglio",
       "campus_area": "Leonardo",
       "human_label": "Trifoglio",
-      "coordinates": { "lat": 45.4775, "lng": 9.2271 },
+      "coordinates": {
+        "lat": 45.4775,
+        "lng": 9.2271
+      },
       "spatial_confidence": 0.95
     },
     "people": [
-      { "name": "Marco Trentini", "role": "curatore", "verified": false }
+      {
+        "name": "Marco Trentini",
+        "role": "curatore",
+        "verified": false
+      }
     ],
     "associations": [],
-    "tags": ["fotografia", "mostra", "polifoto", "ritratti", "campus"],
-    "themes": ["exhibition", "celebration"],
+    "tags": [
+      "fotografia",
+      "mostra",
+      "polifoto",
+      "ritratti",
+      "campus"
+    ],
+    "themes": [
+      "exhibition",
+      "celebration"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -235,7 +311,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Photography Exhibition - Faces of the Campus",
+    "narrative_en": "The exhibition \"Faces of the Campus\" is displayed in the Cripta del Trifoglio, featuring portraits of students, professors and staff taken by student photographers over two semesters. The project documents the human diversity of Politecnico di Milano through photography."
   },
   {
     "id": "cm_b03cripta0003",
@@ -257,15 +335,30 @@
       "building": "Trifoglio",
       "campus_area": "Leonardo",
       "human_label": "Trifoglio",
-      "coordinates": { "lat": 45.4775, "lng": 9.2271 },
+      "coordinates": {
+        "lat": 45.4775,
+        "lng": 9.2271
+      },
       "spatial_confidence": 1.0
     },
     "people": [
-      { "name": "Giorgio Stelluti", "role": "compositore", "verified": false }
+      {
+        "name": "Giorgio Stelluti",
+        "role": "compositore",
+        "verified": false
+      }
     ],
     "associations": [],
-    "tags": ["musica-contemporanea", "site-specific", "installazione", "milano-suoni"],
-    "themes": ["music", "exhibition"],
+    "tags": [
+      "musica-contemporanea",
+      "site-specific",
+      "installazione",
+      "milano-suoni"
+    ],
+    "themes": [
+      "music",
+      "exhibition"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -283,7 +376,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Contemporary Sound Performance - Echoes of Stone",
+    "narrative_en": "The sound artist presents \"Echoes of Stone\", a site-specific performance created for the acoustics of the Cripta del Trifoglio. The work explores the resonances of the medieval stone vaults through electroacoustic composition and live processing."
   },
   {
     "id": "cm_c01atriobov01",
@@ -305,15 +400,31 @@
       "building": "Edificio B14",
       "campus_area": "Bovisa",
       "human_label": "Atrio Bovisa La Masa",
-      "coordinates": { "lat": 45.5026, "lng": 9.1561 },
+      "coordinates": {
+        "lat": 45.5026,
+        "lng": 9.1561
+      },
       "spatial_confidence": 0.9
     },
     "people": [
-      { "name": "Giulio Ballio", "role": "rettore", "verified": false }
+      {
+        "name": "Giulio Ballio",
+        "role": "rettore",
+        "verified": false
+      }
     ],
     "associations": [],
-    "tags": ["inaugurazione", "bovisa", "campus", "ex-gasometri"],
-    "themes": ["inauguration", "ritual", "exhibition"],
+    "tags": [
+      "inaugurazione",
+      "bovisa",
+      "campus",
+      "ex-gasometri"
+    ],
+    "themes": [
+      "inauguration",
+      "ritual",
+      "exhibition"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -332,7 +443,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Inauguration of Campus Bovisa La Masa",
+    "narrative_en": "The official inauguration of the expanded Campus Bovisa La Masa takes place with a ceremony attended by the Rector, the Mayor of Milan, and representatives of the Ministry of Education. The event marks the completion of the renovation of the former industrial complex, now housing the Schools of Design and Architecture."
   },
   {
     "id": "cm_c02atriobov02",
@@ -354,13 +467,26 @@
       "building": "Edificio B14",
       "campus_area": "Bovisa",
       "human_label": "Atrio Bovisa La Masa",
-      "coordinates": { "lat": 45.5026, "lng": 9.1561 },
+      "coordinates": {
+        "lat": 45.5026,
+        "lng": 9.1561
+      },
       "spatial_confidence": 0.95
     },
     "people": [],
     "associations": [],
-    "tags": ["festival", "musica", "bovisa-sound", "studenti", "polirock"],
-    "themes": ["music", "festival", "celebration"],
+    "tags": [
+      "festival",
+      "musica",
+      "bovisa-sound",
+      "studenti",
+      "polirock"
+    ],
+    "themes": [
+      "music",
+      "festival",
+      "celebration"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -378,7 +504,9 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Bovisa Sound Festival - First Edition",
+    "narrative_en": "The first edition of Bovisa Sound transforms the Campus Bovisa atria and courtyards into performance spaces. The festival brings together electronic music, experimental sound art and live performance, with artists from the Politecnico community and invited guests."
   },
   {
     "id": "cm_c03atriobov03",
@@ -400,13 +528,25 @@
       "building": "Edificio B14",
       "campus_area": "Bovisa",
       "human_label": "Atrio Bovisa La Masa",
-      "coordinates": { "lat": 45.5026, "lng": 9.1561 },
+      "coordinates": {
+        "lat": 45.5026,
+        "lng": 9.1561
+      },
       "spatial_confidence": 0.85
     },
     "people": [],
     "associations": [],
-    "tags": ["pandemia", "covid", "didattica-digitale", "ibrido", "metid"],
-    "themes": ["talk", "controversy"],
+    "tags": [
+      "pandemia",
+      "covid",
+      "didattica-digitale",
+      "ibrido",
+      "metid"
+    ],
+    "themes": [
+      "talk",
+      "controversy"
+    ],
     "media": [],
     "source": {
       "origin": "manual",
@@ -424,6 +564,8 @@
       "review_notes": "Mock episode (handoff seed)",
       "exclude_from_demo": false
     },
-    "language": "it"
+    "language": "it",
+    "title_en": "Hybrid Lecture During Pandemic - The University and Distance",
+    "narrative_en": "During the COVID-19 pandemic, a hybrid lecture explores remote teaching at Politecnico di Milano, connecting students physically at Campus Bovisa with those attending remotely. The discussion focuses on the challenges of distance education and the future of the university after the pandemic."
   }
 ]
