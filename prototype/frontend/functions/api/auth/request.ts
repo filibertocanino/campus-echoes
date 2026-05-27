@@ -2,7 +2,6 @@ import type { Env } from '../../_shared/env'
 
 const BASE = 'https://campus-echoes.filibertocanino.it'
 const PDF = {
-  guide:     `${BASE}/beta-guide.html`,
   locandine: `${BASE}/locandine.pdf`,
   targhe:    `${BASE}/targhe.pdf`,
 }
@@ -38,7 +37,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
         magic_link,
         lang: lang === 'it' ? 'it' : 'en',
         expires_in_hours: 24,
-        guide_url:     PDF.guide,
         locandine_url: PDF.locandine,
         targhe_url:    PDF.targhe,
       }),
