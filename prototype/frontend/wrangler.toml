@@ -10,9 +10,11 @@ id = "5544f7d18bb041a3b81c19b27d540b69"
 # Variabili non segrete - comparse in chiaro nel repo.
 # Segreti (AZURE_FOUNDRY_API_KEY, WORKER_SECRET) gestiti via `wrangler secret put`.
 [vars]
-LLM_PROVIDER                 = "azure-foundry"
-AZURE_FOUNDRY_ENDPOINT       = "https://mita-polimi-gpt-resource.services.ai.azure.com/openai/v1/"
-AZURE_FOUNDRY_MODEL          = "grok-4-20-reasoning"
+LLM_PROVIDER                 = "azure-openai"
+AZURE_OPENAI_ENDPOINT        = "https://mita-polimi-gpt-resource.cognitiveservices.azure.com/openai/v1/"
+AZURE_OPENAI_DEPLOYMENT      = "gpt-4.1-mini"
+#AZURE_FOUNDRY_ENDPOINT       = "https://mita-polimi-gpt-resource.services.ai.azure.com/openai/v1/"
+#AZURE_FOUNDRY_MODEL          = "grok-4-20-reasoning"
 TTS_MODEL                    = ""
 TTS_VOICE                    = "nova"
 APP_URL                      = "https://campus-echoes.filibertocanino.it"
