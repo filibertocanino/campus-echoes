@@ -101,6 +101,8 @@ export class D1Adapter implements RetrievalAdapter {
     if (hasQuery) {
       // FTS5 BM25 search - rank è negativo (più basso = più rilevante)
       // Fallback a LIKE se FTS5 non disponibile (tabella non ancora creata)
+      const spatialActive = !!(filters.space_id || filters.campus_area)
+      const ftsLimit = spatialActive ? 999 : limit * 4
       try {
         const ftsQuery = toFts5OrQuery(query)
         const result = await this.db.prepare(`
@@ -110,7 +112,7 @@ export class D1Adapter implements RetrievalAdapter {
           WHERE episodes_fts MATCH ?
           ORDER BY episodes_fts.rank
           LIMIT ?
-        `).bind(ftsQuery, limit * 4).all<EpisodeRow>()
+        `).bind(ftsQuery, ftsLimit).all<EpisodeRow>()
         rows = result.results
       } catch {
         const kw = query.trim().split(/\s+/).find(t => t.length >= 4) ?? query.trim().split(/\s+/)[0] ?? query
@@ -119,7 +121,7 @@ export class D1Adapter implements RetrievalAdapter {
           SELECT * FROM episodes
           WHERE title LIKE ? OR narrative LIKE ? OR tags LIKE ?
           ORDER BY year DESC LIMIT ?
-        `).bind(like, like, like, limit * 4).all<EpisodeRow>()
+        `).bind(like, like, like, ftsLimit).all<EpisodeRow>()
         rows = result.results
       }
     } else {
