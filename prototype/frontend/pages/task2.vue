@@ -57,15 +57,17 @@ const nearestCampus = computed(() => {
   return nearest
 })
 
-const orderedSpaces = computed(() => {
+const nearbySpaces = computed(() => {
   const spaces = episodeSpaces.spaces.value
-  if (!userPosition.value) return spaces
+  if (!userPosition.value || !nearestCampus.value) return spaces
   const { lat, lon } = userPosition.value
-  return [...spaces].sort((a, b) => {
-    const dA = (a.lat != null && a.lon != null) ? haversineKm(lat, lon, a.lat, a.lon) : Infinity
-    const dB = (b.lat != null && b.lon != null) ? haversineKm(lat, lon, b.lat, b.lon) : Infinity
-    return dA - dB
-  })
+  return [...spaces]
+    .filter(s => s.campus_area === nearestCampus.value)
+    .sort((a, b) => {
+      const dA = (a.lat != null && a.lon != null) ? haversineKm(lat, lon, a.lat, a.lon) : Infinity
+      const dB = (b.lat != null && b.lon != null) ? haversineKm(lat, lon, b.lat, b.lon) : Infinity
+      return dA - dB
+    })
 })
 
 const openFallbackList = async () => {
@@ -312,7 +314,7 @@ onUnmounted(() => {
         </div>
         <p class="fallback-places-title">{{ userPosition ? t('nearby_positions') : t('choose_position') }}</p>
         <div class="fallback-list">
-          <button v-for="s in orderedSpaces" :key="s.space_id" type="button" class="fallback-btn" @click="() => { speech.unlockAudio(); selectFromFallback(s) }">{{ s.human_label }}</button>
+          <button v-for="s in nearbySpaces" :key="s.space_id" type="button" class="fallback-btn" @click="() => { speech.unlockAudio(); selectFromFallback(s) }">{{ s.human_label }}</button>
         </div>
       </div>
 

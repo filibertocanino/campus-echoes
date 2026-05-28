@@ -53,7 +53,7 @@ const nearestCampus = computed(() => {
   return nearest
 })
 
-const orderedSpaces = computed(() => {
+const nearbySpaces = computed(() => {
   const spaces = episodeSpaces.spaces.value
   if (!userPosition.value || !nearestCampus.value) return spaces
   const { lat, lon } = userPosition.value
@@ -249,7 +249,7 @@ onUnmounted(() => {
         </div>
         <p class="fallback-places-title">{{ userPosition ? t('nearby_positions') : t('choose_position') }}</p>
         <div class="fallback-list">
-          <button v-for="s in orderedSpaces" :key="s.space_id" type="button" class="fallback-btn" @click="() => { speech.unlockAudio(); selectFromFallback(s) }">{{ s.human_label }}</button>
+          <button v-for="s in nearbySpaces" :key="s.space_id" type="button" class="fallback-btn" @click="() => { speech.unlockAudio(); selectFromFallback(s) }">{{ s.human_label }}</button>
         </div>
       </div>
 
