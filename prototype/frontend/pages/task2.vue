@@ -6,7 +6,7 @@ import type { ChatApiResponse } from '~/composables/useChatSession'
 
 const config = useRuntimeConfig()
 const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:8787')
-const { t } = useLocale()
+const { locale, t } = useLocale()
 
 let qrTimeoutId: ReturnType<typeof setTimeout> | null = null
 
@@ -126,7 +126,7 @@ const sendSpaceIntro = async () => {
   try {
     const res = await $fetch<ChatResponse>(`${apiBaseUrl.value}/chat`, {
       method: 'POST',
-      body: { user_query: '', query_type: 'space_select', referent: tracker.toChatReferent.value, history: [] },
+      body: { user_query: '', query_type: 'space_select', referent: tracker.toChatReferent.value, history: [], lang: locale.value },
     })
     if (res.refuse) {
       messages.value.push({ role: 'assistant', content: t('no_episode_found', { reason: res.reason ? ': ' + res.reason : '' }) })
@@ -223,6 +223,7 @@ const sendQrScan = async (episodeId: string, spaceId: string) => {
         query_type: 'qr_scan',
         referent: { episode: { episode_id: episodeId }, spatial: { space_id: spaceId } },
         history: [],
+        lang: locale.value,
       },
     })
     if (res.answer) {

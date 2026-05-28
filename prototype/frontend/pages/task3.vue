@@ -12,7 +12,7 @@ type NftSpace = typeof NFT_SPACES[number]
 
 const config = useRuntimeConfig()
 const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:8787')
-const { t } = useLocale()
+const { locale, t } = useLocale()
 
 const { speech, tracker, episodeSpaces, messages, sending, errorMsg, draft, chatEl, scrollToBottom, sendMessage, startHold, endHold, onTextSubmit } = useChatSession(apiBaseUrl)
 
@@ -126,6 +126,7 @@ const sendNftIntro = async (space: NftSpace, method: SelectMethod = 'camera') =>
         query_type: method === 'camera' ? 'nft_scan' : 'space_select',
         referent: { spatial: space.campus_area ? { campus_area: space.campus_area } : { space_id: space.space_id! } },
         history: [],
+        lang: locale.value,
       },
     })
     if (res.refuse) {

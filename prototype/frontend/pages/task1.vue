@@ -2,7 +2,7 @@
 definePageMeta({ middleware: 'auth' })
 
 import type { ChatApiResponse } from '~/composables/useChatSession'
-const { t } = useLocale()
+const { locale, t } = useLocale()
 
 const config = useRuntimeConfig()
 const apiBaseUrl = computed(() => config.public.apiBaseUrl || 'http://localhost:8787')
@@ -17,7 +17,7 @@ const sendWelcome = async () => {
   try {
     const res = await $fetch<ChatResponse>(`${apiBaseUrl.value}/chat`, {
       method: 'POST',
-      body: { user_query: '', query_type: 'welcome', referent: {}, history: [] },
+      body: { user_query: '', query_type: 'welcome', referent: {}, history: [], lang: locale.value },
     })
     if (res.answer) {
       messages.value.push({ role: 'assistant', content: res.answer, citations: res.citations, suggestions: res.suggestions })
