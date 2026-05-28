@@ -59,15 +59,13 @@ const nearestCampus = computed(() => {
 
 const orderedSpaces = computed(() => {
   const spaces = episodeSpaces.spaces.value
-  if (!userPosition.value || !nearestCampus.value) return spaces
+  if (!userPosition.value) return spaces
   const { lat, lon } = userPosition.value
-  return [...spaces]
-    .filter(s => s.campus_area === nearestCampus.value)
-    .sort((a, b) => {
-      const dA = (a.lat != null && a.lon != null) ? haversineKm(lat, lon, a.lat, a.lon) : Infinity
-      const dB = (b.lat != null && b.lon != null) ? haversineKm(lat, lon, b.lat, b.lon) : Infinity
-      return dA - dB
-    })
+  return [...spaces].sort((a, b) => {
+    const dA = (a.lat != null && a.lon != null) ? haversineKm(lat, lon, a.lat, a.lon) : Infinity
+    const dB = (b.lat != null && b.lon != null) ? haversineKm(lat, lon, b.lat, b.lon) : Infinity
+    return dA - dB
+  })
 })
 
 const openFallbackList = async () => {

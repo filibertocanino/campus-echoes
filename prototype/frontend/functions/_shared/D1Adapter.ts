@@ -123,9 +123,13 @@ export class D1Adapter implements RetrievalAdapter {
         rows = result.results
       }
     } else {
+      // Fetch a high enough ceiling so JS space/campus filters can match minority episodes.
+      // With 14 episodes, limit*4=12 would exclude the 2 oldest (2009), making leo_trifoglio
+      // (single 2009 episode) invisible - fallback then returns wrong-campus results.
+      const fetchLimit = (filters.space_id || filters.campus_area) ? 999 : limit * 4
       const result = await this.db.prepare(`
         SELECT * FROM episodes ORDER BY year DESC LIMIT ?
-      `).bind(limit * 4).all<EpisodeRow>()
+      `).bind(fetchLimit).all<EpisodeRow>()
       rows = result.results
     }
 
