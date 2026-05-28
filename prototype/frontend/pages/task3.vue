@@ -124,7 +124,7 @@ const sendNftIntro = async (space: NftSpace, method: SelectMethod = 'camera') =>
       body: {
         user_query: '',
         query_type: method === 'camera' ? 'nft_scan' : 'space_select',
-        referent: { spatial: space.campus_area ? { campus_area: space.campus_area } : { space_id: space.space_id! } },
+        referent: { spatial: space.space_id ? { space_id: space.space_id } : { campus_area: space.campus_area! } },
         history: [],
         lang: locale.value,
       },
