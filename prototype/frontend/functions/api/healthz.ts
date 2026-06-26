@@ -14,7 +14,7 @@ export const onRequestGet = ({ env }: { env: Env }) => {
     ok: true,
     version,
     cf_pages: true,
-    mode: 'mock',
+    mode: env.CAMPUS_DB ? 'd1' : 'mock',
     llm_provider: provider,
     llm_model: model,
     tts_enabled: ttsEnabled,
