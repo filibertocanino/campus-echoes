@@ -31,6 +31,7 @@ const detectedQrLabel = ref<string | null>(null)
 let lastScannedQrData: string | null = null
 let detectedLabelTimer: ReturnType<typeof setTimeout> | null = null
 const showFallback = ref(false)
+const scanLoading = ref(false)
 const showNotDetectedPrompt = ref(false)
 const userPosition = ref<{ lat: number; lon: number } | null>(null)
 const gettingGpsForList = ref(false)
@@ -201,6 +202,7 @@ const tickScan = () => {
             tracker.setSpatial(qr.spaceId, episodeSpaces.labelFor(qr.spaceId), episodeSpaces.campusFor(qr.spaceId))
             tracker.setEpisode(qr.episodeId)
             if (qrTimeoutId) { clearTimeout(qrTimeoutId); qrTimeoutId = null }
+            scanLoading.value = true
             sendQrScan(qr.episodeId, qr.spaceId)
           }
         }
@@ -234,7 +236,7 @@ const sendQrScan = async (episodeId: string, spaceId: string) => {
   } catch (err: unknown) {
     const e = err as { data?: { hint?: string }; message?: string }
     errorMsg.value = e?.data?.hint ?? e?.message ?? t('network_error')
-  } finally { sending.value = false }
+  } finally { sending.value = false; scanLoading.value = false }
 }
 
 const onOnboardingDone = () => {
@@ -292,6 +294,12 @@ onUnmounted(() => {
       <button v-if="!tracker.fresh.value.spatial" type="button" class="status-list-btn" :aria-label="t('choose_space_list_label')" :disabled="gettingGpsForList" @click="openFallbackList">📋</button>
     </div>
 
+    <!-- ── Spinner riconoscimento: dal QR letto all'inizio del TTS (B2) ── -->
+    <div v-if="scanLoading" class="scan-loading" role="status">
+      <span class="scan-spinner" aria-hidden="true"></span>
+      <span class="scan-loading-text">{{ t('searching_event_info') }}</span>
+    </div>
+
     <!-- ── Overlay inferiore: referent chips + fallback + chat + input ── -->
     <div class="bottom-panel">
       <!-- Prompt "non riesco a trovare il QR": appare dopo 5s senza scan -->
@@ -303,7 +311,10 @@ onUnmounted(() => {
 
       <!-- Lista manuale (ordinata per prossimita' GPS se disponibile) -->
       <div v-if="showFallback && !spatialLabel" class="fallback-section">
-        <p class="fallback-title">{{ t('choose_campus') }}</p>
+        <div class="fallback-head">
+          <p class="fallback-title">{{ t('choose_campus') }}</p>
+          <button type="button" class="fallback-close" :aria-label="t('close_list_label')" @click="showFallback = false">✕</button>
+        </div>
         <div class="fallback-list">
           <button type="button" class="fallback-btn fallback-campus-btn" @click="() => { speech.unlockAudio(); selectCampus('Leonardo') }">
             {{ t('all_leonardo') }}
@@ -382,6 +393,7 @@ onUnmounted(() => {
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">
           {{ sending ? '…' : t('send_btn') }}
         </button>
+        <span class="lang-badge" :aria-label="t('voice_lang_label')" :title="t('voice_lang_label')">🎙 {{ locale === 'it' ? 'IT' : 'EN' }}</span>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
@@ -460,6 +472,11 @@ onUnmounted(() => {
 .status-label { font-weight: 500; }
 .status-list-btn { background: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; color: rgba(255,255,255,0.7); font-size: 0.8rem; cursor: pointer; padding: 0.1rem 0.35rem; line-height: 1.4; transition: background 0.15s, color 0.15s; margin-left: 0.35rem; flex-shrink: 0; }
 .status-list-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+/* B2 - spinner riconoscimento QR */
+.scan-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 12; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.1rem; border-radius: 14px; background: rgba(10,10,20,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 0.9rem; max-width: calc(100vw - 3rem); text-align: center; }
+.scan-spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: scan-spin 0.8s linear infinite; flex-shrink: 0; }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
 
 /* ── Pannello basso ── */
 .bottom-panel {
@@ -602,6 +619,7 @@ onUnmounted(() => {
   50% { box-shadow: 0 0 0 8px rgba(210, 48, 48, 0); }
 }
 .mic:disabled { opacity: 0.4; cursor: not-allowed; }
+.lang-badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); flex-shrink: 0; white-space: nowrap; }
 
 .text-input {
   flex: 1;
@@ -671,7 +689,10 @@ onUnmounted(() => {
 .not-detected-btn:disabled { opacity: 0.6; cursor: wait; }
 
 .fallback-section { flex-shrink: 0; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; max-height: 40vh; overflow-y: auto; }
+.fallback-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .fallback-title { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin: 0; }
+.fallback-close { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: rgba(255,255,255,0.8); width: 26px; height: 26px; font-size: 0.8rem; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: background 0.15s; }
+.fallback-close:hover { background: rgba(255,255,255,0.2); color: #fff; }
 .fallback-list { display: flex; flex-direction: column; gap: 0.35rem; }
 .fallback-btn { padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; cursor: pointer; text-align: left; transition: background 0.15s; }
 .fallback-btn:hover { background: rgba(255,255,255,0.15); }

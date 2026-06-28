@@ -66,6 +66,14 @@ const nearbySpaces = computed(() => {
     })
 })
 
+// B2 - confidenza corrente del riconoscimento NFT (marker attivo o max tra i marker visti).
+const recognitionConfidence = computed(() => {
+  const m = confidenceMap.value
+  if (activeMarkerId.value && m[activeMarkerId.value] != null) return m[activeMarkerId.value]
+  const vals = Object.values(m)
+  return vals.length ? Math.max(...vals) : 0
+})
+
 const openFallbackList = async () => {
   showNotDetectedPrompt.value = false
   gettingGpsForList.value = true
@@ -229,6 +237,15 @@ onUnmounted(() => {
         </button>
       </div>
 
+      <!-- B2 - barra di confidenza durante il riconoscimento NFT, prima della conferma -->
+      <div v-if="arLoaded && !confirmedSpace && recognitionConfidence > 0" class="nft-confidence" role="status">
+        <div class="nft-confidence-row">
+          <span>{{ t('recognizing_plaque') }}</span>
+          <span class="nft-confidence-pct">{{ Math.round(recognitionConfidence * 100) }}%</span>
+        </div>
+        <div class="nft-confidence-track"><div class="nft-confidence-fill" :style="{ width: Math.round(recognitionConfidence * 100) + '%' }"></div></div>
+      </div>
+
       <!-- Prompt "non riesco a individuare": appare dopo 5s senza NFT rilevato -->
       <div v-if="showNotDetectedPrompt && !tracker.fresh.value.spatial" class="not-detected-prompt">
         <button type="button" class="not-detected-btn" :disabled="gettingGpsForList" @click="openFallbackList">
@@ -238,7 +255,10 @@ onUnmounted(() => {
 
       <!-- Lista manuale (ordinata per prossimita' GPS se disponibile) -->
       <div v-if="showFallback && !tracker.fresh.value.spatial" class="fallback-section">
-        <p class="fallback-title">{{ t('choose_campus') }}</p>
+        <div class="fallback-head">
+          <p class="fallback-title">{{ t('choose_campus') }}</p>
+          <button type="button" class="fallback-close" :aria-label="t('close_list_label')" @click="showFallback = false">✕</button>
+        </div>
         <div class="fallback-list">
           <button type="button" class="fallback-btn fallback-campus-btn" @click="() => { speech.unlockAudio(); selectCampus('Leonardo') }">
             {{ t('all_leonardo') }}
@@ -292,6 +312,7 @@ onUnmounted(() => {
       <form v-if="tracker.fresh.value.spatial" class="input-bar" @submit="onTextSubmit">
         <input v-model="draft" type="text" class="text-input" :placeholder="t('message_placeholder')" :disabled="sending">
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">{{ sending ? '…' : t('send_btn') }}</button>
+        <span class="lang-badge" :aria-label="t('voice_lang_label')" :title="t('voice_lang_label')">🎙 {{ locale === 'it' ? 'IT' : 'EN' }}</span>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
@@ -326,6 +347,13 @@ onUnmounted(() => {
 .conf-mid { background: rgba(201,162,39,0.3); color: #fde68a; }
 .conf-high { background: rgba(45,106,63,0.4); color: #86efac; }
 
+/* B2 - barra di confidenza riconoscimento NFT */
+.nft-confidence { flex-shrink: 0; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.5rem 0.75rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; background: rgba(255,255,255,0.06); }
+.nft-confidence-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: rgba(255,255,255,0.8); }
+.nft-confidence-pct { font-weight: 700; }
+.nft-confidence-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.15); overflow: hidden; }
+.nft-confidence-fill { height: 100%; background: linear-gradient(90deg, #c9a227, #86efac); border-radius: 3px; transition: width 0.25s ease; }
+
 .bottom-panel { position: absolute; bottom: 0; left: 0; right: 0; z-index: 10; background: linear-gradient(to top, rgba(10,10,20,0.92) 0%, rgba(10,10,20,0.78) 65%, rgba(10,10,20,0) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 2rem 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; max-height: 55vh; }
 
 .referent-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; flex-shrink: 0; }
@@ -339,7 +367,10 @@ onUnmounted(() => {
 .not-detected-btn:disabled { opacity: 0.6; cursor: wait; }
 
 .fallback-section { flex-shrink: 0; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; max-height: 40vh; overflow-y: auto; }
+.fallback-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .fallback-title { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin: 0; }
+.fallback-close { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: rgba(255,255,255,0.8); width: 26px; height: 26px; font-size: 0.8rem; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: background 0.15s; }
+.fallback-close:hover { background: rgba(255,255,255,0.2); color: #fff; }
 .fallback-list { display: flex; flex-direction: column; gap: 0.35rem; }
 .fallback-btn { padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; cursor: pointer; text-align: left; transition: background 0.15s; }
 .fallback-btn:hover { background: rgba(255,255,255,0.15); }
@@ -369,6 +400,7 @@ onUnmounted(() => {
 .mic.active { background: #d23030; border-color: #d23030; animation: mic-ring 1s ease-in-out infinite; }
 @keyframes mic-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(210,48,48,0.5); } 50% { box-shadow: 0 0 0 8px rgba(210,48,48,0); } }
 .mic:disabled { opacity: 0.4; cursor: not-allowed; }
+.lang-badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); flex-shrink: 0; white-space: nowrap; }
 .text-input { flex: 1; padding: 0.6rem 0.9rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-size: 1rem; background: rgba(255,255,255,0.1); color: #fff; }
 .text-input::placeholder { color: rgba(255,255,255,0.45); }
 .btn { padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; font-size: 0.9rem; }

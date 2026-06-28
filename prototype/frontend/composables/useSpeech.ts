@@ -103,6 +103,28 @@ export function useSpeech() {
     notHeardTimer = setTimeout(() => { notHeard.value = false }, 2000)
   }
 
+  // B3 - Web Speech API e' vincolato dal corso (nessuna libreria esterna): la qualita' della
+  // voce dipende dall'engine browser/dispositivo. Mitighiamo con (1) selezione della voce migliore
+  // disponibile per la lingua, (2) rate leggermente sotto 1 per chiarezza su frasi lunghe.
+  // Le voci Enhanced/Premium/Neural dipendono dal dispositivo: se assenti si usa la default.
+  const ttsConfig = { rate: 0.9, pitch: 1.0 }
+
+  const pickBestVoice = (langCode: string): SpeechSynthesisVoice | null => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return null
+    const voices = window.speechSynthesis.getVoices()
+    if (!voices.length) return null
+    const lc = langCode.toLowerCase()
+    const prefix = lc.split('-')[0]
+    const sameLang = voices.filter(v => (v.lang ?? '').toLowerCase().startsWith(prefix))
+    if (!sameLang.length) return null
+    const exact = sameLang.filter(v => (v.lang ?? '').toLowerCase() === lc)
+    const pool = exact.length ? exact : sameLang
+    const PREMIUM = /enhanced|premium|neural|natural|siri/i
+    return pool.find(v => PREMIUM.test(v.name ?? ''))
+      ?? pool.find(v => v.default)
+      ?? pool[0]
+  }
+
   const speakWithBrowser = (text: string, opts: { rate?: number, pitch?: number }) => {
     if (typeof window === 'undefined') return
     if (!window.speechSynthesis) {
@@ -114,20 +136,25 @@ export function useSpeech() {
     window.speechSynthesis.cancel()
     const utter = new SpeechSynthesisUtterance(text)
     utter.lang = locale.value === 'it' ? 'it-IT' : 'en-US'
-    utter.rate = opts.rate ?? 1
-    utter.pitch = opts.pitch ?? 1
+    utter.rate = opts.rate ?? ttsConfig.rate
+    utter.pitch = opts.pitch ?? ttsConfig.pitch
     isSpeaking.value = true
     utter.onend = () => { isSpeaking.value = false }
     utter.onerror = () => { isSpeaking.value = false }
+    const speakNow = () => {
+      const voice = pickBestVoice(utter.lang)
+      if (voice) utter.voice = voice
+      window.speechSynthesis.speak(utter)
+    }
     const voices = window.speechSynthesis.getVoices()
     if (voices.length > 0) {
-      window.speechSynthesis.speak(utter)
+      speakNow()
     }
     else {
       // Chrome carica le voci in modo asincrono al primo accesso
       window.speechSynthesis.onvoiceschanged = () => {
         window.speechSynthesis.onvoiceschanged = null
-        window.speechSynthesis.speak(utter)
+        speakNow()
       }
     }
   }

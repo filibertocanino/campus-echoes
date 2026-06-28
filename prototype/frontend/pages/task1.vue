@@ -124,6 +124,7 @@ onUnmounted(() => { speech.cancelSpeech() })
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">
           {{ sending ? '…' : t('send_btn') }}
         </button>
+        <span class="lang-badge" :aria-label="t('voice_lang_label')" :title="t('voice_lang_label')">🎙 {{ locale === 'it' ? 'IT' : 'EN' }}</span>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
@@ -280,6 +281,7 @@ onUnmounted(() => { speech.cancelSpeech() })
   50% { box-shadow: 0 0 0 8px rgba(210, 48, 48, 0); }
 }
 .mic:disabled { opacity: 0.5; cursor: not-allowed; }
+.lang-badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 8px; border: 1px solid var(--color-border-strong); background: var(--color-surface-2); color: var(--color-text-muted); flex-shrink: 0; white-space: nowrap; }
 
 .text-input {
   flex: 1;
