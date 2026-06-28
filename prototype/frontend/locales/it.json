@@ -84,6 +84,8 @@
   "audio_playing": "🔊 In riproduzione…",
   "stop_audio_label": "Interrompi audio della risposta",
   "stop_audio_btn": "⏹ Interrompi",
+  "tts_off_label": "Disattiva audio",
+  "tts_on_label": "Attiva audio",
   "remove_space_filter": "Rimuovi filtro spazio {label}",
   "remove_period_filter": "Rimuovi filtro periodo",
   "remove_space_label": "Rimuovi spazio {label}",

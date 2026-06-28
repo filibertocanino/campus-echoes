@@ -23,6 +23,22 @@ type AnySpeechRecognition = {
   onend: (() => void) | null
 }
 
+// C2 - preferenza TTS globale (condivisa header <-> composable), persistita su localStorage.
+const ttsEnabled = ref(true)
+if (typeof window !== 'undefined' && localStorage.getItem('mita_tts_enabled') === '0') {
+  ttsEnabled.value = false
+}
+export function useTtsEnabled() {
+  const toggleTts = () => {
+    ttsEnabled.value = !ttsEnabled.value
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('mita_tts_enabled', ttsEnabled.value ? '1' : '0')
+      if (!ttsEnabled.value && window.speechSynthesis) window.speechSynthesis.cancel()
+    }
+  }
+  return { ttsEnabled: readonly(ttsEnabled), toggleTts }
+}
+
 export function useSpeech() {
   const { locale } = useLocale()
   const supported = ref({ asr: false, tts: false })
@@ -162,6 +178,7 @@ export function useSpeech() {
   const speak = async (text: string, opts: { rate?: number, pitch?: number } = {}) => {
     if (typeof window === 'undefined') return
     cancelSpeech()
+    if (!ttsEnabled.value) return
     if (!text.trim()) return
     speakWithBrowser(text, opts)
   }

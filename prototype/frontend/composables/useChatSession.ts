@@ -105,8 +105,11 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
     }
   }
 
+  // C1 (F2): cooldown anti doppio-tap dopo il rilascio del microfono (hold-to-talk su touch).
+  let micCooldownUntil = 0
   const startHold = async () => {
     if (speech.isListening.value || sending.value) return
+    if (Date.now() < micCooldownUntil) return
     errorMsg.value = null
     speech.unlockAudio()
     if (!speech.supported.value.asr) {
@@ -132,6 +135,7 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
 
   const endHold = () => {
     if (speech.isListening.value) speech.stopListening()
+    micCooldownUntil = Date.now() + 300
   }
 
   const onTextSubmit = (e: Event) => {
