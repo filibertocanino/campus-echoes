@@ -139,6 +139,7 @@ onUnmounted(() => { speech.cancelSpeech() })
         </button>
       </form>
       <p v-if="speech.isListening.value" class="mic-hint">{{ t('press_again_to_stop') }}</p>
+      <p v-if="speech.notHeard.value" class="mic-hint mic-hint-warn">{{ t('asr_not_heard') }}</p>
 
       <p v-if="!speech.supported.value.asr" class="footer-note">{{ t('asr_unavailable') }}</p>
       <p v-if="!speech.supported.value.tts" class="footer-note footer-note-warn">{{ t('tts_unavailable') }}</p>
@@ -309,6 +310,7 @@ onUnmounted(() => { speech.cancelSpeech() })
 .btn-primary:hover:not(:disabled) { opacity: 0.85; }
 .btn-stop { background: #d23030; color: #fff; border-color: #d23030; }
 .mic-hint { font-size: 0.72rem; color: var(--color-text-muted); text-align: center; margin: 0; }
+.mic-hint-warn { color: #b45309; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .footer-note { font-size: 0.78rem; color: var(--color-text-faint); margin: 0; }

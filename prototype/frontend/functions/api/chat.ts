@@ -136,14 +136,19 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     topK = topK.filter(r => r.score >= 0.20)
   }
 
-  // Se zero risultati utili: prima ritenta con query vuota ma stessi filtri (es. "Altro?" con
-  // chip 2009 attivo deve recuperare altri episodi del 2009, non i piu' recenti senza filtro).
-  if (topK.length === 0) {
+  // Zero risultati dopo la soglia. Strategia di fallback (AD-06):
+  // - Con filtro attivo (utente gia' in un contesto spaziale/temporale, es. "Altro?" con chip
+  //   2009): ritenta con query vuota + stessi filtri per recuperare altri episodi di quel contesto.
+  // - qr_scan/nft_scan: back-fill senza filtri ammesso (mostrare lo spazio anche se la query
+  //   non matcha perfettamente).
+  // - Query utente SENZA filtro attivo e senza match: NIENTE back-fill di episodi non correlati,
+  //   altrimenti il modello risponde su episodi a caso con citazioni allegate (F3/F4). Si rifiuta.
+  const hasActiveFilter = !!(filters.space_id || filters.campus_area || filters.year_from || filters.year_to)
+  let usedNoFilterFallback = false
+  if (topK.length === 0 && hasActiveFilter) {
     try { topK = await adapter.retrieve('', filters, 3) } catch {}
   }
-  const hasActiveFilter = !!(filters.space_id || filters.campus_area)
-  let usedNoFilterFallback = false
-  if (topK.length === 0) {
+  if (topK.length === 0 && (queryType === 'qr_scan' || queryType === 'nft_scan')) {
     usedNoFilterFallback = true
     try { topK = await adapter.retrieve('', {}, 3) } catch {}
   }
@@ -167,6 +172,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
   const hasContext = topK.length > 0
   const isRedirect = queryType === 'user' && !hasContext
+
+  // AD-06: query utente senza episodi rilevanti -> rifiuto esplicito con redirect gentile,
+  // nessuna chiamata LLM su contesto inventato. Il frontend mostra t('no_episode_found').
+  if (isRedirect) {
+    return Response.json({ refuse: true, reason: 'low_similarity', citations: [], took_ms: Date.now() - start })
+  }
 
   const provider = env.LLM_PROVIDER ?? 'azure-foundry'
   const baseUrl = (provider === 'azure-openai' ? env.AZURE_OPENAI_ENDPOINT : env.AZURE_FOUNDRY_ENDPOINT) ?? ''
@@ -200,8 +211,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
         ? '\nISTRUZIONE - NFT SCAN: Una sola frase di benvenuto spaziale: cita solo il nome dello spazio fisico riconosciuto, NON titoli di eventi o episodi specifici anche se presenti nel contesto. Invita a fare domande in modo naturale.'
         : queryType === 'space_select'
         ? '\nISTRUZIONE - SPAZIO SELEZIONATO: Una sola frase: presenta lo spazio con curiosita\'. Nessun elenco di opzioni.'
-        : isRedirect
-        ? '\nISTRUZIONE - FUORI TEMA: La domanda non riguarda il Politecnico di Milano. Rispondi con una frase gentile di reindirizzo e proponi un aspetto della memoria del Politecnico che puoi esplorare.'
         : '')
     : (queryType === 'welcome'
         ? '\nINSTRUCTION - WELCOME: One short colloquial sentence to open. The question is optional and goes in the same sentence, not on a separate line.'
@@ -211,8 +220,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
         ? '\nINSTRUCTION - NFT SCAN: One spatial welcome sentence: cite only the name of the recognised physical space, NOT specific event titles or episodes even if present in the context. Invite questions naturally.'
         : queryType === 'space_select'
         ? '\nINSTRUCTION - SPACE SELECTED: One sentence: introduce the space with curiosity. No list of options.'
-        : isRedirect
-        ? '\nINSTRUCTION - OFF-TOPIC: The question is not about Politecnico di Milano. Reply with one polite redirection sentence and suggest an aspect of Politecnico memory you can explore.'
         : '')
 
   const systemPrompt = lang === 'it'

@@ -30,6 +30,8 @@ export function useSpeech() {
   const isSpeaking = ref(false)
   const lastResult = ref<SpeechRecognitionResult | null>(null)
   const error = ref<string | null>(null)
+  const notHeard = ref(false)
+  let notHeardTimer: ReturnType<typeof setTimeout> | null = null
 
   let recognition: AnySpeechRecognition | null = null
 
@@ -56,6 +58,7 @@ export function useSpeech() {
     unlockAudio()
     let settled = false
     error.value = null
+    notHeard.value = false
     isListening.value = true
     recognition.onresult = (ev) => {
       const last = ev.results[ev.results.length - 1]
@@ -90,6 +93,14 @@ export function useSpeech() {
   const stopListening = () => {
     recognition?.stop()
     isListening.value = false
+  }
+
+  // Feedback transitorio "non ho sentito" quando l'ASR non capta nulla (F1).
+  // Si auto-azzera dopo 2s: non intrusivo, nessuna chiamata al backend.
+  const flashNotHeard = () => {
+    if (notHeardTimer) clearTimeout(notHeardTimer)
+    notHeard.value = true
+    notHeardTimer = setTimeout(() => { notHeard.value = false }, 2000)
   }
 
   const speakWithBrowser = (text: string, opts: { rate?: number, pitch?: number }) => {
@@ -168,9 +179,11 @@ export function useSpeech() {
     isSpeaking: readonly(isSpeaking),
     lastResult: readonly(lastResult),
     error: readonly(error),
+    notHeard: readonly(notHeard),
     unlockAudio,
     startListening,
     stopListening,
+    flashNotHeard,
     speak,
     cancelSpeech,
     playTone,

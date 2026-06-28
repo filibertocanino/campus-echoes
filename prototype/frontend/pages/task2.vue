@@ -397,6 +397,7 @@ onUnmounted(() => {
         </button>
       </form>
       <p v-if="speech.isListening.value && tracker.fresh.value.spatial" class="mic-hint">{{ t('press_again_to_stop') }}</p>
+      <p v-if="speech.notHeard.value" class="mic-hint mic-hint-warn">{{ t('asr_not_heard') }}</p>
     </div>
 
     <!-- ── Errore camera: overlay floating card ── -->
@@ -569,6 +570,7 @@ onUnmounted(() => {
 .audio-status { color: rgba(255,255,255,0.65); }
 .btn-stop { background: #d23030; color: #fff; border-color: #d23030; }
 .mic-hint { font-size: 0.72rem; color: rgba(255,255,255,0.55); text-align: center; margin: 0; flex-shrink: 0; }
+.mic-hint-warn { color: rgba(251, 191, 36, 0.95); }
 
 /* Input bar */
 .input-bar {

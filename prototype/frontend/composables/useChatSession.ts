@@ -117,9 +117,14 @@ export function useChatSession(apiBaseUrl: Ref<string>, options?: { onBeforeSend
     try {
       const r = await speech.startListening()
       speech.playTone(660)
+      if (!r.transcript.trim()) { speech.flashNotHeard(); return }
       await sendMessage(r.transcript)
     } catch (e: unknown) {
-      if ((e as Error)?.message !== 'asr_stopped') {
+      // 'asr_stopped' = hold rilasciato senza parlato / nessun suono captato: feedback leggero
+      // "non ho sentito" (F1) invece del silenzio totale. Gli altri errori restano notificati.
+      if ((e as Error)?.message === 'asr_stopped') {
+        speech.flashNotHeard()
+      } else {
         errorMsg.value = t('mic_problem', { msg: (e as Error)?.message ?? '' })
       }
     }

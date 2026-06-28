@@ -306,6 +306,7 @@ onUnmounted(() => {
         </button>
       </form>
       <p v-if="speech.isListening.value && tracker.fresh.value.spatial" class="mic-hint">{{ t('press_again_to_stop') }}</p>
+      <p v-if="speech.notHeard.value" class="mic-hint mic-hint-warn">{{ t('asr_not_heard') }}</p>
     </div>
   </div>
 </template>
@@ -377,5 +378,6 @@ onUnmounted(() => {
 .audio-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.85rem; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); border-radius: 10px; font-size: 0.875rem; flex-shrink: 0; }
 .audio-status { color: rgba(255,255,255,0.65); }
 .mic-hint { font-size: 0.72rem; color: rgba(255,255,255,0.55); text-align: center; margin: 0; flex-shrink: 0; }
+.mic-hint-warn { color: rgba(251, 191, 36, 0.95); }
 .tts-warn { font-size: 0.75rem; color: rgba(251,191,36,0.85); margin: 0; flex-shrink: 0; }
 </style>
