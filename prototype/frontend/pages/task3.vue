@@ -312,7 +312,6 @@ onUnmounted(() => {
       <form v-if="tracker.fresh.value.spatial" class="input-bar" @submit="onTextSubmit">
         <input v-model="draft" type="text" class="text-input" :placeholder="t('message_placeholder')" :disabled="sending">
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">{{ sending ? '…' : t('send_btn') }}</button>
-        <span class="lang-badge" :aria-label="t('voice_lang_label')" :title="t('voice_lang_label')">🎙 {{ locale === 'it' ? 'IT' : 'EN' }}</span>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
@@ -400,8 +399,7 @@ onUnmounted(() => {
 .mic.active { background: #d23030; border-color: #d23030; animation: mic-ring 1s ease-in-out infinite; }
 @keyframes mic-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(210,48,48,0.5); } 50% { box-shadow: 0 0 0 8px rgba(210,48,48,0); } }
 .mic:disabled { opacity: 0.4; cursor: not-allowed; }
-.lang-badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); flex-shrink: 0; white-space: nowrap; }
-.text-input { flex: 1; padding: 0.6rem 0.9rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-size: 1rem; background: rgba(255,255,255,0.1); color: #fff; }
+.text-input { flex: 1; min-width: 0; padding: 0.6rem 0.9rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-size: 1rem; background: rgba(255,255,255,0.1); color: #fff; }
 .text-input::placeholder { color: rgba(255,255,255,0.45); }
 .btn { padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; font-size: 0.9rem; }
 .btn-primary { background: rgba(58,58,140,0.85); border-color: rgba(100,100,200,0.5); }
