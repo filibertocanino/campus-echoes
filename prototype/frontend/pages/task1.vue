@@ -124,6 +124,7 @@ onUnmounted(() => { speech.cancelSpeech() })
         <button type="submit" class="btn btn-primary" :disabled="sending || !draft.trim()">
           {{ sending ? '…' : t('send_btn') }}
         </button>
+        <span class="lang-badge" :aria-label="t('voice_lang_label')" :title="t('voice_lang_label')">🎙 {{ locale === 'it' ? 'IT' : 'EN' }}</span>
         <button
           type="button"
           :class="['mic', { active: speech.isListening.value }]"
@@ -139,6 +140,7 @@ onUnmounted(() => { speech.cancelSpeech() })
         </button>
       </form>
       <p v-if="speech.isListening.value" class="mic-hint">{{ t('press_again_to_stop') }}</p>
+      <p v-if="speech.notHeard.value" class="mic-hint mic-hint-warn">{{ t('asr_not_heard') }}</p>
 
       <p v-if="!speech.supported.value.asr" class="footer-note">{{ t('asr_unavailable') }}</p>
       <p v-if="!speech.supported.value.tts" class="footer-note footer-note-warn">{{ t('tts_unavailable') }}</p>
@@ -279,6 +281,7 @@ onUnmounted(() => { speech.cancelSpeech() })
   50% { box-shadow: 0 0 0 8px rgba(210, 48, 48, 0); }
 }
 .mic:disabled { opacity: 0.5; cursor: not-allowed; }
+.lang-badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 8px; border: 1px solid var(--color-border-strong); background: var(--color-surface-2); color: var(--color-text-muted); flex-shrink: 0; white-space: nowrap; }
 
 .text-input {
   flex: 1;
@@ -309,6 +312,7 @@ onUnmounted(() => { speech.cancelSpeech() })
 .btn-primary:hover:not(:disabled) { opacity: 0.85; }
 .btn-stop { background: #d23030; color: #fff; border-color: #d23030; }
 .mic-hint { font-size: 0.72rem; color: var(--color-text-muted); text-align: center; margin: 0; }
+.mic-hint-warn { color: #b45309; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .footer-note { font-size: 0.78rem; color: var(--color-text-faint); margin: 0; }

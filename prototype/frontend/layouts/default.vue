@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useTheme } from '~/composables/useTheme'
 import { useLocale } from '~/composables/useLocale'
+import { useTtsEnabled } from '~/composables/useSpeech'
 
 const { theme, toggleTheme } = useTheme()
 const { locale, setLocale, t } = useLocale()
+const { ttsEnabled, toggleTts } = useTtsEnabled()
+const route = useRoute()
+const isTaskRoute = computed(() => route.path.startsWith('/task'))
 
 const menuOpen = ref(false)
 function openMenu()  { menuOpen.value = true }
@@ -47,6 +51,15 @@ async function logout() {
 
         <div class="header-actions">
           <ClientOnly>
+            <button
+              v-if="isTaskRoute"
+              type="button"
+              class="icon-btn audio-btn"
+              :aria-label="ttsEnabled ? t('tts_off_label') : t('tts_on_label')"
+              :title="ttsEnabled ? t('tts_off_label') : t('tts_on_label')"
+              @click="toggleTts">
+              <span class="icon-glyph">{{ ttsEnabled ? '🔊' : '🔇' }}</span>
+            </button>
             <button
               type="button"
               class="icon-btn locale-btn"

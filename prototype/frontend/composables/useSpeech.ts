@@ -23,6 +23,22 @@ type AnySpeechRecognition = {
   onend: (() => void) | null
 }
 
+// C2 - preferenza TTS globale (condivisa header <-> composable), persistita su localStorage.
+const ttsEnabled = ref(true)
+if (typeof window !== 'undefined' && localStorage.getItem('mita_tts_enabled') === '0') {
+  ttsEnabled.value = false
+}
+export function useTtsEnabled() {
+  const toggleTts = () => {
+    ttsEnabled.value = !ttsEnabled.value
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('mita_tts_enabled', ttsEnabled.value ? '1' : '0')
+      if (!ttsEnabled.value && window.speechSynthesis) window.speechSynthesis.cancel()
+    }
+  }
+  return { ttsEnabled: readonly(ttsEnabled), toggleTts }
+}
+
 export function useSpeech() {
   const { locale } = useLocale()
   const supported = ref({ asr: false, tts: false })
@@ -30,6 +46,8 @@ export function useSpeech() {
   const isSpeaking = ref(false)
   const lastResult = ref<SpeechRecognitionResult | null>(null)
   const error = ref<string | null>(null)
+  const notHeard = ref(false)
+  let notHeardTimer: ReturnType<typeof setTimeout> | null = null
 
   let recognition: AnySpeechRecognition | null = null
 
@@ -56,6 +74,7 @@ export function useSpeech() {
     unlockAudio()
     let settled = false
     error.value = null
+    notHeard.value = false
     isListening.value = true
     recognition.onresult = (ev) => {
       const last = ev.results[ev.results.length - 1]
@@ -92,6 +111,36 @@ export function useSpeech() {
     isListening.value = false
   }
 
+  // Feedback transitorio "non ho sentito" quando l'ASR non capta nulla (F1).
+  // Si auto-azzera dopo 2s: non intrusivo, nessuna chiamata al backend.
+  const flashNotHeard = () => {
+    if (notHeardTimer) clearTimeout(notHeardTimer)
+    notHeard.value = true
+    notHeardTimer = setTimeout(() => { notHeard.value = false }, 2000)
+  }
+
+  // B3 - Web Speech API e' vincolato dal corso (nessuna libreria esterna): la qualita' della
+  // voce dipende dall'engine browser/dispositivo. Mitighiamo con (1) selezione della voce migliore
+  // disponibile per la lingua, (2) rate leggermente sotto 1 per chiarezza su frasi lunghe.
+  // Le voci Enhanced/Premium/Neural dipendono dal dispositivo: se assenti si usa la default.
+  const ttsConfig = { rate: 0.9, pitch: 1.0 }
+
+  const pickBestVoice = (langCode: string): SpeechSynthesisVoice | null => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return null
+    const voices = window.speechSynthesis.getVoices()
+    if (!voices.length) return null
+    const lc = langCode.toLowerCase()
+    const prefix = lc.split('-')[0]
+    const sameLang = voices.filter(v => (v.lang ?? '').toLowerCase().startsWith(prefix))
+    if (!sameLang.length) return null
+    const exact = sameLang.filter(v => (v.lang ?? '').toLowerCase() === lc)
+    const pool = exact.length ? exact : sameLang
+    const PREMIUM = /enhanced|premium|neural|natural|siri/i
+    return pool.find(v => PREMIUM.test(v.name ?? ''))
+      ?? pool.find(v => v.default)
+      ?? pool[0]
+  }
+
   const speakWithBrowser = (text: string, opts: { rate?: number, pitch?: number }) => {
     if (typeof window === 'undefined') return
     if (!window.speechSynthesis) {
@@ -103,20 +152,25 @@ export function useSpeech() {
     window.speechSynthesis.cancel()
     const utter = new SpeechSynthesisUtterance(text)
     utter.lang = locale.value === 'it' ? 'it-IT' : 'en-US'
-    utter.rate = opts.rate ?? 1
-    utter.pitch = opts.pitch ?? 1
+    utter.rate = opts.rate ?? ttsConfig.rate
+    utter.pitch = opts.pitch ?? ttsConfig.pitch
     isSpeaking.value = true
     utter.onend = () => { isSpeaking.value = false }
     utter.onerror = () => { isSpeaking.value = false }
+    const speakNow = () => {
+      const voice = pickBestVoice(utter.lang)
+      if (voice) utter.voice = voice
+      window.speechSynthesis.speak(utter)
+    }
     const voices = window.speechSynthesis.getVoices()
     if (voices.length > 0) {
-      window.speechSynthesis.speak(utter)
+      speakNow()
     }
     else {
       // Chrome carica le voci in modo asincrono al primo accesso
       window.speechSynthesis.onvoiceschanged = () => {
         window.speechSynthesis.onvoiceschanged = null
-        window.speechSynthesis.speak(utter)
+        speakNow()
       }
     }
   }
@@ -124,6 +178,7 @@ export function useSpeech() {
   const speak = async (text: string, opts: { rate?: number, pitch?: number } = {}) => {
     if (typeof window === 'undefined') return
     cancelSpeech()
+    if (!ttsEnabled.value) return
     if (!text.trim()) return
     speakWithBrowser(text, opts)
   }
@@ -168,9 +223,11 @@ export function useSpeech() {
     isSpeaking: readonly(isSpeaking),
     lastResult: readonly(lastResult),
     error: readonly(error),
+    notHeard: readonly(notHeard),
     unlockAudio,
     startListening,
     stopListening,
+    flashNotHeard,
     speak,
     cancelSpeech,
     playTone,
